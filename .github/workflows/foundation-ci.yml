@@ -53,8 +53,35 @@ jobs:
           curl --fail --silent --show-error --location --proto '=https' \
             https://registry.npmjs.org/pnpm/-/pnpm-11.29.0.tgz -o pnpm.tgz
           echo 'd913f9b37cd5fe6780052e809774edabb7bdcf69a6e6d9b8fd3b38bc052fa8a7d891b6c201a38fb504a07ffce2e5e8c262ef54fb8f57db62f22d353a30bc8a96  pnpm.tgz' | sha512sum --check
+          # Verify Node's signed checksum with the release key from an immutable upstream commit.
+          umask 077
+          fetch() {
+            curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' --connect-timeout 20 --max-time 90 "$1" -o "$2"
+          }
+          fetch https://nodejs.org/dist/v22.23.5/SHASUMS256.txt node-shasums.txt
+          fetch https://nodejs.org/dist/v22.23.5/SHASUMS256.txt.sig node-shasums.sig
+          fetch https://raw.githubusercontent.com/nodejs/release-keys/481637f813e912c4aa3622d7964ab426c97b8e8d/keys/5BE8A3F6C8A5C01D106C0AD820B1A390B168D356.asc node-release-key.asc
+          test "$(git hash-object node-release-key.asc)" = d7d9090d3b37bbaee829a490609543b9e096c3dc
+          mkdir -m 700 gnupg
+          gpg --batch --no-options --homedir "$tools/gnupg" --import node-release-key.asc
+          gpg --batch --no-options --homedir "$tools/gnupg" --status-fd 1 --verify node-shasums.sig node-shasums.txt > node-gpg.status
+          grep -E '^\[GNUPG:\] VALIDSIG 5BE8A3F6C8A5C01D106C0AD820B1A390B168D356 ' node-gpg.status
+          grep -Fx 'cdeb8670a0c81f51b4dc4ac61919f9b1ad917b304bf8221eb939570663d240f8  node-v22.23.5-linux-x64.tar.xz' node-shasums.txt
+          echo 'PROVENANCE node-signed-checksum=PASS'
           tar -xJf node.tar.xz
+          fetch https://registry.npmjs.org/-/npm/v1/keys registry-keys.json
+          fetch https://registry.npmjs.org/pnpm/11.29.0 pnpm.json
+          fetch https://registry.npmjs.org/typescript/5.9.3 typescript.json
+          fetch https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz typescript.tgz
+          fetch https://registry.npmjs.org/-/npm/v1/attestations/pnpm@11.29.0 pnpm-attestations.json
+          # Run only the authenticated Node distribution and its bundled Sigstore verifier.
+          cd "$GITHUB_WORKSPACE"
+          "$tools/node-v22.23.5-linux-x64/bin/node" tooling/provenance/verify.mjs "$tools"
+          cd "$tools"
+          mkdir typescript
+          tar -xzf typescript.tgz -C typescript
           tar -xzf pnpm.tgz
+          echo "FOUNDATION_TOOLS=$tools" >> "$GITHUB_ENV"
           ln -s "$tools/package/bin/pnpm.mjs" node-v22.23.5-linux-x64/bin/pnpm
           echo "$tools/node-v22.23.5-linux-x64/bin" >> "$GITHUB_PATH"
           echo "PNPM_HOME=$tools/pnpm-home" >> "$GITHUB_ENV"
@@ -74,6 +101,8 @@ jobs:
           sha256sum pnpm-lock.yaml > "$RUNNER_TEMP/foundation-lock.sha256"
           pnpm install --frozen-lockfile --ignore-scripts
           sha256sum --check "$RUNNER_TEMP/foundation-lock.sha256"
+          diff -qr "$FOUNDATION_TOOLS/typescript/package" node_modules/typescript
+          printf "PROVENANCE installed-typescript-files=%s byte-comparison=PASS\n" "$(find -L node_modules/typescript -type f | wc -l)"
 
       - name: Lint
         run: pnpm run lint
