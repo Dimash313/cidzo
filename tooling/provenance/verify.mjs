@@ -109,33 +109,60 @@ const cli = execFileSync("tar", ["-xOzf", join(directory, "pnpm.tgz"), "package/
 const cliHash = digest("sha256", cli);
 assert.equal(cliHash, "5c9072ac7e8f6b464f3dac32ef7105ef90d708f65700d55822301d2fae3e9086");
 const lines = cli.toString("utf8").split("\n");
-const expansion = /globParts\.length\s*>=\s*braceExpandMax\b/;
-const dedup = /if\s*\(\s*globParts\.length\s*>\s*(?:1000|1e3)\s*\)\s*return\s+globParts\b/;
+// esbuild renames local variables; bind guards to the actual method
+// parameter and the local destructured braceExpandMax alias, not source names.
+const identifier = "[A-Za-z_$][A-Za-z0-9_$]*";
+const escapeRegex = (value) => value.replace(/[.*+?^$\{\}()|[\]\\]/g, "\\$&");
+function methodIn(region, name) {
+  const header = new RegExp("^([ ]*)" + name + "\\s*\\(([^)]*)\\)\\s*\\{", "m");
+  const match = header.exec(region);
+  assert.ok(match, "missing method " + name);
+  const rest = region.slice(match.index + match[0].length);
+  const close = new RegExp("^" + match[1] + "\\}", "m").exec(rest);
+  assert.ok(close, "missing method end " + name);
+  const args = match[2].split(",").map((argument) => argument.trim());
+  assert.ok(args.every((argument) => new RegExp("^" + identifier + "$").test(argument)), "unexpected method parameter");
+  return { args, body: rest.slice(0, close.index) };
+}
 function inspectMinimatch(region) {
-  assert.match(region, /firstPhasePreProcess\s*\(/);
-  assert.match(region, /secondPhasePreProcess\s*\(/);
-  assert.match(region, expansion);
-  assert.match(region, dedup);
+  const first = methodIn(region, "firstPhasePreProcess");
+  const second = methodIn(region, "secondPhasePreProcess");
+  assert.equal(first.args.length, 1);
+  assert.equal(second.args.length, 1);
+  const local = new RegExp("\\{\\s*braceExpandMax(?:\\s*:\\s*(" + identifier + "))?\\s*=\\s*(?:100_000|100000|1e5)\\s*\\}\\s*=\\s*this\\.options").exec(first.body);
+  assert.ok(local, "missing braceExpandMax default binding");
+  const max = escapeRegex(local[1] || "braceExpandMax");
+  const firstParam = escapeRegex(first.args[0]);
+  const secondParam = escapeRegex(second.args[0]);
+  const expansion = new RegExp(firstParam + "\\.length\\s*>=\\s*" + max + "\\b[^;\\n]*\\)\\s*(?:\\{\\s*)?continue\\s*;");
+  const dedup = new RegExp("if\\s*\\(\\s*" + secondParam + "\\.length\\s*>\\s*(?:1000|1e3)\\s*\\)\\s*(?:\\{\\s*)?return\\s+" + secondParam + "\\b");
+  const expansionMatch = expansion.exec(first.body);
+  const dedupMatch = dedup.exec(second.body);
+  assert.ok(expansionMatch, "missing expansion cap bound to method parameter");
+  assert.ok(dedupMatch, "missing large-set return bound to method parameter");
+  return [expansionMatch[0], dedupMatch[0]];
 }
 for (const [label, start, end] of [
   ["standalone", 64160, 64420],
   ["embedded-glob", 361600, 361840],
 ]) {
   const region = lines.slice(start - 1, end).join("\n");
-  inspectMinimatch(region);
-  assert.throws(() => inspectMinimatch(region.replace(expansion, "false")));
-  assert.throws(() => inspectMinimatch(region.replace(dedup, "return undefined")));
+  const guards = inspectMinimatch(region);
+  for (const guard of guards) {
+    assert.throws(() => inspectMinimatch(region.replace(guard, "false;")));
+  }
   console.log("BACKPORT AUD-007 " + label + " expansion/dedup=PASS negative-controls=PASS lines=" + start + "-" + end);
+  console.log("BACKPORT guard evidence " + guards.join(" ; "));
 }
-const walker = lines.slice(363830 - 1, 363970).join("\n");
-const abortReturn = /if\s*\(\s*this\.signal\?\.aborted\s*\)\s*return\s+cb\s*\(\s*\)/;
+const walker = lines.slice(363800 - 1, 364010).join("\n");
 for (const method of ["walkCB", "walkCB2", "walkCBSync", "walkCB2Sync"]) {
-  const marker = new RegExp("(?:^|\\n)\\s*" + method + "\\s*\\(");
-  const start = walker.search(marker);
-  assert.ok(start >= 0, "missing walker method " + method);
-  const body = walker.slice(start, start + 900);
-  assert.match(body, abortReturn, method);
-  assert.throws(() => assert.match(body.replace(abortReturn, "cb()"), abortReturn));
-  console.log("BACKPORT AUD-006 " + method + " abort-return=PASS negative-control=PASS");
+  const { args, body } = methodIn(walker, method);
+  assert.equal(args.length, method.includes("2") ? 4 : 3);
+  const cb = escapeRegex(args[args.length - 1]);
+  const abortReturn = new RegExp("if\\s*\\(\\s*this\\.signal\\?\\.aborted\\s*\\)\\s*(?:\\{\\s*)?return\\s+" + cb + "\\s*\\(\\s*\\)");
+  const guard = abortReturn.exec(body);
+  assert.ok(guard, "missing immediate abort return in " + method);
+  assert.ok(!abortReturn.test(body.replace(guard[0], "false;")), "negative control did not remove guard");
+  console.log("BACKPORT AUD-006 " + method + " abort-return=PASS negative-control=PASS " + guard[0]);
 }
 console.log("PROVENANCE pnpm-cli-sha256=" + cliHash + " static-backport-checks=PASS");
