@@ -159,8 +159,17 @@ for (const method of ["walkCB", "walkCB2", "walkCBSync", "walkCB2Sync"]) {
   const { args, body } = methodIn(walker, method);
   assert.equal(args.length, method.includes("2") ? 4 : 3);
   const cb = escapeRegex(args[args.length - 1]);
-  const abortReturn = new RegExp("if\\s*\\(\\s*this\\.signal\\?\\.aborted\\s*\\)\\s*(?:\\{\\s*)?return\\s+" + cb + "\\s*\\(\\s*\\)");
+  // The bundler may combine the two adjacent upstream early returns:
+  // childrenIgnored(target) OR aborted. Require an independent abort
+  // condition (never AND) and the actual callback parameter as return value.
+  const aborted = "this\\.signal\\?\\.aborted";
+  const ignored = "this\\.#" + identifier + "\\(\\s*" + escapeRegex(args[0]) + "\\s*\\)";
+  const condition = "(?:" + aborted + "|" + ignored + "\\s*\\|\\|\\s*" + aborted + "|" + aborted + "\\s*\\|\\|\\s*" + ignored + ")";
+  const abortReturn = new RegExp("if\\s*\\(\\s*" + condition + "\\s*\\)\\s*(?:\\{\\s*)?return\\s+" + cb + "\\s*\\(\\s*\\)");
   const guard = abortReturn.exec(body);
+  if (!guard) {
+    console.log("BACKPORT diagnostic " + method + " " + body.slice(0, 600).replace(/\s+/g, " "));
+  }
   assert.ok(guard, "missing immediate abort return in " + method);
   assert.ok(!abortReturn.test(body.replace(guard[0], "false;")), "negative control did not remove guard");
   console.log("BACKPORT AUD-006 " + method + " abort-return=PASS negative-control=PASS " + guard[0]);
