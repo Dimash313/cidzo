@@ -14,7 +14,11 @@ const keyId = "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U";
 const keys = json("registry-keys.json").keys.filter((key) => key.keyid === keyId);
 assert.equal(keys.length, 1, "expected pinned npm registry key");
 const keyBytes = Buffer.from(keys[0].key, "base64");
-assert.equal("SHA256:" + digest("sha256", keyBytes, "base64").replace(/=+$/, ""), keyId);
+// The registry key ID uses its own fingerprint representation. Pin the DER
+// bytes separately, independently sourced from nodejs/corepack config.json:
+// 7e613b84b079411cb9eab1f90b254597fb9ef70c.
+assert.equal(keys[0].key, "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEY6Ya7W++7aUPzvMTrezH6Ycx3c+HOKYCcNGybJZSCJq/fd7Qa8uuAKtdIkUQtQiEKERhAmE5lMMJhP8OkDOa2g==");
+assert.equal(digest("sha256", keyBytes, "base64"), "+xkKRiEjRDUAy822UZYj5xeenzjYStTpNity0raLYsE=");
 assert.equal(keys[0].keytype, "ecdsa-sha2-nistp256");
 const key = createPublicKey({ key: keyBytes, format: "der", type: "spki" });
 assert.equal(key.asymmetricKeyType, "ec");
