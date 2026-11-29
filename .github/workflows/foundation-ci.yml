@@ -140,24 +140,20 @@ jobs:
 
       - name: Verify browser archives and run static HTTP, accessibility and lab checks
         env:
-          CIDZO_TEST_OS_ROOT: ${{ runner.temp }}/cidzo-webkit-libs
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/cidzo-browsers
         run: |
-          # Read signed Ubuntu indexes. Download and extract OS libraries as the runner
-          # user. No package maintainer script runs and system directories stay read-only.
-          pkg="$RUNNER_TEMP/cidzo-apt"
-          mkdir -p "$pkg/lists/partial" "$pkg/cache/archives/partial" "$CIDZO_TEST_OS_ROOT"
-          apt_opts=(-o "Dir::State::lists=$pkg/lists" -o "Dir::Cache=$pkg/cache" -o Debug::NoLocking=1
-            -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
-          apt-get "${apt_opts[@]}" update
-          apt-get "${apt_opts[@]}" --download-only --no-install-recommends -y install \
-            libevent-2.1-7t64 libopus0 libgstreamer-plugins-base1.0-0 libgstreamer-gl1.0-0 \
-            libgstreamer-plugins-bad1.0-0 libavif16 libharfbuzz-icu0 libwayland-server0 \
-            libmanette-0.2-0 libsecret-1-0 libhyphen0 libgles2 gstreamer1.0-libav
-          shopt -s nullglob
-          for deb in "$pkg/cache/archives/"*.deb; do dpkg-deb -x "$deb" "$CIDZO_TEST_OS_ROOT"; done
           bash tooling/site-checks/install-browsers.sh
-          pnpm run test:browser
+          # Playwright v1.65.0-noble, official linux/amd64 manifest.
+          image=mcr.microsoft.com/playwright@sha256:f6fe3cf9a493670b9a20f33597a807262abb25c40c31839ba4ac1dbc51fe7366
+          docker pull --platform linux/amd64 "$image"
+          docker run --rm --init --network none --user "$(id -u):$(id -g)" --shm-size=1g \
+            --cap-drop ALL --security-opt no-new-privileges \
+            -e ASTRO_TELEMETRY_DISABLED=1 -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+            -e XDG_CONFIG_HOME=/tmp/config -e XDG_CACHE_HOME=/tmp/cache -e DEBUG=pw:browser \
+            -v "$FOUNDATION_TOOLS/node-v22.23.5-linux-x64/bin/node:/usr/local/bin/node:ro" \
+            -v "$PLAYWRIGHT_BROWSERS_PATH:/ms-playwright:ro" \
+            -v "$GITHUB_WORKSPACE:/checkout" -v "$GITHUB_WORKSPACE/.git:/checkout/.git:ro" \
+            -w /checkout --entrypoint /usr/local/bin/node "$image" tooling/site-checks/browser.mjs
 
       - name: Preserve screenshots and raw reports in downloadable job logs
         if: ${{ !cancelled() && hashFiles('tooling/site-checks/results/*.png') != '' }}
