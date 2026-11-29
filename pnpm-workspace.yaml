@@ -1,5 +1,8 @@
 packages:
   - tooling/fixture
+  - apps/site
+  - packages/design
+  - packages/ui
 
 engineStrict: true
 pmOnFail: error

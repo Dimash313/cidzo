@@ -1,0 +1,73 @@
+@import "@cidzo/design/tokens.css";
+
+:root {
+  --ink: #101010;
+  --paper: #f5f5f5;
+  --white: #fff;
+  --surface: var(--paper);
+  --text: var(--ink);
+  --secondary: #595959;
+  --rule: #767676;
+  --focus: #005fcc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--surface);
+  color: var(--text);
+  font: var(--type-body)/var(--leading-body) var(--font-body);
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p, ol, ul { margin: 0; }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; }
+h1 { font-weight: 600; font-size: var(--type-display); letter-spacing: -.055em; max-inline-size: 16ch; }
+h2 { font-size: var(--type-section); font-weight: 550; letter-spacing: -.045em; }
+h3 { font-size: clamp(1.25rem, 1rem + .6vw, 1.55rem); font-weight: 550; letter-spacing: -.035em; }
+p { max-inline-size: var(--measure); }
+a { transition: text-decoration-color var(--state-duration); }
+a.skip {
+  position: absolute; inset-block-start: .5rem; inset-inline-start: var(--gutter);
+  padding: .65rem 1rem; color: var(--white); background: var(--ink); z-index: 2;
+}
+.skip:not(:focus) { clip-path: inset(50%); inline-size: 1px; block-size: 1px; padding: 0; overflow: hidden; }
+.masthead, .header-links, .sections, .languages, .footer { display: flex; align-items: center; flex-wrap: wrap; }
+.masthead { gap: .5rem 2rem; padding-block: 1rem; justify-content: space-between; border-block-end: 2px solid var(--ink); }
+.wordmark { font-size: 2rem; font-weight: 750; line-height: 1.4; letter-spacing: -.08em; text-decoration: none; }
+.header-links { gap: .25rem clamp(1rem, 4vw, 3rem); }
+.sections, .languages { gap: .25rem 1rem; }
+.header-links a, .cta, .contact-list a {
+  min-block-size: 2.75rem; display: inline-flex; align-items: center; padding-inline: .125rem; text-decoration: none;
+}
+.header-links a { font-size: .875rem; }
+.header-links a:hover, .header-links a:focus-visible, .header-links [aria-current],
+.contact-list a, .cta { text-decoration: underline; text-decoration-thickness: 1px; }
+.languages [aria-current] { font-weight: 650; }
+main:focus { outline-offset: 2px; }
+.notice { display: flex; align-items: center; gap: .65rem; color: var(--secondary); margin-block-start: 1.25rem; font-size: .8rem; }
+.notice-mark { inline-size: .55rem; block-size: .55rem; flex: none; border: 1px solid currentColor; background: var(--ink); }
+.hero { display: grid; gap: var(--space-8); align-items: center; padding-block: var(--space-8) var(--space-12); }
+.hero-copy, .row > *, .plate { min-inline-size: 0; }
+.intro { margin-block-start: var(--space-6); max-inline-size: 43ch; color: var(--secondary); }
+.cta { margin-block-start: 1rem; gap: .5rem; font-weight: 600; }
+.study { display: block; inline-size: 100%; block-size: auto; border: 1px solid #b4b4b4; }
+.catalog { border-block-start: 2px solid var(--ink); }
+.catalog h2 { padding-block: var(--space-8); }
+.rows, .contact-list { list-style: none; padding: 0; }
+.row { display: grid; gap: .75rem; padding-block: var(--space-6); border-block-start: 1px solid var(--rule); }
+.row p { color: var(--secondary); max-inline-size: 53ch; }
+.number, .error-code { color: var(--secondary); font: .875rem/1.5 ui-monospace, monospace; }
+.row .price { color: var(--text); font-weight: 600; margin-block-start: .5rem; }
+.contact-list { margin-block-end: var(--space-8); }
+.footer { border-block-start: 2px solid var(--ink); justify-content: space-between; gap: 1rem; padding-block: 1.5rem 2.5rem; margin-block-start: var(--space-8); }
+.footer-name { font-weight: 700; letter-spacing: -.06em; font-size: 1.2rem; }
+.recovery { padding-block: var(--space-12); display: grid; gap: 1rem; justify-items: start; }
+@media (min-width: 42rem) {
+  .row { grid-template-columns: 3rem minmax(0, .85fr) minmax(0, 1fr); column-gap: var(--space-6); }
+  .masthead { padding-block: var(--space-6); }
+}
+@media (min-width: 56rem) {
+  .hero { grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); gap: var(--space-12); padding-block: var(--space-12) var(--space-16); }
+  .row { grid-template-columns: minmax(3rem, .18fr) minmax(0, 1fr) minmax(0, 1fr); padding-block: var(--space-8); }
+  .catalog h2 { padding-block: var(--space-12) var(--space-8); }
+}
+:lang(ar) { letter-spacing: normal; }

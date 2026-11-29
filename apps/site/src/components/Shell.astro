@@ -1,0 +1,52 @@
+---
+import Container from "@cidzo/ui/Container.astro";
+import Link from "@cidzo/ui/Link.astro";
+import site from "virtual:cidzo-site";
+import type { Page } from "../build/contract.ts";
+import "../styles/site.css";
+interface Props { page: Page; recovery?: boolean }
+const { page, recovery = false } = Astro.props;
+const { ui } = page;
+const identity = !recovery && site.origin;
+---
+<!doctype html>
+<html lang={page.locale} dir={ui.direction}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{recovery ? ui.missing + " — " + site.studioName : page.title}</title>
+    <meta name="description" content={recovery ? ui.recovery : page.description} />
+    {(site.preview || recovery) && <meta name="robots" content="noindex" />}
+    {identity && <link rel="canonical" href={identity + page.path} />}
+    {identity && site.pages.map(p => <link rel="alternate" hreflang={p.locale} href={identity + p.path} />)}
+  </head>
+  <body>
+    <Link class="skip" href="#main">{ui.skip}</Link>
+    <Container>
+      <header class="masthead">
+        <Link class="wordmark" href="/" label={site.studioName + " · " + ui.home}>{site.studioName}</Link>
+        <div class="header-links">
+          {!recovery && (page.services.length > 0 || page.contacts.length > 0) &&
+            <nav aria-label={ui.sections} class="sections">
+              {page.services.length > 0 && <Link href="#services">{ui.services}</Link>}
+              {page.contacts.length > 0 && <Link href="#contacts">{ui.contacts}</Link>}
+            </nav>}
+          {!recovery && <nav aria-label={ui.languages} class="languages">
+            {site.pages.map(p =>
+              <Link href={p.path} lang={p.locale} current={p.locale === page.locale ? "page" : undefined}>
+                {p.ui.language}
+              </Link>)}
+          </nav>}
+        </div>
+      </header>
+      <main id="main" tabindex="-1">
+        {site.preview && <p class="notice"><span aria-hidden="true" class="notice-mark"></span>{ui.preview}</p>}
+        <slot />
+      </main>
+      <footer class="footer">
+        <span class="footer-name">{site.studioName}</span>
+        {page.legalNotice && <p>{page.legalNotice}</p>}
+      </footer>
+    </Container>
+  </body>
+</html>

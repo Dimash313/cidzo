@@ -1,0 +1,31 @@
+---
+// Original ruled surface: each section rotates and shifts along an open arc.
+const ribs = Array.from({ length: 73 }, (_, index) => {
+  const a = (-52 + index * 264 / 72) * Math.PI / 180;
+  const x = 250 + 104 * Math.cos(a);
+  const y = 184 - 93 * Math.sin(a);
+  const twist = a * .57;
+  const corners = [[-42, -31], [42, -31], [42, 31], [-42, 31]];
+  return corners.map(([u = 0, v = 0]) => {
+    const radial = u * Math.cos(twist) - v * Math.sin(twist);
+    const depth = u * Math.sin(twist) + v * Math.cos(twist);
+    return [(x + radial * Math.cos(a) + depth * .52).toFixed(2),
+      (y - radial * Math.sin(a) + depth * .8).toFixed(2)].join(",");
+  }).join(" ");
+});
+---
+<svg class="study" viewBox="0 0 500 372" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="study-grid" width="25" height="25" patternUnits="userSpaceOnUse">
+      <path d="M25 0H0V25" fill="none" stroke="#d6d6d6" stroke-width=".7" />
+    </pattern>
+  </defs>
+  <rect x="0" y="0" width="500" height="372" fill="#eaeaea" />
+  <rect x="0" y="0" width="500" height="372" fill="url(#study-grid)" />
+  <g fill="#f5f5f5" stroke="#101010" stroke-width="1.45" stroke-linejoin="round">
+    {ribs.map(points => <polygon {points} />)}
+  </g>
+  <g fill="none" stroke="#595959" stroke-width="1.2">
+    <path d="M12 22H32M22 12V32M468 22H488M478 12V32M12 350H32M22 340V360M468 350H488M478 340V360"/>
+  </g>
+</svg>
