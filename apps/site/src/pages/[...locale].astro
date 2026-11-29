@@ -1,0 +1,36 @@
+---
+import Link from "@cidzo/ui/Link.astro";
+import site from "virtual:cidzo-site";
+import Shell from "../components/Shell.astro";
+import Study from "../components/Study.astro";
+import type { Page } from "../build/contract.ts";
+interface Props { page: Page }
+export function getStaticPaths() {
+  return site.pages.map(page => ({ params: { locale: page.path === "/" ? undefined : page.locale }, props: { page } }));
+}
+const { page } = Astro.props;
+---
+<Shell {page}>
+  <div class="hero">
+    <div class="hero-copy">
+      <h1>{page.heading}</h1>
+      <p class="intro">{page.introduction}</p>
+      {page.contacts.length > 0 && <Link href="#contacts" class="cta">{page.ui.contacts}<span aria-hidden="true"> ↓</span></Link>}
+    </div>
+    <div class="plate"><Study /></div>
+  </div>
+  {page.services.length > 0 && <section id="services" aria-labelledby="service-title" class="catalog">
+    <h2 id="service-title">{page.ui.services}</h2>
+    <ol class="rows" role="list">
+      {page.services.map((service, index) => <li class="row">
+        <span class="number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        <h3>{service.title}</h3>
+        <div><p>{service.summary}</p>{service.priceLabel && <p class="price">{service.priceLabel}</p>}</div>
+      </li>)}
+    </ol>
+  </section>}
+  {page.contacts.length > 0 && <section id="contacts" aria-labelledby="contact-title" class="catalog">
+    <h2 id="contact-title">{page.ui.contacts}</h2>
+    <ul class="contact-list" role="list">{page.contacts.map(c => <li><Link href={c.href}>{c.label}</Link></li>)}</ul>
+  </section>}
+</Shell>

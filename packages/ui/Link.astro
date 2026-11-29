@@ -1,0 +1,20 @@
+---
+import "@cidzo/design/tokens.css";
+interface Props {
+  href: string;
+  class?: string;
+  current?: "page" | undefined;
+  lang?: string;
+  label?: string;
+}
+const { href, class: className, current, lang, label } = Astro.props;
+---
+<a {href} class:list={["cidzo-ui-link", className]} aria-current={current} {lang} aria-label={label}><slot /></a>
+<style is:global>
+  .cidzo-ui-link {
+    color: inherit;
+    text-underline-offset: .22em;
+    overflow-wrap: anywhere;
+  }
+  .cidzo-ui-link:focus-visible { outline: .18rem solid var(--focus); outline-offset: var(--focus-gap); }
+</style>

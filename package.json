@@ -9,11 +9,14 @@
   },
   "scripts": {
     "lint": "node tooling/lint.mjs",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
-    "build": "tsc -p tsconfig.json",
-    "test": "pnpm run build && node --test tooling/fixture/test/*.test.mjs"
+    "typecheck": "tsc -p tsconfig.json --noEmit && pnpm --filter @cidzo/site run check",
+    "build": "tsc -p tsconfig.json && pnpm --filter @cidzo/site run build:preview",
+    "test": "tsc -p tsconfig.json && node --test tooling/fixture/test/slug.test.mjs tooling/site-checks/contract.test.mjs tooling/site-checks/output.test.mjs",
+    "test:browser": "node tooling/site-checks/browser.mjs"
   },
   "devDependencies": {
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "playwright": "1.65.0",
+    "axe-core": "4.14.1"
   }
 }

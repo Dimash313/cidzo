@@ -12,7 +12,9 @@ jobs:
   verify:
     name: Foundation (${{ matrix.revision }})
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
     strategy:
       fail-fast: false
       matrix:
@@ -97,6 +99,8 @@ jobs:
           git ls-files --error-unmatch pnpm-lock.yaml
           test -s pnpm-lock.yaml
           test ! -e node_modules
+          test ! -e apps/site/dist
+          test ! -e tooling/site-checks/results
           test ! -e tooling/fixture/dist
           sha256sum pnpm-lock.yaml > "$RUNNER_TEMP/foundation-lock.sha256"
           pnpm install --frozen-lockfile --ignore-scripts
@@ -113,10 +117,51 @@ jobs:
           pnpm run build
           test -s tooling/fixture/dist/slug.js
           sha256sum tooling/fixture/dist/slug.js
+      - name: Compare a second clean build from a separate checkout and empty store
+        run: |
+          check=$(mktemp -d)
+          git worktree add --quiet --detach "$check/checkout" HEAD
+          export PNPM_HOME="$check/pnpm" XDG_DATA_HOME="$check/data" XDG_CACHE_HOME="$check/cache"
+          cd "$check/checkout"
+          pnpm install --frozen-lockfile --ignore-scripts
+          sha256sum --check "$RUNNER_TEMP/foundation-lock.sha256"
+          diff -qr "$FOUNDATION_TOOLS/typescript/package" node_modules/typescript
+          pnpm run build
+          diff -qr "$GITHUB_WORKSPACE/apps/site/dist" apps/site/dist
+          diff -qr "$GITHUB_WORKSPACE/tooling/fixture/dist" tooling/fixture/dist
+          sha256sum apps/site/dist/*.html tooling/fixture/dist/slug.js
+          git diff --exit-code HEAD --
+          test -z "$(git status --porcelain)"
+
       - name: Test
         run: pnpm run test
       - name: Audit workspace dependencies including development tools
         run: pnpm audit
+
+      - name: Verify browser archives and run static HTTP, accessibility and lab checks
+        env:
+          PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/cidzo-browsers
+        run: |
+          bash tooling/site-checks/install-browsers.sh
+          # Playwright v1.65.0-noble, official linux/amd64 manifest.
+          image=mcr.microsoft.com/playwright@sha256:f6fe3cf9a493670b9a20f33597a807262abb25c40c31839ba4ac1dbc51fe7366
+          docker pull --platform linux/amd64 "$image"
+          docker run --rm --init --network none --user "$(id -u):$(id -g)" --shm-size=1g \
+            --cap-drop ALL --security-opt no-new-privileges \
+            -e ASTRO_TELEMETRY_DISABLED=1 -e PLAYWRIGHT_BROWSERS_PATH=/ms-playwright \
+            -e XDG_CONFIG_HOME=/tmp/config -e XDG_CACHE_HOME=/tmp/cache -e DEBUG=pw:browser \
+            -v "$FOUNDATION_TOOLS/node-v22.23.5-linux-x64/bin/node:/usr/local/bin/node:ro" \
+            -v "$PLAYWRIGHT_BROWSERS_PATH:/ms-playwright:ro" \
+            -v "$GITHUB_WORKSPACE:/checkout" -v "$GITHUB_WORKSPACE/.git:/checkout/.git:ro" \
+            -w /checkout --entrypoint /usr/local/bin/node "$image" tooling/site-checks/browser.mjs
+
+      - name: Preserve screenshots and raw reports in downloadable job logs
+        if: ${{ !cancelled() && hashFiles('tooling/site-checks/results/*.png') != '' }}
+        run: |
+          cd tooling/site-checks/results
+          tar -czf "$RUNNER_TEMP/site-evidence.tgz" -- *.png *.json
+          sha256sum "$RUNNER_TEMP/site-evidence.tgz"
+          base64 -w 2048 "$RUNNER_TEMP/site-evidence.tgz" | sed 's/^/CIDZO_EVIDENCE /'
 
       - name: Check the working tree and generated files
         run: |
@@ -127,6 +172,6 @@ jobs:
           cat "$RUNNER_TEMP/foundation-status"
           test ! -s "$RUNNER_TEMP/foundation-status"
           git ls-files --cached --ignored --exclude-standard > "$RUNNER_TEMP/foundation-generated"
-          git ls-files -- ':(glob)**/node_modules/**' ':(glob)**/dist/**' ':(glob)**/*.tsbuildinfo' >> "$RUNNER_TEMP/foundation-generated"
+          git ls-files -- ':(glob)**/node_modules/**' ':(glob)**/dist/**' ':(glob)**/*.tsbuildinfo' ':(glob)**/.astro/**' ':(glob)tooling/site-checks/results/**' >> "$RUNNER_TEMP/foundation-generated"
           cat "$RUNNER_TEMP/foundation-generated"
           test ! -s "$RUNNER_TEMP/foundation-generated"

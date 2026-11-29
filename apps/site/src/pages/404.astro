@@ -1,0 +1,15 @@
+---
+import Link from "@cidzo/ui/Link.astro";
+import site from "virtual:cidzo-site";
+import { lookup } from "../build/contract.ts";
+import Shell from "../components/Shell.astro";
+const page = lookup(site);
+---
+<Shell {page} recovery>
+  <div class="recovery">
+    <span aria-hidden="true" class="error-code">404</span>
+    <h1>{page.ui.missing}</h1>
+    <p>{page.ui.recovery}</p>
+    <Link href="/" class="cta">{page.ui.home}</Link>
+  </div>
+</Shell>

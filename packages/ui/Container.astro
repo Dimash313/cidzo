@@ -1,0 +1,12 @@
+---
+import "@cidzo/design/tokens.css";
+---
+<div class="cidzo-ui-container"><slot /></div>
+<style is:global>
+  .cidzo-ui-container {
+    box-sizing: border-box;
+    max-inline-size: var(--container-width);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+</style>

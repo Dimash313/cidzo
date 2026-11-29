@@ -1,0 +1,15 @@
+{
+  "name": "@cidzo/ui",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./Container.astro": "./Container.astro",
+    "./Link.astro": "./Link.astro"
+  },
+  "dependencies": {
+    "@cidzo/design": "workspace:*"
+  },
+  "peerDependencies": {
+    "astro": "7.4.13"
+  }
+}
