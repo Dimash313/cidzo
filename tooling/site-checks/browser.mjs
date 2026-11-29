@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { chromium, firefox, webkit } from "playwright";
 import axe from "axe-core";
 import { serve } from "./server.mjs";
@@ -34,9 +34,30 @@ async function reflow(page) {
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 }
 
+// The pinned Linux WebKit launcher sets its own library search path. When the
+// distro libraries are unpacked without root, start the same verified WPE
+// binary with the launcher environment and the additional local library path.
+function launch(engine) {
+  const osRoot = process.env.CIDZO_TEST_OS_ROOT;
+  if (engine !== webkit || !osRoot) return engine.launch();
+  const wpe = join(dirname(webkit.executablePath()), "minibrowser-wpe");
+  const systemLib = join(osRoot, "usr/lib/x86_64-linux-gnu");
+  return webkit.launch({
+    executablePath: join(wpe, "bin/MiniBrowser"),
+    env: {
+      ...process.env,
+      WEBKIT_EXEC_PATH: join(wpe, "bin"),
+      WEBKIT_INJECTED_BUNDLE_PATH: join(wpe, "lib"),
+      WEBKIT_INSPECTOR_RESOURCES_PATH: join(wpe, "share"),
+      WEBKIT_FORCE_COMPLEX_TEXT: "1",
+      LD_LIBRARY_PATH: [join(wpe, "lib"), join(wpe, "sys/lib"), systemLib].join(":"),
+    },
+  });
+}
+
 async function matrix(engine, official, fixtures) {
   const name = engine.name();
-  const browser = await engine.launch();
+  const browser = await launch(engine);
   try {
     const ctx = await browser.newContext({reducedMotion:"reduce", viewport:{width:1280,height:820}});
     const requests = [];
@@ -94,14 +115,26 @@ async function matrix(engine, official, fixtures) {
     assert.equal(await page.locator("html").getAttribute("dir"),"rtl");
     if (name === "chromium") { await axeCheck(page,"rtl"); await page.screenshot({path:join(results,"rtl.png"),fullPage:true}); }
     await reflow(page);
-    await page.goto(fixtures);
-    // A fixture supplies long Cyrillic and Kazakh words, not layout-specific pseudoelements.
+    await page.goto(fixtures + "/kk/");
+    assert.equal(await page.locator("html").getAttribute("lang"),"kk");
     await page.setViewportSize({width:320,height:720});
     await page.addStyleTag({content:"html { font-size: 200% !important }"});
     await reflow(page);
     if (name === "chromium") await page.screenshot({path:join(results,"text-200.png"),fullPage:true});
     assert.ok(requests.every(url => [official,fixtures].includes(new URL(url).origin)));
-    assert.ok(requests.every(url => ["/","/fr/","/ar/"].includes(new URL(url).pathname)));
+    assert.ok(requests.every(url => ["/","/fr/","/ar/","/kk/"].includes(new URL(url).pathname)));
+    await page.goto(fixtures);
+    const website = page.locator("#contacts a");
+    const approved = "https://example.invalid/contact";
+    assert.equal(await website.getAttribute("href"),approved);
+    let activations = 0;
+    await page.route(approved, async route => {
+      activations++;
+      await route.fulfill({contentType:"text/plain",body:"Synthetic contact activation"});
+    });
+    assert.equal(activations,0);
+    await website.click();
+    assert.equal(activations,1);
     await ctx.close();
 
     const off = await browser.newContext({javaScriptEnabled:false,viewport:{width:320,height:720}});
@@ -129,7 +162,10 @@ async function matrix(engine, official, fixtures) {
 try {
   const official = await validate(await readFile("apps/site/src/content/preview.json"),"preview",dictionaries,{destinations:[]});
   const input = rtlFixture();
-  input.content[0].introduction = "Учебный текст. " + "Қазақшақұрылым".repeat(12) + " " + "Длинноеслово".repeat(14);
+  input.config.locales.push({tag:"kk",direction:"ltr"});
+  input.content.push({locale:"kk",title:"Сынақ үлгісі",description:"Сынақ беті",heading:"Цифрлық дизайн",
+    introduction:"Ұзын сөздің сынағы. " + "Қазақшақұрылым".repeat(24),
+    services:[{id:"web",title:"Сайт үлгісі",summary:"Мәтіннің орналасуын тексеру."}],contacts:[]});
   const synthetic = await model(input);
   await render(synthetic,temp);
   servers.push(await serve(directory,official));

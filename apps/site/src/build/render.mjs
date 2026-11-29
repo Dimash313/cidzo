@@ -8,10 +8,15 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 
 // The build adapter accepts only the validated public projection. Review records stay in Node.
 export async function render(site, outDir) {
+  const routes = await readdir(join(root, "src/pages"), { withFileTypes: true });
+  const planned = new Set(["404.astro", "[...locale].astro"]);
+  if (routes.length !== planned.size || routes.some(r => !r.isFile() || !planned.has(r.name))) {
+    reject("routes", "unplanned-source");
+  }
   const cacheDir = await mkdtemp(join(root, ".astro-cache-"));
   try {
     await build({
-      root, outDir, cacheDir, configFile: false, output: "static", logLevel: "silent",
+      root, outDir, cacheDir, publicDir: join(cacheDir, "empty-public"), configFile: false, output: "static", logLevel: "silent",
       build: { format: "directory", inlineStylesheets: "always" }, devToolbar: { enabled: false },
       vite: { plugins: [{
         name: "validated-site",

@@ -117,6 +117,22 @@ jobs:
           pnpm run build
           test -s tooling/fixture/dist/slug.js
           sha256sum tooling/fixture/dist/slug.js
+      - name: Compare a second clean build from a separate checkout and empty store
+        run: |
+          check=$(mktemp -d)
+          git worktree add --quiet --detach "$check/checkout" HEAD
+          export PNPM_HOME="$check/pnpm" XDG_DATA_HOME="$check/data" XDG_CACHE_HOME="$check/cache"
+          cd "$check/checkout"
+          pnpm install --frozen-lockfile --ignore-scripts
+          sha256sum --check "$RUNNER_TEMP/foundation-lock.sha256"
+          diff -qr "$FOUNDATION_TOOLS/typescript/package" node_modules/typescript
+          pnpm run build
+          diff -qr "$GITHUB_WORKSPACE/apps/site/dist" apps/site/dist
+          diff -qr "$GITHUB_WORKSPACE/tooling/fixture/dist" tooling/fixture/dist
+          sha256sum apps/site/dist/*.html tooling/fixture/dist/slug.js
+          git diff --exit-code HEAD --
+          test -z "$(git status --porcelain)"
+
       - name: Test
         run: pnpm run test
       - name: Audit workspace dependencies including development tools
@@ -124,8 +140,22 @@ jobs:
 
       - name: Verify browser archives and run static HTTP, accessibility and lab checks
         env:
+          CIDZO_TEST_OS_ROOT: ${{ runner.temp }}/cidzo-webkit-libs
           PLAYWRIGHT_BROWSERS_PATH: ${{ runner.temp }}/cidzo-browsers
         run: |
+          # Read signed Ubuntu indexes. Download and extract OS libraries as the runner
+          # user. No package maintainer script runs and system directories stay read-only.
+          pkg="$RUNNER_TEMP/cidzo-apt"
+          mkdir -p "$pkg/lists/partial" "$pkg/cache/archives/partial" "$CIDZO_TEST_OS_ROOT"
+          apt_opts=(-o "Dir::State::lists=$pkg/lists" -o "Dir::Cache=$pkg/cache" -o Debug::NoLocking=1
+            -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ubuntu.sources -o Dir::Etc::sourceparts=-)
+          apt-get "${apt_opts[@]}" update
+          apt-get "${apt_opts[@]}" --download-only --no-install-recommends -y install \
+            libevent-2.1-7t64 libopus0 libgstreamer-plugins-base1.0-0 libgstreamer-gl1.0-0 \
+            libgstreamer-plugins-bad1.0-0 libavif16 libharfbuzz-icu0 libwayland-server0 \
+            libmanette-0.2-0 libsecret-1-0 libhyphen0 libgles2 gstreamer1.0-libav
+          shopt -s nullglob
+          for deb in "$pkg/cache/archives/"*.deb; do dpkg-deb -x "$deb" "$CIDZO_TEST_OS_ROOT"; done
           bash tooling/site-checks/install-browsers.sh
           pnpm run test:browser
 

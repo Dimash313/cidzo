@@ -83,6 +83,11 @@ test("a rejected normal entrypoint keeps the verified output and discards stagin
     assert.equal(run("production").status,1);
     await writeFile(join(dir,"src/pages/extra.astro"),"<!doctype html><title>sample</title>");
     assert.equal(run("preview").status,1);
+    await rm(join(dir,"src/pages/extra.astro"));
+    await writeFile(join(dir,"src/pages/404.astro"),"---\nthrow new Error('render-test');\n---\n<p>Fixture</p>");
+    const failedRender = run("preview");
+    assert.equal(failedRender.status,1);
+    assert.doesNotMatch(failedRender.stderr,/render-test/);
     await writeFile(join(dir,"src/content/preview.json"),'{"confidential-marker":9}');
     const last = run("preview");
     assert.equal(last.status,1);

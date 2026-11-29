@@ -25,6 +25,11 @@ test("bounded strict UTF-8 JSON, decoded duplicate keys, safe names and diagnost
       '[{"\\ud800":0}]', "[".repeat(1000), '{"__proto__":null,"__proto__":{}}'].map(s => Buffer.from(s))]) {
     await assert.rejects(validate(bad, "preview", dictionaries, policy), /^Error: input \/ [a-z-]+$/);
   }
+  for (const key of ['"heading"', '"he\\u0061ding"']) {
+    const duplicate = encoded.toString("utf8").replace('"heading":', key + ':"Other","heading":');
+    await assert.rejects(validate(Buffer.from(duplicate), "preview", dictionaries, policy),
+      { message: "input / duplicate-key" });
+  }
   const parsed = parseInput(Buffer.from('{"__proto__":{"marker":1},"constructor":{"n":1},"q":"a\\\"b\\\\c"}'));
   assert.equal(Object.getPrototypeOf(parsed), Object.prototype);
   assert.equal({}.marker, undefined);
