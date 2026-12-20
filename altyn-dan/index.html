@@ -115,7 +115,8 @@ h1{font:600 italic clamp(46px,14vw,76px)/.95 var(--serif);letter-spacing:-.01em;
 .bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;transform-origin:0 50%;transform:scaleX(var(--prog,0));background:linear-gradient(90deg,var(--gold2),var(--gold));opacity:0;transition:opacity .3s}
 .bar.stuck::after{opacity:1}
 .brow{display:flex;align-items:center;gap:8px;height:60px;position:relative}
-.cats{flex:1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;position:relative;padding:4px 0;scroll-padding-inline:18px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 26px),transparent)}
+.cats{flex:1;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;position:relative;padding:4px 0;scroll-padding-inline:18px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.cats.sl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 26px),transparent)}
 .cats::-webkit-scrollbar{display:none}
 .cats button{flex:none;height:40px;padding:0 15px;border-radius:999px;font-weight:600;font-size:14.5px;color:var(--mut);position:relative;z-index:1;transition:color .25s}
 .cats button.on{color:var(--on-tq)}
@@ -693,6 +694,7 @@ setInterval(status,60000);
 
 try{load(JSON.parse(localStorage.getItem(KEY)||'null'))}catch(e){}
 i18n();renderPromos();renderFilters();renderMenu();syncCart();
+{const c=document.getElementById("cats");const f=()=>c.classList.toggle("sl",c.scrollLeft>4);c.addEventListener("scroll",f,{passive:true});f()}
 }
 </script>
 </body>
