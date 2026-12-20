@@ -190,3 +190,7 @@ html.lite .art svg,html.lite .promo svg,html.lite .sart svg{filter:none}
 
 @media(prefers-reduced-motion:reduce){.hero::before,.empty::after{animation:none}}
 @media(prefers-reduced-transparency:reduce){.bar,.sf{background:var(--bg)}}
+
+/* картинка в шапке без «коробки» по краям */
+@media(max-width:779px){.hart{width:100vw;max-width:none;margin-left:calc(50% - 50vw)}}
+@media(min-width:780px){.hart{-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 92%,transparent)}}
