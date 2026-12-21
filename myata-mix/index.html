@@ -72,8 +72,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .bowl{width:100%;height:auto;color:var(--mint)}
 .bowl path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .bowl .rim{stroke:var(--text);opacity:.85}
-.bowl .noodle{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 2.6s .3s var(--ease) forwards}
-.bowl .steam{opacity:0;animation:fade 1.4s 2.2s ease forwards}
+.bowl .nd{stroke:var(--mint);stroke-width:1.2;opacity:.75}
+.bowl .stick{stroke:var(--copper);stroke-width:2.4}
+.bowl .noodle{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1.6s .4s var(--ease) forwards}
+.bowl .steam{opacity:0;animation:fade 1.4s 1.4s ease forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:.55}}
 .rating{display:flex;align-items:baseline;gap:16px;border-top:1px solid var(--line);padding-top:18px;margin-top:18px}
@@ -295,13 +297,18 @@ footer a{color:var(--mint);text-decoration:none}
         </div>
       </div>
       <div class="hero-art">
-        <svg class="bowl" viewBox="0 0 400 320" aria-hidden="true">
-          <path class="steam" d="M150 92c-14-16 12-28 0-46s10-26 4-40"/>
-          <path class="steam" d="M246 96c12-18-14-30 0-48s-8-28 2-42"/>
-          <path class="noodle" style="--len:1400" d="M70 196c40 8 70-30 104-20s30 44 64 40 40-48 78-34c20 7 18 30 0 34-26 6-60-40-98-26-30 11-22 46-58 44-26-1-30-28-10-36 26-10 60 28 96 14s32-74 2-96c-20-15-44 6-30 26"/>
-          <path class="rim" d="M40 196h320"/>
-          <path class="rim" d="M52 196c8 58 64 92 148 92s140-34 148-92"/>
-          <path class="rim" d="M150 288l-6 22h112l-6-22"/>
+        <svg class="bowl" viewBox="0 0 400 340" aria-hidden="true">
+          <defs><clipPath id="inside"><ellipse cx="200" cy="172" rx="150" ry="28"/></clipPath></defs>
+          <path class="steam" d="M140 118c-12-12 10-20 0-34s8-20 0-32"/>
+          <path class="steam" d="M168 112c-10-12 10-18 0-30s8-18 0-28"/>
+          <g clip-path="url(#inside)"><path class="nd" d="M20 150 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path class="nd" d="M40 157 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path class="nd" d="M20 164 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path class="nd" d="M40 171 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path class="nd" d="M20 178 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/><path class="nd" d="M40 185 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0"/></g>
+          <path class="rim" d="M40 172a160 34 0 1 0 320 0a160 34 0 1 0 -320 0"/>
+          <path class="rim" d="M40 172c6 78 72 124 160 124s154-46 160-124"/>
+          <path class="rim" d="M150 292l-5 24h110l-5-24"/>
+          <path class="stick" d="M352 22L232 104M366 34L240 110"/>
+          <path class="noodle" style="--len:120" d="M234 105c-6 22-18 36-22 66"/>
+          <path class="noodle" style="--len:120" d="M238 108c0 22-6 40-2 64"/>
+          <path class="noodle" style="--len:120" d="M242 110c8 20 16 36 20 62"/>
         </svg>
         <div class="rating">
           <b>4,8</b>
