@@ -230,9 +230,9 @@ footer b{color:var(--plaster);font-weight:500}
 @keyframes beam{from{opacity:.65}to{opacity:1}}
 @keyframes lightup{from{opacity:.1}}
 @media (max-width:860px){
- .stg{grid-template-columns:1fr;gap:0;align-content:end;padding:0 0 26px}
+ .stg{grid-template-columns:1fr;gap:0;align-content:center;padding:0 0 26px}
  .art{order:1;align-self:auto}
- .scene{max-height:none;height:clamp(210px,41svh,430px);width:auto;max-width:100%}
+ .scene{max-height:none;height:clamp(210px,calc(100svh - 380px),470px);width:auto;max-width:100%}
  .copy{order:2;text-align:center;margin-top:-6px}
  .stage h1{font-size:clamp(52px,15.5vw,96px);line-height:.95;margin-top:10px}
  .stage h1 .w,.stage h1 .n{display:inline}
