@@ -1,0 +1,5 @@
+render()
+window.addEventListener('scroll',dock,{passive:true})
+if(location.protocol!=='file:')fetch('https://api.open-meteo.com/v1/forecast?latitude=52.93&longitude=70.59&current=temperature_2m,is_day&timezone=Asia%2FAlmaty').then(r=>r.json()).then(data=>{weather=data.current;renderWeather()}).catch(()=>{})
+window.addEventListener('hashchange',fromHash)
+fromHash()
