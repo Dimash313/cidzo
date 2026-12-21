@@ -167,7 +167,7 @@ body.has-cart .cbar{transform:translate(-50%,0)}
  h1 .b{-webkit-text-stroke-width:1.6px}
  .lede{font-size:16.5px;margin-top:16px}
  .acts{margin-top:22px;gap:10px}.acts .btn{flex:1 1 0;padding:0 12px;font-size:14px;min-height:56px}
- .badge{width:118px;height:118px;right:-6px;bottom:auto;top:-70px}.badge .c{width:70px;height:70px}.badge .c b{font-size:21px}.badge .c small{font-size:9px}.badge text{font-size:15px}
+ .badge{width:118px;height:118px;right:-4px;bottom:400px}.badge .c{width:70px;height:70px}.badge .c b{font-size:21px}.badge .c small{font-size:9px}.badge text{font-size:15px}
  .tick span{padding:14px 16px}
  .menu{grid-template-columns:1fr;gap:18px}
  .dish h3{font-size:22px}
@@ -309,7 +309,7 @@ $("shC").onclick=closeSh;sh.addEventListener("click",function(e){if(e.target===s
 (function(){var st=$("top");if(!("IntersectionObserver" in window)||!st)return;new IntersectionObserver(function(e){document.body.classList.toggle("at-top",e[0].isIntersecting&&e[0].intersectionRatio>.3);},{threshold:[0,.3,.6]}).observe(st);})();
 renderAll();if($("date"))renderBook();
 
-(function(){var el=document.getElementById("openNow");try{var h=+new Intl.DateTimeFormat("ru-RU",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Almaty"}).format(new Date());var on=h>=11;el.textContent=on?"Сейчас открыто · до 24:00":"Сейчас закрыто · с 11:00";if(!on)el.classList.add("closed");}catch(e){}})();
+(function(){var el=document.getElementById("openNow");try{var h=+new Intl.DateTimeFormat("ru-RU",{hour:"numeric",hourCycle:"h23",timeZone:"Asia/Almaty"}).format(new Date());var on=h>=11;var sm=matchMedia("(max-width:720px)").matches;el.textContent=on?(sm?"Открыто до 24:00":"Сейчас открыто · до 24:00"):(sm?"Откроется в 11:00":"Сейчас закрыто · с 11:00");if(!on)el.classList.add("closed");}catch(e){}})();
 var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12}):null;
 document.querySelectorAll(".rv:not(.in)").forEach(function(el){if(io)io.observe(el);else el.classList.add("in");});
 })();
