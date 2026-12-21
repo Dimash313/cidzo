@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Osaka · Нарынкол · демо-сайт CIDZO</title>
+<meta name="description" content="Демо-сайт для суши-кафе Osaka в Нарынколе. Не официальный сайт кафе.">
+<meta name="theme-color" content="#172244">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#172244;--ink2:#1e2c56;--ink3:#27396b;--line:#34497f;--paper:#efe9dc;--paper2:#c9d2e6;--muted:#9fb0d4;--sun:#e4472e;--sun2:#ff6a4f;
+--disp:'Oswald',Impact,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--paper);font:400 16.5px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--sun2);outline-offset:3px}
+.wrap{width:min(1240px,100% - 40px);margin:0 auto}
+
+.ribbon{border-bottom:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center;padding:8px 14px}
+.ribbon b{color:var(--sun2);font-weight:600}
+.ribbon .s{display:none}
+
+.top{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 22px/1 var(--disp);letter-spacing:.18em}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--sun)}
+.nav{display:flex;gap:30px;font-size:14px;letter-spacing:.06em;text-transform:uppercase}
+.nav a{text-decoration:none;color:var(--paper2)}.nav a:hover{color:var(--sun2)}
+.top .btn{min-height:42px;font-size:14px}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(150px,auto);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
+.cell{background:var(--ink);padding:26px;position:relative;overflow:hidden}
+.c-hero{grid-column:span 3;grid-row:span 2;padding:0;display:grid;grid-template-columns:1fr 1fr;min-height:520px}
+.c-hero .txt{padding:40px 40px 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;z-index:2}
+.tag{font:400 13px/1 var(--disp);letter-spacing:.32em;text-transform:uppercase;color:var(--muted)}
+h1{font:600 clamp(52px,6.4vw,96px)/.95 var(--disp);text-transform:uppercase;letter-spacing:.01em;margin-top:22px}
+h1 span{color:var(--sun2)}
+.c-hero p{color:var(--paper2);font-size:18px;max-width:360px;margin-top:18px}
+.c-hero .art{position:relative}
+.c-hero .art svg{position:absolute;inset:0;width:100%;height:100%}
+.ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;font:600 15px/1 var(--body);letter-spacing:.02em;text-decoration:none;border-radius:2px;transition:background .15s,color .15s}
+.btn.red{background:var(--sun);color:#fff}.btn.red:hover{background:var(--sun2)}
+.btn.line{box-shadow:inset 0 0 0 1px var(--paper2)}.btn.line:hover{box-shadow:inset 0 0 0 1px var(--sun2);color:var(--sun2)}
+.btn.paper{background:var(--paper);color:var(--ink)}
+.c-rate b{display:block;font:600 76px/.9 var(--disp);color:var(--paper)}
+.c-rate span{display:block;margin-top:10px;color:var(--paper2);font-size:14px}
+.c-rate small{display:block;margin-top:14px;font-size:12px;color:var(--muted)}
+.c-status{display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+.pill{display:inline-flex;align-items:center;gap:9px;font-weight:600;font-size:15px}
+.pill i{width:10px;height:10px;border-radius:50%;background:#79d18d;box-shadow:0 0 0 4px rgba(121,209,141,.16)}
+.pill.off i{background:var(--sun2);box-shadow:0 0 0 4px rgba(228,71,46,.2)}
+.c-status p{font-size:14px;color:var(--paper2)}
+.ex{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 8px;align-self:flex-start}
+.switch{display:flex;gap:4px}
+.switch button{flex:1;font-size:12.5px;padding:9px 6px;border:1px solid var(--line);color:var(--paper2)}
+.switch button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.c-feat{grid-column:span 2;display:flex;align-items:center;gap:24px}
+.c-feat .n{font:600 54px/1 var(--disp);color:var(--sun2)}
+.c-feat p{font-size:15px;color:var(--paper2)}
+.c-feat b{color:var(--paper);display:block;font-size:17px}
+.c-order{grid-column:span 2;background:var(--sun);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;text-decoration:none}
+.c-order:hover{background:var(--sun2)}
+.c-order b{font:600 34px/1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.c-order span{font-size:14px;opacity:.9;display:block;margin-top:8px}
+.c-order svg{width:56px;height:56px;flex:none}
+
+/* sections with vertical label */
+.sec{display:grid;grid-template-columns:64px 1fr;gap:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.vlabel{writing-mode:vertical-rl;transform:rotate(180deg);font:400 13px/1 var(--disp);letter-spacing:.38em;text-transform:uppercase;color:var(--muted);padding:34px 0;border-right:1px solid var(--line);text-align:end;display:flex;align-items:center;justify-content:flex-start}
+.vlabel span{color:var(--sun2);margin-bottom:14px}
+.inner{padding:56px 48px}
+h2{font:600 clamp(34px,4vw,58px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+h2 span{color:var(--sun2)}
+.lead{color:var(--paper2);max-width:560px;margin-top:14px;font-size:17px}
+
+/* quotes strip */
+.strip{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 0 8px;margin-right:-48px;padding-right:48px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.q{flex:0 0 300px;scroll-snap-align:start;border:1px solid var(--line);padding:24px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:190px;background:var(--ink2)}
+.q p{font-size:18px;line-height:1.4}
+.q small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.q.r{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.q.r small{color:var(--sun)}
+.src{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* menu bento */
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.mi{background:var(--ink);padding:24px 22px 20px;display:flex;flex-direction:column;gap:6px}
+.mi svg{width:100%;height:auto;aspect-ratio:4/3;margin-bottom:14px;background:var(--ink2)}
+.mi h3{font:600 24px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.02em}
+.mi p{font-size:14px;color:var(--paper2)}
+.mi button{margin-top:12px;align-self:flex-start;font-size:14px;font-weight:600;padding:10px 14px;border:1px solid var(--line)}
+.mi button:hover{border-color:var(--sun2);color:var(--sun2)}
+.mi button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.mi.more .ph{aspect-ratio:4/3;border:1px dashed var(--line);display:grid;place-items:center;margin-bottom:14px}
+.mi.more .ph b{font:600 54px/1 var(--disp);color:var(--muted)}
+.empty12{margin-top:20px;display:flex;gap:14px;align-items:center;font-size:14.5px;color:var(--paper2)}
+.empty12 b{font:600 30px/1 var(--disp);color:var(--sun2)}
+
+/* order */
+.order{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;margin-top:10px}
+.tabs{display:flex;border:1px solid var(--line);margin-top:30px}
+.tabs button{flex:1;padding:14px 8px;font-weight:600;font-size:15px;color:var(--paper2)}
+.tabs button+button{border-left:1px solid var(--line)}
+.tabs button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+.f{display:flex;flex-direction:column;gap:7px;margin-top:20px}
+.f label,.f .l{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.f input,.f textarea{background:var(--ink2);border:1px solid var(--line);padding:13px 14px;font-size:16px;border-radius:0;width:100%;color-scheme:dark}
+.f textarea{min-height:110px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--sun2)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{padding:9px 13px;border:1px solid var(--line);font-size:14px}
+.chips button[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.hide{display:none!important}
+.receipt{border:1px solid var(--line);background:var(--ink2);padding:30px;position:relative;align-self:start;position:sticky;top:20px}
+.receipt h3{font:600 22px/1 var(--disp);text-transform:uppercase;letter-spacing:.12em}
+.receipt .msg{margin-top:18px;white-space:pre-line;font-size:15px;line-height:1.55;color:var(--paper);min-height:220px;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:18px 0}
+.receipt .btn{width:100%;margin-top:20px}
+.receipt small{display:block;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.stamp{position:absolute;right:22px;top:18px;width:64px;height:64px;border:2px solid var(--sun);border-radius:50%;display:grid;place-items:center;color:var(--sun2);font:600 11px/1 var(--disp);letter-spacing:.14em;transform:rotate(-12deg)}
+
+/* hours */
+.hours{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.hours > div{background:var(--ink);padding:30px}
+.hours h3{font:600 22px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.04em}
+.hours p{color:var(--paper2);margin-top:10px;font-size:15.5px}
+.phone{max-width:300px;margin:0 auto;border:1px solid var(--line);border-radius:28px;padding:16px;background:var(--ink2)}
+.phone .bar{display:flex;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted)}
+.phone .st{margin-top:14px;padding:16px;border:1px solid var(--line);background:var(--ink)}
+.phone .st b{display:block;margin-top:8px;font-size:14px;color:var(--paper2);font-weight:400}
+
+/* find */
+.find{display:grid;grid-template-columns:1.2fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:34px}
+.find > div{background:var(--ink);padding:30px}
+.find dl{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;font-size:16px}
+.find dt{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.find .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.mnt svg{width:100%;height:auto;display:block}
+
+footer{padding:36px 0 120px;font-size:13.5px;color:var(--muted)}
+footer b{color:var(--paper)}
+
+.mbar{display:none}
+.sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(10,15,32,.7);opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet.open{opacity:1;pointer-events:auto}
+.card{width:min(480px,100%);background:var(--paper);color:var(--ink);padding:28px 24px 24px;position:relative}
+.card .demo{display:inline-block;font:600 11px/1 var(--disp);letter-spacing:.18em;text-transform:uppercase;background:var(--sun);color:#fff;padding:6px 9px}
+.card h4{font:600 26px/1.05 var(--disp);text-transform:uppercase;margin-top:14px}
+.card .m{margin-top:14px;background:#e1f2d9;padding:14px 16px;font-size:15px;white-space:pre-line;max-height:42vh;overflow:auto;color:#1d2e18}
+.card p{font-size:14px;margin-top:14px;color:#3c4462}
+.card .btn{width:100%;margin-top:16px;background:var(--ink);color:var(--paper)}
+
+@media (max-width:1100px){
+  .c-hero{grid-column:span 4}
+  .bento{grid-template-columns:repeat(4,1fr)}
+  .c-rate,.c-status{grid-column:span 2}
+  .mgrid{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .order{grid-template-columns:1fr;gap:26px}
+  .receipt{position:relative;top:0}
+  .hours,.find{grid-template-columns:1fr}
+  .inner{padding:44px 30px}
+}
+@media (max-width:720px){
+  .ribbon .l{display:none}.ribbon .s{display:inline}
+  .wrap{width:calc(100% - 24px)}
+  .top .btn{display:none}
+  .bento{grid-template-columns:1fr 1fr;margin-top:16px}
+  .c-hero{grid-column:1/-1;grid-template-columns:1fr;min-height:0}
+  .c-hero .txt{padding:28px 22px 26px}
+  .c-hero .art{height:230px;order:-1;border-bottom:1px solid var(--line)}
+  h1{font-size:clamp(46px,14vw,64px);margin-top:16px}
+  .c-hero p{font-size:16.5px}
+  .ctas .btn{flex:1}
+  .c-rate,.c-status{grid-column:span 1;padding:20px 16px}
+  .c-rate b{font-size:56px}
+  .c-feat,.c-order{grid-column:1/-1;padding:22px}
+  .c-feat .n{font-size:42px}
+  .c-order b{font-size:26px}
+  .sec{grid-template-columns:1fr}
+  .vlabel{writing-mode:horizontal-tb;transform:none;padding:16px 20px;border-right:0;border-bottom:1px solid var(--line);letter-spacing:.3em}
+  .vlabel span{margin:0 12px 0 0}
+  .inner{padding:34px 20px}
+  .strip{margin-right:-20px;padding-right:20px}
+  .q{flex-basis:262px}
+  .mi{padding:16px 14px}
+  .mi h3{font-size:19px}
+  .mi p{font-size:13px}
+  .receipt{padding:22px 18px}
+  .hours > div,.find > div{padding:22px 18px}
+  .find dl{grid-template-columns:1fr;gap:2px}
+  .find dd{margin-bottom:10px}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--ink);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .mbar a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--line)}
+  .mbar a.p{background:var(--sun);border-color:var(--sun);color:#fff}
+  .sheet{place-items:end center;padding:0}
+  .card{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+@media (max-width:380px){
+  .c-rate b{font-size:48px}
+  .switch button{font-size:11.5px;padding:8px 4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span class="l"><b>Демо-сайт</b> от студии CIDZO. Не официальный сайт кафе: заказы и брони никуда не отправляются.</span><span class="s"><b>Демо-сайт</b> CIDZO · не официальный сайт кафе</span></div>
+
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="#top"><i></i>OSAKA</a>
+  <nav class="nav"><a href="#menu">Меню</a><a href="#order">Доставка</a><a href="#hours">Часы</a><a href="#find">Как найти</a></nav>
+  <a class="btn red" href="#order">Заказать</a>
+</header>
+
+<main id="top">
+<div class="bento">
+  <div class="cell c-hero">
+    <div class="txt">
+      <div>
+        <div class="tag">Нарынкол · Рыскулова, 22</div>
+        <h1>Суши<br><span>у подножия</span><br>гор</h1>
+        <p>Японская кухня в Нарынколе. Суши и картофель фри с доставкой или навынос.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn red" href="#order">Заказать доставку</a>
+        <a class="btn line" href="#menu">Смотреть меню</a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 520" preserveAspectRatio="xMidYMid slice">
+        <rect width="400" height="520" fill="#1e2c56"/>
+        <g stroke="#34497f" stroke-width="1">
+          <line x1="0" y1="80" x2="400" y2="80"/><line x1="0" y1="160" x2="400" y2="160"/><line x1="0" y1="240" x2="400" y2="240"/>
+        </g>
+        <circle cx="262" cy="190" r="74" fill="#e4472e"/>
+        <path d="M0 360 L70 270 L110 305 L175 205 L225 262 L262 228 L330 300 L400 250 V520 H0Z" fill="#27396b"/>
+        <path d="M175 205 L200 233 L188 236 L175 222 L160 240 L152 236Z" fill="#efe9dc"/>
+        <path d="M262 228 L280 247 L268 249 L262 242 L254 250 L247 247Z" fill="#efe9dc"/>
+        <path d="M0 420 L60 350 L120 395 L190 320 L250 380 L320 330 L400 390 V520 H0Z" fill="#172244"/>
+        <g fill="none" stroke="#9fb0d4" stroke-width="1.5" opacity=".55">
+          <path d="M0 455 C60 445 110 470 170 460 S290 440 400 458"/>
+          <path d="M0 480 C70 470 120 495 190 485 S300 468 400 482"/>
+        </g>
+        <g transform="translate(70 452)">
+          <rect x="-34" y="-8" width="68" height="16" rx="2" fill="#efe9dc"/>
+          <rect x="-34" y="-8" width="68" height="16" rx="2" fill="none" stroke="#172244" stroke-width="2"/>
+          <ellipse cx="0" cy="-12" rx="30" ry="10" fill="#e4472e"/>
+          <path d="M-24 -14 C-12 -20 12 -20 24 -14" stroke="#ff8f78" stroke-width="2" fill="none"/>
+        </g>
+        <g transform="translate(150 470)">
+          <circle r="22" fill="#172244"/><circle r="22" fill="none" stroke="#efe9dc" stroke-width="3"/>
+          <circle r="16" fill="#efe9dc"/><circle r="8" fill="#e4472e"/><circle r="3" fill="#7fb36b"/>
+        </g>
+        <g transform="translate(205 476)">
+          <circle r="18" fill="#172244"/><circle r="18" fill="none" stroke="#efe9dc" stroke-width="3"/>
+          <circle r="12" fill="#efe9dc"/><circle r="6" fill="#ffb347"/>
+        </g>
+        <line x1="250" y1="500" x2="360" y2="430" stroke="#c9a96e" stroke-width="5" stroke-linecap="round"/>
+        <line x1="262" y1="508" x2="372" y2="442" stroke="#c9a96e" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="cell c-rate"><span class="tag" style="display:block">Рейтинг 2ГИС</span><b style="margin-top:14px">4,9</b><span>88 оценок, 30 отзывов</span><small>по открытой карточке кафе</small></div>
+  <div class="cell c-status">
+    <span class="ex">Пример статуса</span>
+    <div><div class="pill" id="pill"><i></i><span id="pillTxt">Принимаем заказы</span></div><p id="pillSub" style="margin-top:8px">Кафе само ставит этот статус на сайте</p></div>
+    <div class="switch" role="group" aria-label="Пример статуса"><button type="button" data-st="on" aria-pressed="true">Открыто</button><button type="button" data-st="off" aria-pressed="false">Закрыто</button></div>
+  </div>
+  <div class="cell c-feat"><div class="n">12</div><p><b>позиций в меню кафе</b>В 2ГИС их пока не видно. На полном сайте каждая будет с фото и ценой.</p></div>
+  <a class="cell c-order" href="#order"><div><b>Доставка</b><span>и навынос: собрать заказ в одно сообщение</span></div><svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="27" fill="none" stroke="#fff" stroke-width="2"/><path d="M18 28h20M30 20l8 8-8 8" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</div>
+
+<section class="sec" id="voices">
+  <div class="vlabel"><span>01</span>Отзывы</div>
+  <div class="inner">
+    <h2>«Почти <span>Япония</span>»</h2>
+    <p class="lead">Так одним словом описал кафе один из гостей. Остальные чаще всего пишут про вкус, обслуживание и красивый зал.</p>
+    <div class="strip">
+      <div class="q r"><p>«Блин, суши тут реально топ. Всё вкусно, порции классные»</p><small>гость, 2ГИС</small></div>
+      <div class="q"><p>«Өте дәмді әрі тез әзірлейді, іші таза, заманауи стильде жасалған»</p><small>гость, 2ГИС</small></div>
+      <div class="q"><p>«Очень вкусные суши и отличное обслуживание»</p><small>гость, 2ГИС</small></div>
+      <div class="q"><p>«Кафе очень красивый, эстетичный»</p><small>гость, 2ГИС</small></div>
+      <div class="q r"><p>«Очень вкусно, обслуживание 10/10»</p><small>гость, 2ГИС</small></div>
+      <div class="q"><p>«Тамактары жаксы, обслуживание де жаксы, рахмет»</p><small>гость, 2ГИС</small></div>
+    </div>
+    <p class="src">Отзывы из открытой карточки кафе в 2ГИС, без эмодзи. Листайте вбок.</p>
+  </div>
+</section>
+
+<section class="sec" id="menu">
+  <div class="vlabel"><span>02</span>Меню</div>
+  <div class="inner">
+    <h2>Что <span>заказать</span></h2>
+    <p class="lead">Отметьте, что хотите, и это сразу попадёт в заказ ниже. Точные позиции и цены подтвердит кафе.</p>
+    <div class="mgrid" id="mgrid"></div>
+  </div>
+</section>
+
+<section class="sec" id="order">
+  <div class="vlabel"><span>03</span>Заказ</div>
+  <div class="inner">
+    <h2>Доставка, <span>навынос</span>, стол</h2>
+    <div class="order">
+      <div>
+        <div class="tabs" role="group" aria-label="Тип заказа">
+          <button type="button" data-mode="deliv" aria-pressed="true">Доставка</button>
+          <button type="button" data-mode="take" aria-pressed="false">Навынос</button>
+          <button type="button" data-mode="table" aria-pressed="false">Стол</button>
+        </div>
+        <div class="f"><span class="l">Что заказать</span><div class="chips" id="chips"></div></div>
+        <div class="f"><label for="wish">Пожелания к заказу</label><textarea id="wish" placeholder="Например: без огурца, побольше соуса"></textarea></div>
+        <div class="f" id="fAddr"><label for="addr">Адрес в Нарынколе</label><input id="addr" placeholder="Улица и дом" autocomplete="off"></div>
+        <div class="f hide" id="fGuests"><span class="l">Сколько гостей</span><div class="chips" id="gchips"></div></div>
+        <div class="f"><span class="l" id="whenL">Когда</span><div class="chips" id="when"></div></div>
+      </div>
+      <aside class="receipt">
+        <div class="stamp">OSAKA</div>
+        <h3>Ваш заказ</h3>
+        <div class="msg" id="msg"></div>
+        <button class="btn red" type="button" id="send">Отправить в WhatsApp</button>
+        <small>В демо ничего не отправляется. На настоящем сайте это сообщение уйдёт в WhatsApp кафе.</small>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="hours">
+  <div class="vlabel"><span>04</span>Часы</div>
+  <div class="inner">
+    <h2>Открыто <span>или нет</span>, видно сразу</h2>
+    <p class="lead">Гостю не нужно ехать наугад. Кафе само отмечает на сайте, принимает ли оно заказы сегодня, и гость видит это до выхода из дома.</p>
+    <div class="hours">
+      <div>
+        <h3>Как это работает</h3>
+        <p>Администратор нажимает одну кнопку в телефоне: «принимаем заказы», «сегодня закрыто» или «откроемся позже». Статус сразу меняется на сайте и в кнопке заказа.</p>
+        <p>Когда кафе закрыто, сайт не предлагает отправить заказ и пишет, когда кафе снова откроется.</p>
+      </div>
+      <div>
+        <div class="phone" aria-hidden="true">
+          <div class="bar"><span>OSAKA · админ</span><span>●●●</span></div>
+          <div class="st"><div class="pill" id="pill2"><i></i><span id="pill2Txt">Принимаем заказы</span></div><b id="pill2Sub">Гости видят это на сайте</b></div>
+          <div class="switch" style="margin-top:12px"><button type="button" data-st="on" aria-pressed="true">Открыто</button><button type="button" data-st="off" aria-pressed="false">Закрыто</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="find">
+  <div class="vlabel"><span>05</span>Адрес</div>
+  <div class="inner">
+    <h2>Как <span>найти</span></h2>
+    <div class="find">
+      <div>
+        <dl>
+          <dt>Адрес</dt><dd>улица Рыскулова, 22, село Нарынкол, Райымбекский район</dd>
+          <dt>Instagram</dt><dd><a href="https://www.instagram.com/osaka.narynkol/" target="_blank" rel="noopener">@osaka.narynkol</a></dd>
+          <dt>Часы</dt><dd>Уточняйте в 2ГИС или у кафе. На полном сайте здесь будет точный график.</dd>
+        </dl>
+        <div class="acts">
+          <a class="btn paper" href="https://2gis.kz/almaty/firm/70000001101424425" target="_blank" rel="noopener">Открыть в 2ГИС</a>
+          <button class="btn line" type="button" id="call">Позвонить</button>
+        </div>
+      </div>
+      <div class="mnt" aria-hidden="true">
+        <svg viewBox="0 0 400 240">
+          <rect width="400" height="240" fill="#1e2c56"/>
+          <circle cx="300" cy="70" r="30" fill="#e4472e"/>
+          <path d="M0 190 L60 120 L100 150 L160 70 L210 130 L250 100 L320 160 L400 110 V240 H0Z" fill="#27396b"/>
+          <path d="M160 70 L182 96 L170 98 L160 86 L148 100 L140 96Z" fill="#efe9dc"/>
+          <path d="M0 220 L80 170 L150 205 L230 160 L300 200 L400 170 V240 H0Z" fill="#172244"/>
+          <circle cx="150" cy="196" r="7" fill="#ff6a4f"/><circle cx="150" cy="196" r="14" fill="none" stroke="#ff6a4f" stroke-width="2" opacity=".6"/>
+          <text x="166" y="190" fill="#efe9dc" font-family="Oswald" font-size="15" letter-spacing="2">НАРЫНКОЛ</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><b>Osaka</b> · демо-версия сайта, сделанная студией CIDZO. Это не официальный сайт кафе. Рейтинг, отзывы, адрес и услуги взяты из открытой карточки кафе в 2ГИС. Блюда показаны по категориям из карточки, без цен: в полной версии будет меню кафе с ценами и фото. Заказы и брони в демо никуда не отправляются, данные не сохраняются.</footer>
+</div>
+
+<nav class="mbar" aria-label="Быстрые действия"><a href="#menu">Меню</a><a class="p" href="#order">Заказать</a></nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="card"><span class="demo">Демо-сайт</span><h4 id="shT"></h4><div class="m" id="shM"></div><p id="shN"></p><button class="btn" type="button" id="shC">Понятно</button></div>
+</div>
+
+<script>
+(function(){
+var CAT=[
+ {id:"roll",n:"Суши и роллы",d:"Гости хвалят: «суши тут реально топ»",svg:'<rect width="160" height="120" fill="#1e2c56"/><g transform="translate(80 64)"><g><circle cx="-40" r="22" fill="#172244"/><circle cx="-40" r="22" fill="none" stroke="#efe9dc" stroke-width="3"/><circle cx="-40" r="15" fill="#efe9dc"/><circle cx="-40" r="7" fill="#e4472e"/><circle cx="-36" cy="-3" r="3" fill="#7fb36b"/></g><g><circle r="22" fill="#172244"/><circle r="22" fill="none" stroke="#efe9dc" stroke-width="3"/><circle r="15" fill="#efe9dc"/><circle r="7" fill="#ffb347"/><circle cx="3" cy="3" r="3" fill="#7fb36b"/></g><g><circle cx="40" r="22" fill="#172244"/><circle cx="40" r="22" fill="none" stroke="#efe9dc" stroke-width="3"/><circle cx="40" r="15" fill="#efe9dc"/><circle cx="40" r="7" fill="#e4472e"/></g></g>'},
+ {id:"fries",n:"Картофель фри",d:"Есть в карточке кафе в 2ГИС",svg:'<rect width="160" height="120" fill="#1e2c56"/><g transform="translate(80 0)"><g fill="#f2c14e"><rect x="-26" y="22" width="9" height="56" rx="2" transform="rotate(-10 -22 50)"/><rect x="-14" y="16" width="9" height="62" rx="2"/><rect x="-2" y="20" width="9" height="58" rx="2" transform="rotate(6 2 50)"/><rect x="10" y="24" width="9" height="54" rx="2" transform="rotate(12 14 50)"/><rect x="-8" y="28" width="9" height="50" rx="2" transform="rotate(-4 -4 50)"/></g><path d="M-34 52 H34 L26 104 H-26Z" fill="#e4472e"/><path d="M-34 52 H34" stroke="#efe9dc" stroke-width="3"/><circle cy="78" r="9" fill="none" stroke="#efe9dc" stroke-width="2.5"/></g>'}
+];
+var mode="deliv",sel={roll:1},when="asap",guests=2,st="on";
+var WHEN={deliv:[["asap","Как можно скорее"],["h1","Через час"],["eve","К вечеру"]],take:[["asap","Заберу через 30 минут"],["h1","Через час"],["eve","К вечеру"]],table:[["asap","Сегодня вечером"],["h1","Завтра днём"],["eve","Завтра вечером"]]};
+function $(i){return document.getElementById(i);}
+function chip(label,on,fn){var b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",on);b.onclick=fn;return b;}
+function renderMenu(){var g=$("mgrid");g.innerHTML="";CAT.forEach(function(c){var on=!!sel[c.id];var d=document.createElement("div");d.className="mi";d.innerHTML='<svg viewBox="0 0 160 120" aria-hidden="true">'+c.svg+'</svg><h3>'+c.n+'</h3><p>'+c.d+'</p>';var b=chip(on?"В заказе":"+ В заказ",on,function(){toggle(c.id);});d.appendChild(b);g.appendChild(d);});var e=document.createElement("div");e.className="mi more";e.innerHTML='<div class="ph"><b>12</b></div><h3>Всё меню кафе</h3><p>12 позиций с ценами и фото добавим из меню Osaka</p>';g.appendChild(e);}
+function renderChips(){var c=$("chips");c.innerHTML="";CAT.forEach(function(x){c.appendChild(chip(x.n,!!sel[x.id],function(){toggle(x.id);}));});
+ var w=$("when");w.innerHTML="";WHEN[mode].forEach(function(x){w.appendChild(chip(x[1],x[0]===when,function(){when=x[0];renderAll();}));});
+ var gc=$("gchips");gc.innerHTML="";[2,4,6,8].forEach(function(n){gc.appendChild(chip(n+(n===8?"+":"")+" гостей",n===guests,function(){guests=n;renderAll();}));});
+ $("fAddr").classList.toggle("hide",mode!=="deliv");$("fGuests").classList.toggle("hide",mode!=="table");
+ $("whenL").textContent=mode==="table"?"Когда придёте":mode==="take"?"Когда заберёте":"Когда привезти";
+ document.querySelectorAll(".tabs button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.mode===mode);});}
+function msg(){
+ var items=CAT.filter(function(c){return sel[c.id];}).map(function(c){return c.n.toLowerCase();});
+ var w=WHEN[mode].filter(function(x){return x[0]===when;})[0][1];
+ var t="Здравствуйте!\n";
+ if(mode==="table"){t+="Хочу забронировать стол через сайт.\nГостей: "+guests+(guests===8?"+":"")+"\nКогда: "+w;if(items.length)t+="\nХотим заказать: "+items.join(", ");}
+ else{t+=(mode==="deliv"?"Хочу заказать доставку через сайт.":"Хочу заказать навынос через сайт.")+"\nЧто: "+(items.length?items.join(", "):"подскажите, что есть сегодня")+"\nКогда: "+w;if(mode==="deliv")t+="\nАдрес: "+($("addr").value.trim()||"напишу отдельно");}
+ var wish=$("wish").value.trim();if(wish)t+="\nПожелания: "+wish;
+ t+="\n\nПодскажите, пожалуйста, сумму и время.";return t;}
+function renderAll(){renderChips();$("msg").textContent=st==="on"?msg():"Сейчас кафе отметило, что не принимает заказы. Заказ можно будет отправить, когда кафе откроется.";
+ var s=$("send");s.disabled=st!=="on";s.style.opacity=st==="on"?1:.45;s.textContent=st==="on"?"Отправить в WhatsApp":"Кафе сейчас закрыто";}
+function toggle(id){if(sel[id])delete sel[id];else sel[id]=1;renderMenu();renderAll();}
+function setSt(v){st=v;document.querySelectorAll("[data-st]").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.st===v);});
+ var on=v==="on";["pill","pill2"].forEach(function(id){$(id).classList.toggle("off",!on);});
+ $("pillTxt").textContent=$("pill2Txt").textContent=on?"Принимаем заказы":"Сегодня закрыто";
+ $("pillSub").textContent=on?"Кафе само ставит этот статус на сайте":"Гость видит это до того, как поедет";
+ $("pill2Sub").textContent=on?"Гости видят это на сайте":"Кнопка заказа на сайте отключена";renderAll();}
+document.querySelectorAll("[data-st]").forEach(function(b){b.onclick=function(){setSt(b.dataset.st);};});
+document.querySelectorAll(".tabs button").forEach(function(b){b.onclick=function(){mode=b.dataset.mode;when="asap";renderAll();};});
+$("wish").addEventListener("input",renderAll);$("addr").addEventListener("input",renderAll);
+var sh=$("sheet"),last;
+function open(t,m,n){last=document.activeElement;$("shT").textContent=t;$("shM").textContent=m;$("shN").textContent=n;sh.classList.add("open");$("shC").focus();}
+function close(){sh.classList.remove("open");if(last)last.focus();}
+$("send").onclick=function(){if(st==="on")open("Так заказ придёт кафе",msg(),"Это демо: сообщение никуда не отправляется, адрес и пожелания нигде не сохраняются. На настоящем сайте сообщение откроется в WhatsApp кафе.");};
+$("call").onclick=function(){open("Звонок в кафе","На настоящем сайте эта кнопка сразу наберёт номер кафе.","В демо мы не звоним и не показываем номер.");};
+$("shC").onclick=close;sh.addEventListener("click",function(e){if(e.target===sh)close();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sh.classList.contains("open"))close();});
+renderMenu();renderAll();
+})();
+</script>
+</body>
+</html>
