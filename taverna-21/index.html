@@ -78,6 +78,10 @@ h2{font:400 clamp(36px,4.6vw,62px)/1 var(--disp);margin-top:10px}
 .ex h3{font:400 30px/1.05 var(--disp);margin-top:6px}
 .ex p{font-size:14.5px;color:var(--muted);margin-top:8px;flex:1}
 .ex q{display:block;font:400 18px/1.3 var(--disp);color:var(--plaster);margin-top:10px;quotes:"«" "»"}
+.pr{font:400 22px/1 var(--disp);color:var(--brass2);margin-top:8px}
+.pr small{font:400 13px var(--body);color:var(--muted)}
+.line .nm small{display:block;font:400 13px/1.3 var(--body);color:#7a6a4a;margin-top:4px}
+.sumn{font-size:12.5px;color:#7a6a4a;margin:-4px 0 10px}
 .add{margin-top:16px;align-self:stretch;min-height:48px;padding:0 16px;font-size:15px;font-weight:600;background:var(--brass);color:#1c1608}
 .add:hover{background:var(--brass2)}
 .qty{margin-top:16px;display:flex;align-items:center;justify-content:space-between;min-height:48px;box-shadow:inset 0 0 0 1px var(--brass);color:var(--brass2)}
@@ -120,7 +124,7 @@ body.has-cart .cbar{transform:translate(-50%,0)}
 .tchips button[aria-pressed="true"]{background:var(--bg);color:var(--plaster);box-shadow:none}
 .tchips input{width:120px;height:44px}
 .sum{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#5a4e36;margin-bottom:10px}
-.sum b{color:#2a2418;font-weight:600}
+.sum b{color:#2a2418;font-weight:600;font-size:18px;white-space:nowrap}
 .send2{width:100%;min-height:52px;background:var(--bg);color:var(--plaster);font-weight:600;font-size:16px}
 .send2:hover{background:var(--bg3)}
 .err{font-size:13.5px;color:#a3361a;min-height:0;margin-top:6px}
@@ -311,9 +315,9 @@ footer b{color:var(--plaster);font-weight:500}
 
 <section class="hall" id="kitchen">
   <div class="wrap">
-    <div class="hh"><div class="num">I</div><div><small>Зал первый</small><h2>Кухня</h2><p>Блюда, о которых гости пишут в отзывах. Добавьте блюда в заказ: внизу появится панель, через неё заказ оформляется в один шаг.</p></div></div>
+    <div class="hh"><div class="num">I</div><div><small>Зал первый</small><h2>Кухня</h2><p>Блюда, о которых гости пишут в отзывах. Добавьте блюда в заказ: внизу появится панель с суммой, а корзина откроется снизу. Цены примерные.</p></div></div>
     <div class="exh" id="exh"></div>
-    <p class="note">Цен и фото блюд здесь нет специально. В полной версии будут настоящие фото из кафе, чтобы гость видел ровно то блюдо, которое ему принесут, и цены из меню.</p>
+    <p class="note">Цены примерные: в 2ГИС меню кафе не показано, поэтому мы поставили ориентир по среднему чеку. В полной версии будут цены из меню кафе и настоящие фото, чтобы гость видел ровно то блюдо, которое ему принесут.</p>
   </div>
 </section>
 
@@ -388,7 +392,7 @@ footer b{color:var(--plaster);font-weight:500}
   </div>
 </section>
 
-<footer><div class="wrap"><b>Таверна 21</b> · демо-версия сайта, сделанная студией CIDZO. Это не официальный сайт кафе. Рейтинг, отзывы и адрес взяты из открытой карточки кафе в 2ГИС, отзывы приведены дословно или кратко пересказаны. Цен, фото и часов работы нет: их добавим из материалов кафе. Брони и заказы в демо никуда не отправляются.</div></footer>
+<footer><div class="wrap"><b>Таверна 21</b> · демо-версия сайта, сделанная студией CIDZO. Это не официальный сайт кафе. Рейтинг, отзывы и адрес взяты из открытой карточки кафе в 2ГИС, отзывы приведены дословно или кратко пересказаны. Цены на сайте примерные, фото и часов работы нет: всё это добавим из материалов кафе. Брони и заказы в демо никуда не отправляются.</div></footer>
 
 <div class="cbar" id="cbar" aria-live="polite"><div class="ic" id="cN">0</div><div class="tx"><b id="cT">В заказе</b><span id="cS"></span></div><button class="go" type="button" id="cGo">Оформить</button></div>
 
@@ -409,31 +413,33 @@ footer b{color:var(--plaster);font-weight:500}
 <script>
 (function(){
 var DISH=[
- {id:"shash",n:"Шашлык",no:"Экспонат № 1",d:"Гости хвалят его в отзывах.",q:"Сочный, ароматный, отлично прожаренный",svg:'<svg viewBox="0 0 200 150"><ellipse cx="100" cy="80" rx="88" ry="54" fill="#efe6d4"/><ellipse cx="100" cy="80" rx="72" ry="42" fill="none" stroke="#d6c7a6" stroke-width="2"/><g><line x1="24" y1="62" x2="176" y2="78" stroke="#8c6a4a" stroke-width="3" stroke-linecap="round"/><g fill="#7a2e16"><rect x="48" y="56" width="18" height="16" rx="5"/><rect x="72" y="58" width="18" height="16" rx="5" fill="#a24a22"/><rect x="96" y="61" width="18" height="16" rx="5"/><rect x="120" y="63" width="18" height="16" rx="5" fill="#a24a22"/></g><line x1="24" y1="88" x2="176" y2="104" stroke="#8c6a4a" stroke-width="3" stroke-linecap="round"/><g fill="#7a2e16"><rect x="52" y="82" width="18" height="16" rx="5" fill="#a24a22"/><rect x="76" y="84" width="18" height="16" rx="5"/><rect x="100" y="87" width="18" height="16" rx="5" fill="#a24a22"/><rect x="124" y="89" width="18" height="16" rx="5"/></g></g><g stroke="#f5f0e4" stroke-width="3" fill="none" stroke-linecap="round"><path d="M44 112c10-5 18-5 28 0"/><path d="M128 50c10 5 18 5 28 0"/></g></svg>'},
- {id:"sirne",n:"Сірне",no:"Экспонат № 2",d:"Мясное горячее, которое гости упоминают в отзывах.",q:"",svg:'<svg viewBox="0 0 200 150"><ellipse cx="100" cy="80" rx="80" ry="56" fill="#efe6d4"/><ellipse cx="100" cy="80" rx="64" ry="42" fill="none" stroke="#d6c7a6" stroke-width="2"/><g fill="#7a2e16"><rect x="58" y="56" width="30" height="24" rx="9"/><rect x="94" y="52" width="28" height="22" rx="9" fill="#a24a22"/><rect x="76" y="82" width="30" height="24" rx="9" fill="#a24a22"/><rect x="112" y="78" width="26" height="22" rx="9"/></g><g fill="#e8c97a"><circle cx="52" cy="96" r="7"/><circle cx="146" cy="62" r="6"/><circle cx="140" cy="104" r="6"/></g></svg>'},
- {id:"pizza",n:"Пицца",no:"Экспонат № 3",d:"Есть в меню кафе.",q:"",svg:'<svg viewBox="0 0 200 150"><circle cx="100" cy="76" r="60" fill="#e0a85a"/><circle cx="100" cy="76" r="50" fill="#f2d48a"/><g fill="#b2361f"><circle cx="80" cy="58" r="9"/><circle cx="118" cy="56" r="9"/><circle cx="96" cy="84" r="9"/><circle cx="126" cy="92" r="9"/><circle cx="72" cy="96" r="8"/></g><g stroke="#e0a85a" stroke-width="2"><line x1="100" y1="16" x2="100" y2="136"/><line x1="40" y1="76" x2="160" y2="76"/></g></svg>'}
+ {id:"shash",p:1800,u:"шампур",n:"Шашлык",no:"Экспонат № 1",d:"Гости хвалят его в отзывах.",q:"Сочный, ароматный, отлично прожаренный",svg:'<svg viewBox="0 0 200 150"><ellipse cx="100" cy="80" rx="88" ry="54" fill="#efe6d4"/><ellipse cx="100" cy="80" rx="72" ry="42" fill="none" stroke="#d6c7a6" stroke-width="2"/><g><line x1="24" y1="62" x2="176" y2="78" stroke="#8c6a4a" stroke-width="3" stroke-linecap="round"/><g fill="#7a2e16"><rect x="48" y="56" width="18" height="16" rx="5"/><rect x="72" y="58" width="18" height="16" rx="5" fill="#a24a22"/><rect x="96" y="61" width="18" height="16" rx="5"/><rect x="120" y="63" width="18" height="16" rx="5" fill="#a24a22"/></g><line x1="24" y1="88" x2="176" y2="104" stroke="#8c6a4a" stroke-width="3" stroke-linecap="round"/><g fill="#7a2e16"><rect x="52" y="82" width="18" height="16" rx="5" fill="#a24a22"/><rect x="76" y="84" width="18" height="16" rx="5"/><rect x="100" y="87" width="18" height="16" rx="5" fill="#a24a22"/><rect x="124" y="89" width="18" height="16" rx="5"/></g></g><g stroke="#f5f0e4" stroke-width="3" fill="none" stroke-linecap="round"><path d="M44 112c10-5 18-5 28 0"/><path d="M128 50c10 5 18 5 28 0"/></g></svg>'},
+ {id:"sirne",p:3500,u:"порция",n:"Сірне",no:"Экспонат № 2",d:"Мясное горячее, которое гости упоминают в отзывах.",q:"",svg:'<svg viewBox="0 0 200 150"><ellipse cx="100" cy="80" rx="80" ry="56" fill="#efe6d4"/><ellipse cx="100" cy="80" rx="64" ry="42" fill="none" stroke="#d6c7a6" stroke-width="2"/><g fill="#7a2e16"><rect x="58" y="56" width="30" height="24" rx="9"/><rect x="94" y="52" width="28" height="22" rx="9" fill="#a24a22"/><rect x="76" y="82" width="30" height="24" rx="9" fill="#a24a22"/><rect x="112" y="78" width="26" height="22" rx="9"/></g><g fill="#e8c97a"><circle cx="52" cy="96" r="7"/><circle cx="146" cy="62" r="6"/><circle cx="140" cy="104" r="6"/></g></svg>'},
+ {id:"pizza",p:3000,u:"пицца",n:"Пицца",no:"Экспонат № 3",d:"Есть в меню кафе.",q:"",svg:'<svg viewBox="0 0 200 150"><circle cx="100" cy="76" r="60" fill="#e0a85a"/><circle cx="100" cy="76" r="50" fill="#f2d48a"/><g fill="#b2361f"><circle cx="80" cy="58" r="9"/><circle cx="118" cy="56" r="9"/><circle cx="96" cy="84" r="9"/><circle cx="126" cy="92" r="9"/><circle cx="72" cy="96" r="8"/></g><g stroke="#e0a85a" stroke-width="2"><line x1="100" y1="16" x2="100" y2="136"/><line x1="40" y1="76" x2="160" y2="76"/></g></svg>'}
 ];
 var OCC=[["road","Обед в дороге"],["fam","С семьёй на выходных"],["big","Большая компания"],["date","Свой повод"]];
 var occ="road",g=4,cart={},mode="take",when="asap",custom="",name="",step="form";
 function $(i){return document.getElementById(i);}
 function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");}
+function total(){var t=0;DISH.forEach(function(d){if(cart[d.id])t+=d.p*cart[d.id];});return t;}
 function count(){var n=0;for(var k in cart)n+=cart[k];return n;}
 function word(n){var a=n%10,b=n%100;if(a===1&&b!==11)return"блюдо";if(a>=2&&a<=4&&(b<12||b>14))return"блюда";return"блюд";}
 function itemsText(){return DISH.filter(function(d){return cart[d.id];}).map(function(d){return d.n.toLowerCase()+" × "+cart[d.id];});}
 function setQty(id,v){if(v<=0)delete cart[id];else cart[id]=Math.min(v,50);renderAll();}
 function qtyEl(id,label){var w=document.createElement("div");w.className="qty";w.innerHTML='<button type="button" aria-label="Убрать одну порцию: '+label+'">−</button><output aria-live="polite">'+cart[id]+'</output><button type="button" aria-label="Добавить ещё порцию: '+label+'">+</button>';var b=w.querySelectorAll("button");b[0].onclick=function(){setQty(id,(cart[id]||0)-1);};b[1].onclick=function(){setQty(id,(cart[id]||0)+1);};return w;}
-function renderExh(){var e=$("exh");e.innerHTML="";DISH.forEach(function(d){var x=document.createElement("article");x.className="ex";x.innerHTML='<div class="pic" aria-hidden="true">'+d.svg+'</div><div class="lbl"><span class="no">'+d.no+'</span><h3>'+d.n+'</h3><p>'+d.d+'</p>'+(d.q?'<q>'+d.q+'</q>':'')+'</div>';var l=x.querySelector(".lbl");
+function renderExh(){var e=$("exh");e.innerHTML="";DISH.forEach(function(d){var x=document.createElement("article");x.className="ex";x.innerHTML='<div class="pic" aria-hidden="true">'+d.svg+'</div><div class="lbl"><span class="no">'+d.no+'</span><h3>'+d.n+'</h3><div class="pr">≈ '+fmt(d.p)+' ₸ <small>/ '+d.u+'</small></div><p>'+d.d+'</p>'+(d.q?'<q>'+d.q+'</q>':'')+'</div>';var l=x.querySelector(".lbl");
  if(cart[d.id])l.appendChild(qtyEl(d.id,d.n));else{var a=document.createElement("button");a.type="button";a.className="add";a.textContent="Добавить в заказ";a.onclick=function(){setQty(d.id,1);};l.appendChild(a);}
  e.appendChild(x);});}
-function renderBar(){var n=count();document.body.classList.toggle("has-cart",n>0);$("cN").textContent=n;$("cT").textContent=n+" "+word(n)+" в заказе";$("cS").textContent=itemsText().join(", ");}
+function renderBar(){var n=count();document.body.classList.toggle("has-cart",n>0);$("cN").textContent=n;$("cT").textContent=n+" "+word(n)+" в заказе";$("cS").textContent="≈ "+fmt(total())+" ₸ · цены примерные";$("cGo").textContent="Корзина";}
 function timeLabel(){if(when==="asap")return"как можно скорее";if(when==="30")return"через 30 минут";if(when==="60")return"через час";return custom?("к "+custom):"время уточню";}
-function orderMsg(){var t="Здравствуйте!\nХочу сделать заказ через сайт.\n\n"+itemsText().map(function(x){return"• "+x;}).join("\n")+"\n\n"+(mode==="take"?"Заберу сам":"Поем у вас в кафе")+", "+timeLabel()+".";if(name.trim())t+="\nИмя: "+name.trim();return t+"\n\nПодскажите, пожалуйста, сумму.";}
+function orderMsg(){var t="Здравствуйте!\nХочу сделать заказ через сайт.\n\n"+itemsText().map(function(x){return"• "+x;}).join("\n")+"\n\n"+(mode==="take"?"Заберу сам":"Поем у вас в кафе")+", "+timeLabel()+".";if(name.trim())t+="\nИмя: "+name.trim();return t+"\n\nПо сайту выходит примерно "+fmt(total())+" ₸. Подтвердите, пожалуйста, сумму.";}
 function renderCart(){var b=$("cBody"),f=$("cFoot");
  if(step==="done"){b.innerHTML='<div class="done"><div class="ok">✓</div><h5>Заказ собран</h5><p>Так он придёт кафе в WhatsApp. Это демо, поэтому сообщение никуда не ушло, а имя нигде не сохранилось.</p><div class="m">'+esc(orderMsg())+'</div></div>';
   f.innerHTML='<button type="button" class="send2" id="cNew">Понятно</button>';$("cNew").onclick=function(){cart={};step="form";closeCart();renderAll();};return;}
  if(!count()){b.innerHTML='<p style="padding:24px 0;color:#5a4e36">В заказе пока пусто.</p>';f.innerHTML='<button type="button" class="send2" id="cBack">Выбрать блюда</button>';$("cBack").onclick=function(){closeCart();location.hash="kitchen";};return;}
  b.innerHTML="";
- DISH.forEach(function(d){if(!cart[d.id])return;var r=document.createElement("div");r.className="line";r.innerHTML='<div class="nm">'+d.n+'</div>';r.appendChild(qtyEl(d.id,d.n));b.appendChild(r);});
+ DISH.forEach(function(d){if(!cart[d.id])return;var r=document.createElement("div");r.className="line";r.innerHTML='<div class="nm">'+d.n+'<small>≈ '+fmt(d.p*cart[d.id])+' ₸</small></div>';r.appendChild(qtyEl(d.id,d.n));b.appendChild(r);});
  var rest=DISH.filter(function(d){return!cart[d.id];});
  if(rest.length){var m=document.createElement("div");m.className="more";rest.forEach(function(d){var x=document.createElement("button");x.type="button";x.textContent="+ "+d.n;x.onclick=function(){setQty(d.id,1);};m.appendChild(x);});b.appendChild(m);}
  var form=document.createElement("div");
@@ -446,7 +452,7 @@ function renderCart(){var b=$("cBody"),f=$("cFoot");
  $("cTime").addEventListener("change",function(){custom=this.value;when=custom?"own":"asap";renderCart();});
  $("cName").addEventListener("input",function(){name=this.value;renderFoot();});
  renderFoot();}
-function renderFoot(){var n=count();$("cFoot").innerHTML='<div class="sum"><span>'+n+' '+word(n)+' · '+(mode==="take"?"заберу сам":"поем в кафе")+' · '+timeLabel()+'</span><b>сумму назовёт кафе</b></div><button type="button" class="send2" id="cSend">Отправить заказ в WhatsApp</button>';$("cSend").onclick=function(){step="done";renderCart();};}
+function renderFoot(){var n=count();$("cFoot").innerHTML='<div class="sum"><span>'+n+' '+word(n)+' · '+(mode==="take"?"заберу сам":"поем в кафе")+' · '+timeLabel()+'</span><b>≈ '+fmt(total())+' ₸</b></div><div class="sumn">Цены примерные. Точную сумму подтвердит кафе.</div><button type="button" class="send2" id="cSend">Отправить заказ в WhatsApp</button>';$("cSend").onclick=function(){step="done";renderCart();};}
 var cartEl=$("cart"),lastF;
 function openCart(){lastF=document.activeElement;step="form";renderCart();cartEl.classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){$("cClose").focus();},50);}
 function closeCart(){cartEl.classList.remove("open");document.body.style.overflow="";if(lastF&&lastF.focus)lastF.focus();}
