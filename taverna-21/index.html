@@ -78,9 +78,59 @@ h2{font:400 clamp(36px,4.6vw,62px)/1 var(--disp);margin-top:10px}
 .ex h3{font:400 30px/1.05 var(--disp);margin-top:6px}
 .ex p{font-size:14.5px;color:var(--muted);margin-top:8px;flex:1}
 .ex q{display:block;font:400 18px/1.3 var(--disp);color:var(--plaster);margin-top:10px;quotes:"«" "»"}
-.ex button{margin-top:16px;align-self:flex-start;padding:11px 16px;font-size:14px;font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
-.ex button:hover{box-shadow:inset 0 0 0 1px var(--brass2);color:var(--brass2)}
-.ex button[aria-pressed="true"]{background:var(--brass);color:#1c1608;box-shadow:none}
+.add{margin-top:16px;align-self:stretch;min-height:48px;padding:0 16px;font-size:15px;font-weight:600;background:var(--brass);color:#1c1608}
+.add:hover{background:var(--brass2)}
+.qty{margin-top:16px;display:flex;align-items:center;justify-content:space-between;min-height:48px;box-shadow:inset 0 0 0 1px var(--brass);color:var(--brass2)}
+.qty button{width:52px;height:48px;font-size:24px;line-height:1;color:var(--brass2)}
+.qty button:hover{background:rgba(212,166,74,.12)}
+.qty output{font:400 26px/1 var(--disp);color:var(--plaster)}
+/* cart bar */
+.cbar{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:45;width:min(560px,calc(100% - 24px));display:flex;align-items:center;gap:12px;background:var(--plaster);color:#2a2418;padding:10px 10px 10px 18px;box-shadow:0 18px 40px rgba(0,0,0,.4);transition:transform .25s}
+body.has-cart .cbar{transform:translate(-50%,0)}
+.cbar .ic{width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--brass2);display:grid;place-items:center;font:400 20px/1 var(--disp);flex:none}
+.cbar .tx{flex:1;min-width:0;line-height:1.25}
+.cbar .tx b{display:block;font-size:15px}
+.cbar .tx span{font-size:12.5px;color:#7a6a4a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.cbar .go{min-height:48px;padding:0 20px;background:var(--bg);color:var(--plaster);font-weight:600;font-size:15px;flex:none}
+/* cart sheet */
+.cart{position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(5,22,21,.72);opacity:0;pointer-events:none;transition:opacity .2s}
+.cart.open{opacity:1;pointer-events:auto}
+.cp{width:min(560px,100%);max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;background:var(--plaster);color:#2a2418;transform:translateY(30px);transition:transform .25s}
+.cart.open .cp{transform:none}
+.cp header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 12px;border-bottom:1px solid rgba(42,36,24,.15)}
+.cp header h4{font:400 28px/1 var(--disp)}
+.cp header button{width:44px;height:44px;font-size:26px;line-height:1;color:#5a4e36}
+.cp .body{overflow:auto;padding:6px 18px 10px;-webkit-overflow-scrolling:touch}
+.cp .foot{padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid rgba(42,36,24,.15);background:#e8dcc4}
+.line{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid rgba(42,36,24,.12)}
+.line .nm{flex:1;font:400 22px/1.1 var(--disp)}
+.line .qty{margin:0;min-height:44px;box-shadow:inset 0 0 0 1px rgba(42,36,24,.35);color:#2a2418}
+.line .qty button{width:44px;height:44px;color:#2a2418}
+.line .qty output{color:#2a2418;min-width:28px;text-align:center;font-size:22px}
+.more{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 2px}
+.more button{padding:9px 12px;font-size:14px;box-shadow:inset 0 0 0 1px rgba(42,36,24,.3)}
+.fl{margin-top:16px}
+.fl > span,.fl > label{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#7a6a4a;margin-bottom:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;box-shadow:inset 0 0 0 1px rgba(42,36,24,.3)}
+.seg button{min-height:48px;font-size:15px;font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--plaster)}
+.cp input{width:100%;height:48px;border:1px solid rgba(42,36,24,.3);background:#f8f2e5;padding:0 12px;font-size:16px;color:#2a2418}
+.tchips{display:flex;gap:8px;flex-wrap:wrap}
+.tchips button{min-height:44px;padding:0 14px;font-size:14.5px;box-shadow:inset 0 0 0 1px rgba(42,36,24,.3)}
+.tchips button[aria-pressed="true"]{background:var(--bg);color:var(--plaster);box-shadow:none}
+.tchips input{width:120px;height:44px}
+.sum{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#5a4e36;margin-bottom:10px}
+.sum b{color:#2a2418;font-weight:600}
+.send2{width:100%;min-height:52px;background:var(--bg);color:var(--plaster);font-weight:600;font-size:16px}
+.send2:hover{background:var(--bg3)}
+.err{font-size:13.5px;color:#a3361a;min-height:0;margin-top:6px}
+.done{text-align:center;padding:18px 0 6px}
+.done .ok{width:56px;height:56px;border-radius:50%;background:var(--bg);color:var(--brass2);display:grid;place-items:center;margin:0 auto;font-size:26px}
+.done h5{font:400 28px/1.1 var(--disp);margin-top:12px}
+.done p{font-size:14px;color:#5a4e36;margin-top:8px}
+.done .m{text-align:left;margin-top:14px;background:#e1f2d9;padding:14px 16px;font-size:14.5px;white-space:pre-line;color:#1d2e18}
+body.has-cart .mbar{display:none!important}
+body.has-cart footer{padding-bottom:140px}
 .note{margin-top:26px;font-size:14px;color:var(--muted);border-left:2px solid var(--brass);padding-left:14px;max-width:760px}
 
 /* interior quotes gallery */
@@ -261,7 +311,7 @@ footer b{color:var(--plaster);font-weight:500}
 
 <section class="hall" id="kitchen">
   <div class="wrap">
-    <div class="hh"><div class="num">I</div><div><small>Зал первый</small><h2>Кухня</h2><p>Блюда, о которых гости пишут в отзывах. Отметьте, что хотите заказать к приезду, и это попадёт в бронь ниже.</p></div></div>
+    <div class="hh"><div class="num">I</div><div><small>Зал первый</small><h2>Кухня</h2><p>Блюда, о которых гости пишут в отзывах. Добавьте блюда в заказ: внизу появится панель, через неё заказ оформляется в один шаг.</p></div></div>
     <div class="exh" id="exh"></div>
     <p class="note">Цен и фото блюд здесь нет специально. В полной версии будут настоящие фото из кафе, чтобы гость видел ровно то блюдо, которое ему принесут, и цены из меню.</p>
   </div>
@@ -297,7 +347,7 @@ footer b{color:var(--plaster);font-weight:500}
           </div>
           <div class="hint" id="hint"></div>
         </div>
-        <div class="grp"><span>Заказать к приезду</span><div class="chips" id="pre"></div></div>
+        <div class="grp"><span>Блюда к приезду</span><div id="preTxt" style="font-size:15px"></div></div>
       </div>
       <div class="stub">
         <div class="t">Корешок · сообщение кафе</div>
@@ -340,6 +390,16 @@ footer b{color:var(--plaster);font-weight:500}
 
 <footer><div class="wrap"><b>Таверна 21</b> · демо-версия сайта, сделанная студией CIDZO. Это не официальный сайт кафе. Рейтинг, отзывы и адрес взяты из открытой карточки кафе в 2ГИС, отзывы приведены дословно или кратко пересказаны. Цен, фото и часов работы нет: их добавим из материалов кафе. Брони и заказы в демо никуда не отправляются.</div></footer>
 
+<div class="cbar" id="cbar" aria-live="polite"><div class="ic" id="cN">0</div><div class="tx"><b id="cT">В заказе</b><span id="cS"></span></div><button class="go" type="button" id="cGo">Оформить</button></div>
+
+<div class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartT">
+  <div class="cp">
+    <header><h4 id="cartT">Ваш заказ</h4><button type="button" id="cClose" aria-label="Закрыть">×</button></header>
+    <div class="body" id="cBody"></div>
+    <div class="foot" id="cFoot"></div>
+  </div>
+</div>
+
 <nav class="mbar" aria-label="Быстрые действия"><a href="#kitchen">Кухня</a><a class="p" href="#book">Забронировать</a></nav>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
@@ -354,32 +414,61 @@ var DISH=[
  {id:"pizza",n:"Пицца",no:"Экспонат № 3",d:"Есть в меню кафе.",q:"",svg:'<svg viewBox="0 0 200 150"><circle cx="100" cy="76" r="60" fill="#e0a85a"/><circle cx="100" cy="76" r="50" fill="#f2d48a"/><g fill="#b2361f"><circle cx="80" cy="58" r="9"/><circle cx="118" cy="56" r="9"/><circle cx="96" cy="84" r="9"/><circle cx="126" cy="92" r="9"/><circle cx="72" cy="96" r="8"/></g><g stroke="#e0a85a" stroke-width="2"><line x1="100" y1="16" x2="100" y2="136"/><line x1="40" y1="76" x2="160" y2="76"/></g></svg>'}
 ];
 var OCC=[["road","Обед в дороге"],["fam","С семьёй на выходных"],["big","Большая компания"],["date","Свой повод"]];
-var occ="road",sel={shash:1},g=4;
+var occ="road",g=4,cart={},mode="take",when="asap",custom="",name="",step="form";
 function $(i){return document.getElementById(i);}
-function chip(t,on,fn){var b=document.createElement("button");b.type="button";b.textContent=t;b.setAttribute("aria-pressed",on);b.onclick=fn;return b;}
-function renderExh(){var e=$("exh");e.innerHTML="";DISH.forEach(function(d){var on=!!sel[d.id];var x=document.createElement("article");x.className="ex";x.innerHTML='<div class="pic" aria-hidden="true">'+d.svg+'</div><div class="lbl"><span class="no">'+d.no+'</span><h3>'+d.n+'</h3><p>'+d.d+'</p>'+(d.q?'<q>'+d.q+'</q>':'')+'</div>';x.querySelector(".lbl").appendChild(chip(on?"В брони":"+ К приезду",on,function(){toggle(d.id);}));e.appendChild(x);});}
-function render(){
- var o=$("occ");o.innerHTML="";OCC.forEach(function(x){o.appendChild(chip(x[1],x[0]===occ,function(){occ=x[0];if(occ==="big"&&g<10)g=12;render();}));});
- var p=$("pre");p.innerHTML="";DISH.forEach(function(d){p.appendChild(chip(d.n,!!sel[d.id],function(){toggle(d.id);}));});
- $("go").textContent=g;
- $("hint").textContent=g>=10?"Для большой компании кафе заранее подтвердит стол и меню.":"";
- var d=$("date").value,dd=d?d.split("-").reverse().join("."):"—";
- var items=DISH.filter(function(x){return sel[x.id];}).map(function(x){return x.n.toLowerCase();});
- var oc=OCC.filter(function(x){return x[0]===occ;})[0][1];
- $("msg").textContent="Здравствуйте!\nХочу забронировать стол через сайт.\n\nПовод: "+oc.toLowerCase()+"\nДата: "+dd+"\nВремя: "+($("time").value||"—")+"\nГостей: "+g+"\nК приезду: "+(items.length?items.join(", "):"закажем на месте")+"\n\nПодтвердите, пожалуйста, бронь.";
-}
-function toggle(id){if(sel[id])delete sel[id];else sel[id]=1;renderExh();render();}
-$("gm").onclick=function(){if(g>1){g--;render();}};$("gp").onclick=function(){if(g<80){g++;render();}};
-$("date").addEventListener("input",render);$("time").addEventListener("input",render);
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function count(){var n=0;for(var k in cart)n+=cart[k];return n;}
+function word(n){var a=n%10,b=n%100;if(a===1&&b!==11)return"блюдо";if(a>=2&&a<=4&&(b<12||b>14))return"блюда";return"блюд";}
+function itemsText(){return DISH.filter(function(d){return cart[d.id];}).map(function(d){return d.n.toLowerCase()+" × "+cart[d.id];});}
+function setQty(id,v){if(v<=0)delete cart[id];else cart[id]=Math.min(v,50);renderAll();}
+function qtyEl(id,label){var w=document.createElement("div");w.className="qty";w.innerHTML='<button type="button" aria-label="Убрать одну порцию: '+label+'">−</button><output aria-live="polite">'+cart[id]+'</output><button type="button" aria-label="Добавить ещё порцию: '+label+'">+</button>';var b=w.querySelectorAll("button");b[0].onclick=function(){setQty(id,(cart[id]||0)-1);};b[1].onclick=function(){setQty(id,(cart[id]||0)+1);};return w;}
+function renderExh(){var e=$("exh");e.innerHTML="";DISH.forEach(function(d){var x=document.createElement("article");x.className="ex";x.innerHTML='<div class="pic" aria-hidden="true">'+d.svg+'</div><div class="lbl"><span class="no">'+d.no+'</span><h3>'+d.n+'</h3><p>'+d.d+'</p>'+(d.q?'<q>'+d.q+'</q>':'')+'</div>';var l=x.querySelector(".lbl");
+ if(cart[d.id])l.appendChild(qtyEl(d.id,d.n));else{var a=document.createElement("button");a.type="button";a.className="add";a.textContent="Добавить в заказ";a.onclick=function(){setQty(d.id,1);};l.appendChild(a);}
+ e.appendChild(x);});}
+function renderBar(){var n=count();document.body.classList.toggle("has-cart",n>0);$("cN").textContent=n;$("cT").textContent=n+" "+word(n)+" в заказе";$("cS").textContent=itemsText().join(", ");}
+function timeLabel(){if(when==="asap")return"как можно скорее";if(when==="30")return"через 30 минут";if(when==="60")return"через час";return custom?("к "+custom):"время уточню";}
+function orderMsg(){var t="Здравствуйте!\nХочу сделать заказ через сайт.\n\n"+itemsText().map(function(x){return"• "+x;}).join("\n")+"\n\n"+(mode==="take"?"Заберу сам":"Поем у вас в кафе")+", "+timeLabel()+".";if(name.trim())t+="\nИмя: "+name.trim();return t+"\n\nПодскажите, пожалуйста, сумму.";}
+function renderCart(){var b=$("cBody"),f=$("cFoot");
+ if(step==="done"){b.innerHTML='<div class="done"><div class="ok">✓</div><h5>Заказ собран</h5><p>Так он придёт кафе в WhatsApp. Это демо, поэтому сообщение никуда не ушло, а имя нигде не сохранилось.</p><div class="m">'+esc(orderMsg())+'</div></div>';
+  f.innerHTML='<button type="button" class="send2" id="cNew">Понятно</button>';$("cNew").onclick=function(){cart={};step="form";closeCart();renderAll();};return;}
+ if(!count()){b.innerHTML='<p style="padding:24px 0;color:#5a4e36">В заказе пока пусто.</p>';f.innerHTML='<button type="button" class="send2" id="cBack">Выбрать блюда</button>';$("cBack").onclick=function(){closeCart();location.hash="kitchen";};return;}
+ b.innerHTML="";
+ DISH.forEach(function(d){if(!cart[d.id])return;var r=document.createElement("div");r.className="line";r.innerHTML='<div class="nm">'+d.n+'</div>';r.appendChild(qtyEl(d.id,d.n));b.appendChild(r);});
+ var rest=DISH.filter(function(d){return!cart[d.id];});
+ if(rest.length){var m=document.createElement("div");m.className="more";rest.forEach(function(d){var x=document.createElement("button");x.type="button";x.textContent="+ "+d.n;x.onclick=function(){setQty(d.id,1);};m.appendChild(x);});b.appendChild(m);}
+ var form=document.createElement("div");
+ form.innerHTML='<div class="fl"><span>Как получить</span><div class="seg"><button type="button" data-m="take" aria-pressed="'+(mode==="take")+'">Заберу сам</button><button type="button" data-m="here" aria-pressed="'+(mode==="here")+'">Поем в кафе</button></div></div>'+
+ '<div class="fl"><span>Когда</span><div class="tchips"><button type="button" data-w="asap" aria-pressed="'+(when==="asap")+'">Как можно скорее</button><button type="button" data-w="30" aria-pressed="'+(when==="30")+'">Через 30 мин</button><button type="button" data-w="60" aria-pressed="'+(when==="60")+'">Через час</button><input type="time" id="cTime" aria-label="Своё время" value="'+esc(custom)+'"></div></div>'+
+ '<div class="fl"><label for="cName">Имя, чтобы кафе знало, чей заказ</label><input id="cName" autocomplete="off" placeholder="Например, Айдана" value="'+esc(name)+'"></div>';
+ b.appendChild(form);
+ form.querySelectorAll("[data-m]").forEach(function(x){x.onclick=function(){mode=x.dataset.m;renderCart();};});
+ form.querySelectorAll("[data-w]").forEach(function(x){x.onclick=function(){when=x.dataset.w;custom="";renderCart();};});
+ $("cTime").addEventListener("change",function(){custom=this.value;when=custom?"own":"asap";renderCart();});
+ $("cName").addEventListener("input",function(){name=this.value;renderFoot();});
+ renderFoot();}
+function renderFoot(){var n=count();$("cFoot").innerHTML='<div class="sum"><span>'+n+' '+word(n)+' · '+(mode==="take"?"заберу сам":"поем в кафе")+' · '+timeLabel()+'</span><b>сумму назовёт кафе</b></div><button type="button" class="send2" id="cSend">Отправить заказ в WhatsApp</button>';$("cSend").onclick=function(){step="done";renderCart();};}
+var cartEl=$("cart"),lastF;
+function openCart(){lastF=document.activeElement;step="form";renderCart();cartEl.classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){$("cClose").focus();},50);}
+function closeCart(){cartEl.classList.remove("open");document.body.style.overflow="";if(lastF&&lastF.focus)lastF.focus();}
+$("cGo").onclick=openCart;$("cClose").onclick=closeCart;cartEl.addEventListener("click",function(e){if(e.target===cartEl)closeCart();});
+function renderBook(){
+ var o=$("occ");o.innerHTML="";OCC.forEach(function(x){var b=document.createElement("button");b.type="button";b.textContent=x[1];b.setAttribute("aria-pressed",x[0]===occ);b.onclick=function(){occ=x[0];if(occ==="big"&&g<10)g=12;renderBook();};o.appendChild(b);});
+ $("go").textContent=g;$("hint").textContent=g>=10?"Для большой компании кафе заранее подтвердит стол и меню.":"";
+ var it=itemsText();$("preTxt").innerHTML=it.length?esc(it.join(", ")):'Пока ничего. Блюда можно добавить в <a href="#kitchen" style="color:#0f3b3a">зале I</a>.';
+ var d=$("date").value,dd=d?d.split("-").reverse().join("."):"—";var oc=OCC.filter(function(x){return x[0]===occ;})[0][1];
+ $("msg").textContent="Здравствуйте!\nХочу забронировать стол через сайт.\n\nПовод: "+oc.toLowerCase()+"\nДата: "+dd+"\nВремя: "+($("time").value||"—")+"\nГостей: "+g+(it.length?"\nК приезду: "+it.join(", "):"")+"\n\nПодтвердите, пожалуйста, бронь.";}
+function renderAll(){renderExh();renderBar();renderBook();if(cartEl.classList.contains("open"))renderCart();}
+$("gm").onclick=function(){if(g>1){g--;renderBook();}};$("gp").onclick=function(){if(g<80){g++;renderBook();}};
+$("date").addEventListener("input",renderBook);$("time").addEventListener("input",renderBook);
 var sh=$("sheet"),last;
 function open(t,m,n){last=document.activeElement;$("shT").textContent=t;$("shM").textContent=m;$("shN").textContent=n;sh.classList.add("open");$("shC").focus();}
 function close(){sh.classList.remove("open");if(last)last.focus();}
 $("send").onclick=function(){open("Так бронь придёт кафе",$("msg").textContent,"Это демо: сообщение никуда не отправляется. На настоящем сайте оно откроется в WhatsApp кафе, и администратор подтвердит стол.");};
 $("call").onclick=function(){open("Звонок в кафе","На настоящем сайте эта кнопка сразу наберёт номер кафе.","В демо мы не звоним и не показываем номер.");};
 $("shC").onclick=close;sh.addEventListener("click",function(e){if(e.target===sh)close();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sh.classList.contains("open"))close();});
+document.addEventListener("keydown",function(e){if(e.key!=="Escape")return;if(cartEl.classList.contains("open"))closeCart();else if(sh.classList.contains("open"))close();});
 var t=new Date(Date.now()+864e5),pad=function(n){return(n<10?"0":"")+n;};$("date").value=t.getFullYear()+"-"+pad(t.getMonth()+1)+"-"+pad(t.getDate());
-renderExh();render();
+renderAll();
 })();
 </script>
 </body>
