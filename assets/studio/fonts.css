@@ -1,0 +1,15 @@
+@font-face{font-family:Golos;font-weight:100 1000;font-display:swap;src:url(../cafes/fonts/golos-text-latin-wght-normal.woff2) format("woff2");}
+@font-face{font-family:Golos;font-weight:100 1000;font-display:swap;src:url(../cafes/fonts/golos-text-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+2116;}
+@font-face{font-family:Golos;font-weight:100 1000;font-display:swap;src:url(golos-text-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F;}
+@font-face{font-family:Cormorant;font-weight:100 1000;font-display:swap;src:url(../cafes/fonts/cormorant-garamond-latin-wght-normal.woff2) format("woff2");}
+@font-face{font-family:Cormorant;font-weight:100 1000;font-display:swap;src:url(../cafes/fonts/cormorant-garamond-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+2116;}
+@font-face{font-family:Cormorant;font-weight:100 1000;font-display:swap;src:url(cormorant-garamond-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F;}
+@font-face{font-family:Nunito;font-weight:100 1000;font-display:swap;src:url(../cafes/fonts/nunito-latin-wght-normal.woff2) format("woff2");}
+@font-face{font-family:Nunito;font-weight:100 1000;font-display:swap;src:url(../cafes/fonts/nunito-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+2116;}
+@font-face{font-family:Nunito;font-weight:100 1000;font-display:swap;src:url(nunito-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F;}
+@font-face{font-family:Oswald;font-weight:100 1000;font-display:swap;src:url(../cafes/fonts/oswald-latin-wght-normal.woff2) format("woff2");}
+@font-face{font-family:Oswald;font-weight:100 1000;font-display:swap;src:url(../cafes/fonts/oswald-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+2116;}
+@font-face{font-family:Oswald;font-weight:100 1000;font-display:swap;src:url(oswald-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F;}
+@font-face{font-family:Unbounded;font-weight:100 1000;font-display:swap;src:url(../cafes/fonts/unbounded-latin-wght-normal.woff2) format("woff2");}
+@font-face{font-family:Unbounded;font-weight:100 1000;font-display:swap;src:url(../cafes/fonts/unbounded-cyrillic-wght-normal.woff2) format("woff2");unicode-range:U+0400-045F,U+2116;}
+@font-face{font-family:Unbounded;font-weight:100 1000;font-display:swap;src:url(unbounded-cyrillic-ext-wght-normal.woff2) format("woff2");unicode-range:U+0460-052F;}
