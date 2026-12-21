@@ -213,7 +213,7 @@ footer b{color:var(--plaster);font-weight:500}
 .kick{font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted)}
 .kick span{color:var(--brass2)}
 .stage h1{font:400 clamp(70px,8.6vw,138px)/.86 var(--disp);white-space:normal;letter-spacing:.01em;margin-top:18px}
-.stage h1 .w{display:block}
+.stage h1 .w{display:block;color:var(--plaster)}
 .stage h1 .n{display:block;color:transparent;background:linear-gradient(120deg,#a87a2a,#f6d58e 35%,#c4923a 60%,#f0c56a 85%);-webkit-background-clip:text;background-clip:text;font-size:1.32em;line-height:.9;margin-top:.02em}
 .lede{font:400 clamp(20px,1.7vw,25px)/1.35 var(--disp);color:var(--plaster);max-width:460px;margin-top:22px}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
@@ -243,6 +243,7 @@ footer b{color:var(--plaster);font-weight:500}
  .btn.big{min-height:54px}
  .score{margin-top:12px;font-size:13px}
  .kick{font-size:11px;letter-spacing:.22em}
+ .xs{display:none}
 }
 @media (max-width:720px){
  .stage{min-height:calc(100svh - 34px)}
@@ -319,7 +320,7 @@ footer b{color:var(--plaster);font-weight:500}
  <div class="wrap stg">
   <div class="art"><svg class="scene" viewBox="0 0 700 660" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
  <defs>
-  <radialGradient id="tGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffd98a" stop-opacity=".75"/><stop offset=".35" stop-color="#f0c56a" stop-opacity=".28"/><stop offset="1" stop-color="#f0c56a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="tGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffdc8e" stop-opacity=".9"/><stop offset=".35" stop-color="#f0c56a" stop-opacity=".32"/><stop offset="1" stop-color="#f0c56a" stop-opacity="0"/></radialGradient>
   <linearGradient id="tCorr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#071f1e"/><stop offset=".55" stop-color="#0d3533"/><stop offset="1" stop-color="#123f3c"/></linearGradient>
   <linearGradient id="tFloorIn" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#1a4f4a"/><stop offset="1" stop-color="#6b5a2e"/></linearGradient>
   <linearGradient id="tGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c6f24"/><stop offset=".3" stop-color="#f3cf7a"/><stop offset=".55" stop-color="#b8862f"/><stop offset=".8" stop-color="#f0c56a"/><stop offset="1" stop-color="#8f6520"/></linearGradient>
@@ -375,7 +376,7 @@ footer b{color:var(--plaster);font-weight:500}
    <p class="kick"><span>Экспонат № 21</span> · Сарыозек</p>
    <h1><span class="w">Таверна</span> <span class="n">21</span></h1>
    <p class="lede">Сочный шашлык и зал, про который гости пишут «внутри как в музее».</p>
-   <div class="acts"><a class="btn brass big" href="#kitchen">Заказать блюда</a><a class="btn out" href="#book">Забронировать стол</a></div>
+   <div class="acts"><a class="btn brass big" href="#kitchen">Заказать блюда</a><a class="btn out" href="#book">Забронировать<span class="xs"> стол</span></a></div>
    <p class="score"><b>4,9</b> · 171 оценка в 2ГИС</p>
   </div>
  </div>
