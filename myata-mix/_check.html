@@ -1,7 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>check</title><meta name="robots" content="noindex">
-<style>body{margin:0;background:#333;display:flex;gap:10px;padding:10px;align-items:flex-start}iframe{border:0;background:#000;flex:none}</style>
-<div id="h" aria-hidden="true" style="display:flex;gap:10px"></div>
-<script>
-const p=new URLSearchParams(location.search),w=+(p.get("w")||360),hs=(p.get("s")||"hero,praise,menu,book,way").split(",");
-setTimeout(()=>{for(const s of hs){const f=document.createElement("iframe");f.width=w;f.height=+(p.get("h")||860);f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.src="./?v="+Date.now()+"#"+s;h.appendChild(f);}},+(p.get("d")||2500));
-</script>
