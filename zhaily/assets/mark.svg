@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 78 60" fill="none" stroke="#fffdf4" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.55">
+<g id="pine"><path d="M13 50V6m0 0c-1 6-4 11-7 13l7-3m0-10q2 10 7 13l-7-3M11 19q-2 6-8 10l10-4m2-6q2 6 8 10l-10-4M10 28Q7 35 1 39l12-5m3-6 5 6m-11 3q-3 6-8 9l11-4m3-5 3 4"/></g>
+<use href="#pine" transform="translate(50 11) scale(.8)"/>
+<path d="M16 46 35 12l19 34H20l15-26 15 26m-22-14h14m-7-11v24m-7-5v6m14-6v6M41 23l3-5 7 9 4-5 3 4M19 21A21.5 21.5 0 0 1 57 14M1 51q12-5 30 0t34 0l10-4M18 55q7-1 18 2t25-1"/>
+</svg>
