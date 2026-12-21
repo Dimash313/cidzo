@@ -186,6 +186,7 @@ footer a{color:var(--mint);text-decoration:none}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:10px var(--pad) calc(10px + env(safe-area-inset-bottom));background:rgba(15,21,18,.96);border-top:1px solid var(--line);display:none;gap:10px;transform:translateY(0);transition:transform .3s var(--ease)}
 .bar .btn{flex:1;height:48px}
 .orderbar{position:fixed;left:50%;bottom:20px;z-index:45;transform:translate(-50%,140%);transition:transform .35s var(--ease);width:min(560px,calc(100% - 2*var(--pad)));display:flex;align-items:center;gap:16px;background:var(--text);color:var(--bg);border-radius:999px;padding:8px 8px 8px 24px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.orderbar:not(.show){visibility:hidden;transition:transform .35s var(--ease),visibility 0s .35s}
 .orderbar.show{transform:translate(-50%,0)}
 .orderbar .sum{flex:1;min-width:0;font-size:15px;line-height:1.25}
 .orderbar .sum b{font-family:var(--mono);font-weight:500}
@@ -212,9 +213,6 @@ footer a{color:var(--mint);text-decoration:none}
 .demo-note{border:1px solid var(--line2);border-radius:4px;padding:14px 16px;color:var(--muted);font-size:14px;margin:16px 0}
 .demo-note strong{color:var(--text);font-weight:500}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.rv.in{opacity:1;transform:none}
 
 @media (max-width:1024px){
   .hero-grid{grid-template-columns:minmax(0,1fr)}
@@ -259,7 +257,7 @@ footer a{color:var(--mint);text-decoration:none}
 .mnote{display:none;margin:18px 0 0;color:var(--dim);font-size:13px}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .bowl .noodle{stroke-dashoffset:0}.bowl .steam{opacity:.55}.rv{opacity:1;transform:none}
+  .bowl .noodle{stroke-dashoffset:0}.bowl .steam{opacity:.55}
 }
 </style>
 </head>
@@ -332,12 +330,12 @@ footer a{color:var(--mint);text-decoration:none}
       <p>Блюда, которые чаще всего называют в отзывах. Поможет тому, кто пришёл впервые и не знает, что выбрать.</p>
     </div>
     <ol class="praise">
-      <li class="rv"><span class="n mono">01</span><h3>Фирменный лагман</h3><p>Его называют в отзывах чаще всего. Гости пишут, что лагмана в меню несколько видов.</p><a href="#menu" data-go="hot">В меню</a></li>
-      <li class="rv"><span class="n mono">02</span><h3>Салат с хрустящими баклажанами</h3><p>Отмечают хруст и большую порцию, советуют заказывать на компанию.</p><a href="#menu" data-go="cold">В меню</a></li>
-      <li class="rv"><span class="n mono">03</span><h3>Хычины</h3><p>Гости из Алматы советуют их тем, кто приезжает впервые.</p><a href="#menu" data-go="cold">В меню</a></li>
-      <li class="rv"><span class="n mono">04</span><h3>Казан-кебаб</h3><p>Хвалят даже те, кто был строг к остальному меню.</p><a href="#menu" data-go="hot">В меню</a></li>
-      <li class="rv"><span class="n mono">05</span><h3>Шашлык из баранины</h3><p>Гости называют его рядом с лагманом и антрекотом, когда пишут про обед.</p><a href="#menu" data-go="hot">В меню</a></li>
-      <li class="rv"><span class="n mono">06</span><h3>Лимонады</h3><p>Их отдельно хвалят в отзывах вместе с кухней.</p><a href="#menu" data-go="drinks">В меню</a></li>
+      <li><span class="n mono">01</span><h3>Фирменный лагман</h3><p>Его называют в отзывах чаще всего. Гости пишут, что лагмана в меню несколько видов.</p><a href="#menu" data-go="hot">В меню</a></li>
+      <li><span class="n mono">02</span><h3>Салат с хрустящими баклажанами</h3><p>Отмечают хруст и большую порцию, советуют заказывать на компанию.</p><a href="#menu" data-go="cold">В меню</a></li>
+      <li><span class="n mono">03</span><h3>Хычины</h3><p>Гости из Алматы советуют их тем, кто приезжает впервые.</p><a href="#menu" data-go="cold">В меню</a></li>
+      <li><span class="n mono">04</span><h3>Казан-кебаб</h3><p>Хвалят даже те, кто был строг к остальному меню.</p><a href="#menu" data-go="hot">В меню</a></li>
+      <li><span class="n mono">05</span><h3>Шашлык из баранины</h3><p>Гости называют его рядом с лагманом и антрекотом, когда пишут про обед.</p><a href="#menu" data-go="hot">В меню</a></li>
+      <li><span class="n mono">06</span><h3>Лимонады</h3><p>Их отдельно хвалят в отзывах вместе с кухней.</p><a href="#menu" data-go="drinks">В меню</a></li>
     </ol>
     <p class="source">Пересказ отзывов из карточки кафе в 2GIS. В рабочей версии здесь будут ваши фото этих блюд.</p>
   </div>
@@ -649,14 +647,10 @@ footer a{color:var(--mint);text-decoration:none}
     openSheet("call");
   }));
 
-  // header line + reveal
+  // header line
   const top = document.getElementById("top");
   const onScroll = () => top.classList.toggle("is-stuck", scrollY > 8);
   addEventListener("scroll", onScroll, {passive:true}); onScroll();
-  if("IntersectionObserver" in window){
-    const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); } }), {rootMargin:"0px 0px -8% 0px"});
-    document.querySelectorAll(".rv").forEach(el => io.observe(el));
-  } else document.querySelectorAll(".rv").forEach(el => el.classList.add("in"));
 })();
 </script>
 </body>
