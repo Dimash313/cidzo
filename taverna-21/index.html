@@ -93,7 +93,7 @@ h2{font:400 clamp(36px,4.6vw,62px)/1 var(--disp);margin-top:10px}
 body.has-cart .cbar{transform:translate(-50%,0)}
 .cbar .ic{width:38px;height:38px;border-radius:50%;background:var(--bg);color:var(--brass2);display:grid;place-items:center;font:400 20px/1 var(--disp);flex:none}
 .cbar .tx{flex:1;min-width:0;line-height:1.25}
-.cbar .tx b{display:block;font-size:15px}
+.cbar .tx b{display:block;font-size:19px;font-weight:600}
 .cbar .tx span{font-size:12.5px;color:#7a6a4a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .cbar .go{min-height:48px;padding:0 20px;background:var(--bg);color:var(--plaster);font-weight:600;font-size:15px;flex:none}
 /* cart sheet */
@@ -119,10 +119,10 @@ body.has-cart .cbar{transform:translate(-50%,0)}
 .seg button{min-height:48px;font-size:15px;font-weight:500}
 .seg button[aria-pressed="true"]{background:var(--bg);color:var(--plaster)}
 .cp input{width:100%;height:48px;border:1px solid rgba(42,36,24,.3);background:#f8f2e5;padding:0 12px;font-size:16px;color:#2a2418}
-.tchips{display:flex;gap:8px;flex-wrap:wrap}
+.tchips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tchips button{min-height:44px;padding:0 14px;font-size:14.5px;box-shadow:inset 0 0 0 1px rgba(42,36,24,.3)}
 .tchips button[aria-pressed="true"]{background:var(--bg);color:var(--plaster);box-shadow:none}
-.tchips input{width:120px;height:44px}
+.tchips input{width:100%;height:44px}
 .sum{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:#5a4e36;margin-bottom:10px}
 .sum b{color:#2a2418;font-weight:600;font-size:18px;white-space:nowrap}
 .send2{width:100%;min-height:52px;background:var(--bg);color:var(--plaster);font-weight:600;font-size:16px}
@@ -426,14 +426,15 @@ function total(){var t=0;DISH.forEach(function(d){if(cart[d.id])t+=d.p*cart[d.id
 function count(){var n=0;for(var k in cart)n+=cart[k];return n;}
 function word(n){var a=n%10,b=n%100;if(a===1&&b!==11)return"блюдо";if(a>=2&&a<=4&&(b<12||b>14))return"блюда";return"блюд";}
 function itemsText(){return DISH.filter(function(d){return cart[d.id];}).map(function(d){return d.n.toLowerCase()+" × "+cart[d.id];});}
+function orderLines(){return DISH.filter(function(d){return cart[d.id];}).map(function(d){return "• "+d.n.toLowerCase()+" × "+cart[d.id]+" (≈ "+fmt(d.p*cart[d.id])+" ₸)";});}
 function setQty(id,v){if(v<=0)delete cart[id];else cart[id]=Math.min(v,50);renderAll();}
 function qtyEl(id,label){var w=document.createElement("div");w.className="qty";w.innerHTML='<button type="button" aria-label="Убрать одну порцию: '+label+'">−</button><output aria-live="polite">'+cart[id]+'</output><button type="button" aria-label="Добавить ещё порцию: '+label+'">+</button>';var b=w.querySelectorAll("button");b[0].onclick=function(){setQty(id,(cart[id]||0)-1);};b[1].onclick=function(){setQty(id,(cart[id]||0)+1);};return w;}
 function renderExh(){var e=$("exh");e.innerHTML="";DISH.forEach(function(d){var x=document.createElement("article");x.className="ex";x.innerHTML='<div class="pic" aria-hidden="true">'+d.svg+'</div><div class="lbl"><span class="no">'+d.no+'</span><h3>'+d.n+'</h3><div class="pr">≈ '+fmt(d.p)+' ₸ <small>/ '+d.u+'</small></div><p>'+d.d+'</p>'+(d.q?'<q>'+d.q+'</q>':'')+'</div>';var l=x.querySelector(".lbl");
  if(cart[d.id])l.appendChild(qtyEl(d.id,d.n));else{var a=document.createElement("button");a.type="button";a.className="add";a.textContent="Добавить в заказ";a.onclick=function(){setQty(d.id,1);};l.appendChild(a);}
  e.appendChild(x);});}
-function renderBar(){var n=count();document.body.classList.toggle("has-cart",n>0);$("cN").textContent=n;$("cT").textContent=n+" "+word(n)+" в заказе";$("cS").textContent="≈ "+fmt(total())+" ₸ · цены примерные";$("cGo").textContent="Корзина";}
+function renderBar(){var n=count();document.body.classList.toggle("has-cart",n>0);$("cN").textContent=n;$("cT").textContent="≈ "+fmt(total())+" ₸";$("cS").textContent=n+" "+word(n)+" · цены примерные";$("cGo").textContent="Корзина";}
 function timeLabel(){if(when==="asap")return"как можно скорее";if(when==="30")return"через 30 минут";if(when==="60")return"через час";return custom?("к "+custom):"время уточню";}
-function orderMsg(){var t="Здравствуйте!\nХочу сделать заказ через сайт.\n\n"+itemsText().map(function(x){return"• "+x;}).join("\n")+"\n\n"+(mode==="take"?"Заберу сам":"Поем у вас в кафе")+", "+timeLabel()+".";if(name.trim())t+="\nИмя: "+name.trim();return t+"\n\nПо сайту выходит примерно "+fmt(total())+" ₸. Подтвердите, пожалуйста, сумму.";}
+function orderMsg(){var t="Здравствуйте!\nХочу сделать заказ через сайт.\n\n"+orderLines().join("\n")+"\n\n"+(mode==="take"?"Заберу сам":"Поем у вас в кафе")+", "+timeLabel()+".";if(name.trim())t+="\nИмя: "+name.trim();return t+"\n\nПо сайту выходит примерно "+fmt(total())+" ₸. Подтвердите, пожалуйста, сумму.";}
 function renderCart(){var b=$("cBody"),f=$("cFoot");
  if(step==="done"){b.innerHTML='<div class="done"><div class="ok">✓</div><h5>Заказ собран</h5><p>Так он придёт кафе в WhatsApp. Это демо, поэтому сообщение никуда не ушло, а имя нигде не сохранилось.</p><div class="m">'+esc(orderMsg())+'</div></div>';
   f.innerHTML='<button type="button" class="send2" id="cNew">Понятно</button>';$("cNew").onclick=function(){cart={};step="form";closeCart();renderAll();};return;}
