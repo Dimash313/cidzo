@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Amanat · Жаркент · демо-сайт CIDZO</title>
+<meta name="description" content="Демо-сайт для кафе Amanat в Жаркенте. Не официальный сайт кафе.">
+<meta name="theme-color" content="#0b0908">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1747253255646-3bffa4565a7a?w=900&q=60&auto=format&fit=crop" media="(max-width:720px)">
+<link rel="preload" as="image" href="https://images.unsplash.com/photo-1747253255646-3bffa4565a7a?w=2000&q=62&auto=format&fit=crop" media="(min-width:721px)">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,400&family=Onest:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0908;--bg2:#141110;--bg3:#1c1816;--ink:#f6efe6;--mut:#b6a99c;--emb:#ff7a2f;--emb2:#ffa463;--gold:#e9b65c;--line:rgba(246,239,230,.12);
+--disp:'Playfair Display',Georgia,serif;--body:'Onest',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 16.5px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--emb2);outline-offset:3px}
+.wrap{width:min(1200px,100% - 48px);margin:0 auto}
+.ribbon{position:relative;z-index:5;background:#000;text-align:center;font-size:12.5px;color:var(--mut);padding:8px 14px}
+.ribbon b{color:var(--emb2);font-weight:600}.ribbon .s{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 30px;border-radius:999px;font:600 15.5px/1 var(--body);letter-spacing:.01em;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn.em{background:var(--emb);color:#160a03;box-shadow:0 10px 30px rgba(255,122,47,.35)}.btn.em:hover{background:var(--emb2)}
+.btn.gl{background:rgba(255,255,255,.08);color:var(--ink);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.btn.gl:hover{background:rgba(255,255,255,.14)}
+.orn{width:160px;height:12px;color:var(--gold);opacity:.8}
+/* hero */
+.stage{position:relative;min-height:calc(100svh - 34px);display:flex;flex-direction:column;overflow:hidden;isolation:isolate;background:#000}
+.stage .ph{position:absolute;inset:0;z-index:-2}
+.stage .ph img{width:100%;height:100%;object-fit:cover;object-position:58% 55%;transform:scale(1.08);animation:kb 16s ease-out forwards;filter:saturate(1.05) contrast(1.05)}
+@keyframes kb{to{transform:scale(1)}}
+.stage:before{content:"";position:absolute;inset:0;z-index:-1;background:
+ linear-gradient(90deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.45) 42%,rgba(0,0,0,0) 70%),
+ linear-gradient(0deg,rgba(11,9,8,1) 0%,rgba(11,9,8,.55) 28%,rgba(0,0,0,0) 55%),
+ radial-gradient(ellipse 50% 40% at 62% 56%,rgba(255,122,47,.20),transparent 70%)}
+.sparks{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.sparks i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb070;box-shadow:0 0 10px 3px rgba(255,122,47,.8);opacity:0;animation:spark linear infinite}
+@keyframes spark{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70vh)}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.logo{font:800 26px/1 var(--disp);letter-spacing:.04em;text-decoration:none}.logo i{color:var(--emb);font-style:normal}
+.nav{display:flex;gap:30px;font-size:15px}.nav a{text-decoration:none;color:rgba(246,239,230,.78)}.nav a:hover{color:var(--ink)}
+.hero{flex:1;display:flex;flex-direction:column;justify-content:flex-end;padding:0 0 clamp(44px,8vh,90px)}
+.kick{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.kick:before{content:"";width:40px;height:1px;background:var(--gold)}
+h1{font:800 clamp(92px,15vw,236px)/.82 var(--disp);letter-spacing:-.02em;margin:18px 0 0 -.04em;
+ background:linear-gradient(180deg,#fff 0%,#f6efe6 55%,#e7c9a6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+.lede{font:400 italic clamp(20px,2vw,28px)/1.3 var(--disp);color:rgba(246,239,230,.92);max-width:600px;margin-top:20px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.meta{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px;font-size:14px;color:var(--mut)}
+.meta b{display:block;font:700 30px/1 var(--disp);color:var(--ink)}
+.meta b em{font-style:normal;color:var(--emb2)}
+.hero>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.1s}.hero>*:nth-child(3){animation-delay:.22s}.hero>*:nth-child(4){animation-delay:.34s}.hero>*:nth-child(5){animation-delay:.46s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.scroll{position:absolute;right:24px;bottom:28px;writing-mode:vertical-rl;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+/* sections */
+.sec{padding:110px 0;position:relative}
+.sh2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:30px;align-items:end;margin-bottom:46px}
+.sh2 small{display:flex;align-items:center;gap:12px;font-size:12.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.sh2 small:before{content:"";width:30px;height:1px;background:var(--gold)}
+h2{font:800 clamp(44px,6vw,88px)/.95 var(--disp);letter-spacing:-.015em;margin-top:14px}
+h2 em{font-weight:400;font-style:italic;color:var(--emb2)}
+.sh2 p{color:var(--mut)}
+/* menu */
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.dish{position:relative;border-radius:26px;overflow:hidden;background:var(--bg3);isolation:isolate;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
+.dish.big{grid-column:span 2;min-height:520px}
+.dish img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.dish:hover img{transform:scale(1.05)}
+.dish:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,6,5,.95) 0%,rgba(8,6,5,.6) 34%,rgba(8,6,5,0) 62%)}
+.dish .tag{position:absolute;top:16px;left:16px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);padding:6px 10px;border-radius:999px;color:rgba(246,239,230,.85)}
+.dish .bd{padding:24px 26px 24px}
+.dish h3{font:800 clamp(30px,3vw,44px)/1 var(--disp);letter-spacing:-.01em}
+.dish p{color:rgba(246,239,230,.78);margin-top:8px;max-width:460px;font-size:15px}
+.dish .row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:16px}
+.pr{font:700 24px/1 var(--disp);color:var(--ink)}.pr small{font:400 14px var(--body);color:var(--mut);margin-left:4px}
+.add{min-height:52px;padding:0 24px;border-radius:999px;background:var(--emb);color:#160a03;font-weight:700;font-size:15px;box-shadow:0 8px 24px rgba(255,122,47,.3)}
+.add:hover{background:var(--emb2)}
+.qty{display:flex;align-items:center;background:var(--ink);color:#160a03;border-radius:999px;height:52px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.qty button{width:52px;height:52px;font-size:24px;font-weight:700;border-radius:999px}
+.qty output{min-width:28px;text-align:center;font-weight:800;font-size:17px}
+.note{margin-top:26px;font-size:14px;color:var(--mut);max-width:780px;display:flex;gap:12px}
+.note:before{content:"";flex:none;width:3px;border-radius:2px;background:var(--emb)}
+/* praise */
+.praise{border-top:1px solid var(--line)}
+.pr-row{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,380px);gap:30px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line)}
+.pr-row span{font:700 15px var(--body);color:var(--emb2);letter-spacing:.1em}
+.pr-row b{font:800 clamp(34px,4.4vw,64px)/1 var(--disp);letter-spacing:-.01em}
+.pr-row p{color:var(--mut)}
+/* hall */
+.hall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border-radius:26px;overflow:hidden}
+.hf{background:var(--bg2);padding:34px 28px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between}
+.hf b{font:800 clamp(48px,5vw,72px)/1 var(--disp);background:linear-gradient(180deg,#ffd0a6,#ff7a2f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hf span{color:var(--ink);font-size:16px}
+/* booking */
+.book{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:22px}
+.bk{background:var(--bg2);border-radius:28px;padding:34px;box-shadow:inset 0 0 0 1px var(--line)}
+.bk h3{font:800 34px/1 var(--disp)}
+.flds{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.flds label,.fn{display:flex;flex-direction:column;gap:8px;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.flds .w{grid-column:1/-1}
+.flds input{height:56px;border-radius:16px;border:1px solid rgba(246,239,230,.18);background:#0b0908;padding:0 16px;font-size:16px;color:var(--ink);width:100%;letter-spacing:0;text-transform:none;color-scheme:dark}
+.flds input:focus{border-color:var(--emb)}
+.stepper{display:flex;align-items:center;justify-content:space-between;height:56px;border-radius:16px;border:1px solid rgba(246,239,230,.18);background:#0b0908}
+.stepper button{width:56px;height:54px;font-size:24px;font-weight:700;color:var(--emb2)}.stepper output{font-weight:800;font-size:19px;letter-spacing:0;color:var(--ink)}
+.msgc{border-radius:28px;padding:34px;background:linear-gradient(160deg,#2a1206,#140b07);box-shadow:inset 0 0 0 1px rgba(255,122,47,.25);display:flex;flex-direction:column}
+.msgc small{font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--emb2)}
+.msg{white-space:pre-line;background:#e1f2d9;color:#16301a;border-radius:20px 20px 20px 6px;padding:18px 20px;margin-top:16px;font-size:15px;flex:1}
+.msgc .btn{margin-top:18px;width:100%}
+.msgc .fine{font-size:13px;color:var(--mut);margin-top:10px}
+/* road */
+.road{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.rc{background:var(--bg2);border-radius:28px;padding:34px;box-shadow:inset 0 0 0 1px var(--line)}
+.rc dl{display:grid;grid-template-columns:110px 1fr;gap:14px 18px}
+.rc dt{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);padding-top:4px}
+.rc dd{font-size:17px}
+.rc .acts{margin-top:28px}
+.rph{position:relative;border-radius:28px;overflow:hidden;min-height:320px}
+.rph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rph span{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(0,0,0,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:18px;padding:14px 16px;font-size:14.5px}
+footer{padding:44px 0 130px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)}
+/* reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* bar + sheets */
+.cbar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,150%);z-index:50;width:min(580px,calc(100% - 20px));display:flex;align-items:center;gap:12px;background:rgba(246,239,230,.97);color:#160a03;border-radius:999px;padding:8px 8px 8px 10px;box-shadow:0 20px 50px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+body.has-cart .cbar{transform:translate(-50%,0)}
+.cbar .n{width:44px;height:44px;border-radius:50%;background:var(--emb);display:grid;place-items:center;font-weight:800;flex:none}
+.cbar .t{flex:1;min-width:0;line-height:1.2}.cbar .t b{display:block;font-size:18px}.cbar .t span{font-size:12.5px;color:#6a5a4c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.cbar button{min-height:50px;padding:0 24px;border-radius:999px;background:#160a03;color:var(--ink);font-weight:700}
+.mbar{display:none}
+.cart,.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.65);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);display:none;align-items:flex-end;justify-content:center}
+.cart.open,.sheet.open{display:flex}
+.cin{width:min(580px,100%);max-height:92svh;display:flex;flex-direction:column;background:#161210;color:var(--ink);border-radius:28px 28px 0 0;box-shadow:0 -1px 0 rgba(255,255,255,.1);animation:sheet .32s cubic-bezier(.2,.7,.2,1)}
+@keyframes sheet{from{transform:translateY(60px);opacity:.3}}
+.chd{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 12px}
+.chd h4{font:800 30px/1 var(--disp)}
+.chd button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);font-size:24px}
+.cbd{overflow:auto;padding:0 22px 12px}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .nm{font-weight:600;font-size:17px}.line .nm small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.line .qty{height:46px;box-shadow:none}.line .qty button{width:46px;height:46px}
+.fl{margin-top:20px}.fl>span,.fl>label{display:block;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button,.tchips button{min-height:50px;border-radius:14px;background:rgba(255,255,255,.07);font-weight:600;font-size:15px}
+.seg button[aria-pressed=true],.tchips button[aria-pressed=true]{background:var(--emb);color:#160a03}
+.tchips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tchips input,#cName{min-height:50px;border-radius:14px;border:1px solid rgba(246,239,230,.18);background:#0b0908;padding:0 14px;font-size:16px;width:100%;color-scheme:dark}
+.cft{padding:14px 22px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#120f0d}
+.sum{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.sum span{font-size:14px;color:var(--mut)}.sum b{font:700 26px var(--disp);white-space:nowrap}
+.sumn{font-size:12.5px;color:var(--mut);margin-top:4px}
+.send2{width:100%;min-height:58px;border-radius:999px;background:var(--emb);color:#160a03;font-weight:800;font-size:16px;margin-top:12px}
+.done{text-align:center;padding:10px 0}.done .ok{width:60px;height:60px;border-radius:50%;background:var(--emb);display:grid;place-items:center;margin:4px auto 12px;font-size:28px;color:#160a03}
+.done h5{font:800 30px var(--disp)}.done p{font-size:14.5px;color:var(--mut);margin-top:6px}
+.done .m,.shm{text-align:left;white-space:pre-line;background:#e1f2d9;color:#16301a;border-radius:16px;padding:14px 16px;margin-top:14px;font-size:15px}
+.empty{padding:24px 0;color:var(--mut)}
+.shb{width:min(500px,100%);background:#161210;color:var(--ink);border-radius:28px 28px 0 0;padding:28px 24px calc(22px + env(safe-area-inset-bottom))}
+.shb small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--emb2);font-weight:600}
+.shb h4{font:800 30px/1.1 var(--disp);margin-top:8px}.shb p{font-size:14.5px;color:var(--mut);margin-top:12px}
+@media (min-width:700px){.cart,.sheet{align-items:center}.cin,.shb{border-radius:28px}.cft{border-radius:0 0 28px 28px}}
+@media (max-width:1000px){.hall{grid-template-columns:repeat(2,minmax(0,1fr))}.book,.road{grid-template-columns:1fr}.sh2{grid-template-columns:1fr}.pr-row{grid-template-columns:60px minmax(0,1fr)}.pr-row p{grid-column:2}}
+@media (max-width:860px){.nav{display:none}.scroll{display:none}}
+@media (max-width:720px){
+ .ribbon .l{display:none}.ribbon .s{display:inline}
+ .wrap{width:calc(100% - 32px)}
+ .top{padding:16px 0}.top .btn{display:none}
+ .stage .ph img{object-position:56% 50%}
+ .stage:before{background:linear-gradient(0deg,rgba(11,9,8,1) 0%,rgba(11,9,8,.86) 34%,rgba(0,0,0,.15) 62%,rgba(0,0,0,.55) 100%),radial-gradient(ellipse 80% 40% at 55% 45%,rgba(255,122,47,.18),transparent 70%)}
+ .hero{padding-bottom:30px}
+ .kick{font-size:11px;letter-spacing:.2em;gap:10px}.kick:before{width:24px}
+ h1{font-size:clamp(84px,27vw,140px);margin-top:12px}
+ .lede{font-size:19px;margin-top:12px}
+ .acts{gap:8px;margin-top:20px}
+ .hero .acts .btn{flex:1 1 0;padding:0 12px;font-size:15px;min-height:54px}
+ .meta{gap:20px;margin-top:18px;font-size:12.5px}.meta b{font-size:24px}
+ .sec{padding:76px 0}
+ .menu{grid-template-columns:1fr;gap:14px}
+ .dish,.dish.big{grid-column:auto;min-height:380px;border-radius:22px}
+ .dish .bd{padding:18px 18px 18px}
+ .dish h3{font-size:32px}
+ .hall{grid-template-columns:1fr 1fr}.hf{min-height:150px;padding:22px 18px}
+ .bk,.msgc,.rc{padding:24px;border-radius:24px}
+ .rc dl{grid-template-columns:1fr;gap:2px}.rc dd{margin-bottom:12px}
+ .pr-row{grid-template-columns:1fr;gap:8px;padding:24px 0}.pr-row p{grid-column:auto}
+ .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:40;gap:8px;transition:transform .3s}
+ .mbar a{flex:1;min-height:54px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-weight:700;text-decoration:none;background:rgba(20,17,16,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px var(--line)}
+ .mbar a.p{background:var(--emb);color:#160a03;box-shadow:none}
+ body.has-cart .mbar,body.at-top .mbar{transform:translateY(170%)}
+ .cbar{bottom:10px}
+}
+@media (max-height:640px) and (max-width:720px){.lede{display:none}.meta{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="ribbon"><span class="l"><b>Демо-сайт</b> от студии CIDZO. Не официальный сайт кафе: фото для примера, заказы и брони никуда не отправляются.</span><span class="s"><b>Демо-сайт</b> CIDZO · не официальный сайт кафе</span></div>
+<header class="stage" id="top">
+ <picture class="ph"><source media="(max-width:720px)" srcset="https://images.unsplash.com/photo-1747253255646-3bffa4565a7a?w=900&q=60&auto=format&fit=crop"><img src="https://images.unsplash.com/photo-1747253255646-3bffa4565a7a?w=2000&q=62&auto=format&fit=crop" alt="" fetchpriority="high"></picture>
+ <div class="sparks" aria-hidden="true"><i style="left:48%;--dx:-30px;animation-duration:6.5s;animation-delay:0s"></i><i style="left:55%;--dx:20px;animation-duration:7.2s;animation-delay:1.4s"></i><i style="left:62%;--dx:-12px;animation-duration:5.8s;animation-delay:2.6s"></i><i style="left:58%;--dx:36px;animation-duration:8s;animation-delay:3.4s"></i><i style="left:66%;--dx:-40px;animation-duration:6.8s;animation-delay:0.8s"></i><i style="left:52%;--dx:10px;animation-duration:7.6s;animation-delay:4.2s"></i><i style="left:70%;--dx:24px;animation-duration:6.2s;animation-delay:5s"></i><i style="left:45%;--dx:-18px;animation-duration:7.9s;animation-delay:2s"></i></div>
+ <div class="wrap top">
+  <a class="logo" href="#top">AMANAT<i>.</i></a>
+  <nav class="nav"><a href="#menu">Меню</a><a href="#hall">Зал</a><a href="#book">Бронь</a><a href="#road">Как найти</a></nav>
+  <a class="btn gl" href="#book">Забронировать</a>
+ </div>
+ <div class="wrap hero">
+  <p class="kick">Жаркент · Головацкого, 277</p>
+  <h1>Amanat</h1>
+  <p class="lede">Лагман, шашлык и большие порции. Зал до 150 мест, VIP и топчаны.</p>
+  <div class="acts"><a class="btn em" href="#menu">Заказать блюда</a><a class="btn gl" href="#book">Забронировать</a></div>
+  <div class="meta"><div><b>4,9<em>★</em></b>305 оценок в 2ГИС</div><div><b>11–23</b>каждый день</div><div><b>≈3 000 ₸</b>средний чек</div></div>
+ </div>
+ <span class="scroll" aria-hidden="true">Листайте вниз</span>
+</header>
+
+<section class="sec" id="menu">
+ <div class="wrap">
+  <div class="sh2 rv"><div><small>Меню</small><h2>Что <em>заказать</em></h2></div><p>Нажмите «В заказ», и блюдо уже в корзине. Внизу появится панель с суммой, корзина откроется снизу.</p></div>
+  <div class="menu" id="mn"></div>
+  <p class="note rv">Фото для примера, в рабочей версии будут ваши. Цены примерные: меню кафе в 2ГИС не открылось, поэтому ориентир взят по среднему чеку около 3 000 ₸.</p>
+ </div>
+</section>
+
+<section class="sec" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="sh2 rv"><div><small>Отзывы в 2ГИС</small><h2>За что <em>хвалят</em></h2></div><p>Коротко пересказываем, о чём гости пишут чаще всего.</p></div>
+  <div class="praise">
+   <div class="pr-row rv"><span>01</span><b>Лагман</b><p>Его хвалят больше всего, некоторые называют лучшим.</p></div>
+   <div class="pr-row rv"><span>02</span><b>Большие порции</b><p>И приятные цены. Пишут и местные, и те, кто заехал с дороги.</p></div>
+   <div class="pr-row rv"><span>03</span><b>Официанты</b><p>Гостей радует сервис, многие называют официантов по имени.</p></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="hall">
+ <div class="wrap">
+  <div class="sh2 rv"><div><small>Зал</small><h2>Места <em>хватит</em> всем</h2></div><p>По карточке кафе в 2ГИС.</p></div>
+  <div class="hall rv">
+   <div class="hf"><b>150</b><span>мест в зале</span></div>
+   <div class="hf"><b>VIP</b><span>зал и кабинки для своей компании</span></div>
+   <div class="hf"><b>Топчан</b><span>и летняя веранда</span></div>
+   <div class="hf"><b>Банкет</b><span>и поминальные обеды</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="book" style="background:var(--bg2)">
+ <div class="wrap">
+  <div class="sh2 rv"><div><small>Бронь</small><h2>Забронировать <em>стол</em></h2></div><p>Только дата, время, гости и имя. Кафе получает всё одним сообщением.</p></div>
+  <div class="book rv">
+   <div class="bk">
+    <h3>Ваш стол</h3>
+    <div class="flds">
+     <label class="w">Дата<input type="date" id="date"></label>
+     <label>Время<input type="time" id="time" value="13:00"></label>
+     <div class="fn">Гостей<div class="stepper"><button type="button" id="gm" aria-label="Меньше гостей">−</button><output id="go">2</output><button type="button" id="gp" aria-label="Больше гостей">+</button></div></div>
+     <label class="w">Имя<input type="text" id="bname" autocomplete="given-name" placeholder="Например, Айдана" maxlength="40"></label>
+    </div>
+   </div>
+   <div class="msgc">
+    <small>Так кафе получит бронь</small>
+    <div class="msg" id="msg"></div>
+    <button class="btn em" type="button" id="send">Отправить в WhatsApp</button>
+    <p class="fine">В демо ничего не отправляется.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="sec" id="road">
+ <div class="wrap">
+  <div class="sh2 rv"><div><small>Как найти</small><h2>Жаркент, <em>Головацкого</em>, 277</h2></div></div>
+  <div class="road rv">
+   <div class="rc">
+    <dl>
+     <dt>Адрес</dt><dd>улица Головацкого, 277, Жаркент, 1 этаж</dd>
+     <dt>Часы</dt><dd>каждый день с 11:00 до 23:00</dd>
+     <dt>Чек</dt><dd>около 3 000 ₸ по 2ГИС</dd>
+    </dl>
+    <div class="acts"><a class="btn em" href="https://2gis.kz/almaty/firm/70000001102512285" target="_blank" rel="noopener">Открыть в 2ГИС</a><button class="btn gl" type="button" id="call">Позвонить</button></div>
+   </div>
+   <div class="rph"><img src="https://images.unsplash.com/photo-1659948754009-7cd47619a550?w=1000&q=55&auto=format&fit=crop" alt="" loading="lazy"><span>Фото для примера. В рабочей версии здесь будут ваши фото зала, VIP-кабинок и топчанов.</span></div>
+  </div>
+ </div>
+</section>
+
+<footer><div class="wrap">Amanat · демо-версия сайта, сделанная студией CIDZO. Это не официальный сайт кафе. Адрес, часы, рейтинг и отзывы взяты из открытой карточки кафе в 2ГИС, отзывы кратко пересказаны. Фото для примера с Unsplash (бесплатная лицензия), это не фото кафе: в рабочей версии будут ваши. Цены примерные. Заказы и брони в демо никуда не отправляются.</div></footer>
+
+<nav class="mbar" aria-label="Быстрые действия"><a href="#menu">Меню</a><a class="p" href="#book">Забронировать</a></nav>
+<div class="cbar" role="region" aria-label="Ваш заказ"><div class="n" id="cN">0</div><div class="t"><b id="cT">≈ 0 ₸</b><span id="cS"></span></div><button type="button" id="cGo">Корзина</button></div>
+<div class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cH"><div class="cin"><div class="chd"><h4 id="cH">Ваш заказ</h4><button type="button" id="cClose" aria-label="Закрыть">×</button></div><div class="cbd" id="cBody"></div><div class="cft" id="cFoot"></div></div></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="shb"><small>Демо-сайт</small><h4 id="shT"></h4><div class="shm" id="shM"></div><p id="shN"></p><button type="button" class="send2" id="shC">Понятно</button></div></div>
+<script>
+(function(){
+var DISH=[{"id": "lagman", "n": "Лагман", "p": 2200, "u": "порция", "d": "Его хвалят чаще всего. Есть гости, которые называют его лучшим.", "img": "https://images.unsplash.com/photo-1659948754009-7cd47619a550?w=900&q=60&auto=format&fit=crop", "img2": "https://images.unsplash.com/photo-1659948754009-7cd47619a550?w=600&q=55&auto=format&fit=crop"}, {"id": "shashlyk", "n": "Шашлык", "p": 1800, "u": "шампур", "d": "В 2ГИС кафе отмечено как шашлычная.", "img": "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=900&q=60&auto=format&fit=crop", "img2": "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?w=600&q=55&auto=format&fit=crop"}, {"id": "tomyam", "n": "Том-ям", "p": 2900, "u": "порция", "d": "Гости советуют его в отзывах.", "img": "https://images.unsplash.com/photo-1775480617686-405e19721d88?w=900&q=60&auto=format&fit=crop", "img2": "https://images.unsplash.com/photo-1775480617686-405e19721d88?w=600&q=55&auto=format&fit=crop"}, {"id": "alfredo", "n": "Паста Альфредо", "p": 2800, "u": "порция", "d": "В отзывах её хвалят за большую порцию.", "img": "https://images.unsplash.com/photo-1662197480393-2a82030b7b83?w=900&q=60&auto=format&fit=crop", "img2": "https://images.unsplash.com/photo-1662197480393-2a82030b7b83?w=600&q=55&auto=format&fit=crop"}, {"id": "lula", "n": "Люля-кебаб", "p": 2000, "u": "порция", "d": "Есть в меню кафе.", "img": "https://images.unsplash.com/photo-1620167790054-de54f34308bb?w=900&q=60&auto=format&fit=crop", "img2": "https://images.unsplash.com/photo-1620167790054-de54f34308bb?w=600&q=55&auto=format&fit=crop"}, {"id": "manty", "n": "Манты", "p": 2000, "u": "порция", "d": "Есть в меню кафе.", "img": "https://images.unsplash.com/photo-1616895427217-5318221a3e79?w=900&q=60&auto=format&fit=crop", "img2": "https://images.unsplash.com/photo-1616895427217-5318221a3e79?w=600&q=55&auto=format&fit=crop"}, {"id": "steak", "n": "Стейк", "p": 4500, "u": "порция", "d": "Есть в меню кафе.", "img": "https://images.unsplash.com/photo-1625604086816-4bfaf603e842?w=900&q=60&auto=format&fit=crop", "img2": "https://images.unsplash.com/photo-1625604086816-4bfaf603e842?w=600&q=55&auto=format&fit=crop"}, {"id": "khach", "n": "Хачапури", "p": 2500, "u": "штука", "d": "Есть в меню кафе.", "img": "https://images.unsplash.com/photo-1790498943034-4bc40b444032?w=900&q=60&auto=format&fit=crop", "img2": "https://images.unsplash.com/photo-1790498943034-4bc40b444032?w=600&q=55&auto=format&fit=crop"}];
+var ADD_LABEL="В заказ";
+var MODES=[["take","Заберу сам","Заберу сам"],["here","Поем в кафе","Поем у вас в кафе"]];
+var mq=matchMedia("(max-width:720px)");
+function CARD(d){var i=DISH.indexOf(d);var x=document.createElement("article");x.className="dish"+(i===0?" big":"");x.innerHTML='<img src="'+(mq.matches?d.img2:d.img)+'" alt="'+d.n+', фото для примера" loading="'+(i<2?"eager":"lazy")+'"><span class="tag">фото для примера</span><div class="bd"><h3>'+d.n+'</h3><p>'+d.d+'</p><div class="row"><div class="pr">≈ '+fmt(d.p)+' ₸<small>/ '+d.u+'</small></div><div class="act"></div></div></div>';return x;}
+var cart={},mode="take",when="asap",custom="",name="",step="form",g=2;
+function $(i){return document.getElementById(i);}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function fmt(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0");}
+function total(){var t=0;DISH.forEach(function(d){if(cart[d.id])t+=d.p*cart[d.id];});return t;}
+function count(){var n=0;for(var k in cart)n+=cart[k];return n;}
+function word(n){var a=n%10,b=n%100;if(a===1&&b!==11)return"позиция";if(a>=2&&a<=4&&(b<12||b>14))return"позиции";return"позиций";}
+function orderLines(){return DISH.filter(function(d){return cart[d.id];}).map(function(d){return "• "+d.n.toLowerCase()+" × "+cart[d.id]+" (≈ "+fmt(d.p*cart[d.id])+" ₸)";});}
+function setQty(id,v){if(v<=0)delete cart[id];else cart[id]=Math.min(v,50);renderAll();}
+function qtyEl(id,label){var w=document.createElement("div");w.className="qty";w.innerHTML='<button type="button" aria-label="Убрать одну порцию: '+label+'">−</button><output aria-live="polite">'+cart[id]+'</output><button type="button" aria-label="Добавить ещё порцию: '+label+'">+</button>';var b=w.querySelectorAll("button");b[0].onclick=function(){setQty(id,(cart[id]||0)-1);};b[1].onclick=function(){setQty(id,(cart[id]||0)+1);};return w;}
+function addEl(d){var a=document.createElement("button");a.type="button";a.className="add";a.innerHTML=ADD_LABEL;a.setAttribute("aria-label","Добавить в заказ: "+d.n);a.onclick=function(){setQty(d.id,1);};return a;}
+function renderMenu(){var e=$("mn");e.innerHTML="";DISH.forEach(function(d){var x=CARD(d);var slot=x.querySelector(".act");slot.appendChild(cart[d.id]?qtyEl(d.id,d.n):addEl(d));e.appendChild(x);});}
+function renderBar(){var n=count();document.body.classList.toggle("has-cart",n>0);$("cN").textContent=n;$("cT").textContent="≈ "+fmt(total())+" ₸";$("cS").textContent=n+" "+word(n)+" · цены примерные";}
+function timeLabel(){if(when==="asap")return"как можно скорее";if(when==="30")return"через 30 минут";if(when==="60")return"через час";return custom?("к "+custom):"время уточню";}
+function modeLabel(m){for(var i=0;i<MODES.length;i++)if(MODES[i][0]===m)return MODES[i][1];return"";}
+function orderMsg(){var t="Здравствуйте!\nХочу сделать заказ через сайт.\n\n"+orderLines().join("\n")+"\n\n"+MODES.filter(function(x){return x[0]===mode;})[0][2]+", "+timeLabel()+".";if(name.trim())t+="\nИмя: "+name.trim();return t+"\n\nПо сайту выходит примерно "+fmt(total())+" ₸. Подтвердите, пожалуйста, сумму.";}
+function renderCart(){var b=$("cBody"),f=$("cFoot");
+ if(step==="done"){b.innerHTML='<div class="done"><div class="ok" aria-hidden="true">✓</div><h5>Заказ собран</h5><p>Так он придёт кафе в WhatsApp. Это демо, поэтому сообщение никуда не ушло, а имя нигде не сохранилось.</p><div class="m">'+esc(orderMsg())+'</div></div>';
+  f.innerHTML='<button type="button" class="send2" id="cNew">Понятно</button>';$("cNew").onclick=function(){cart={};step="form";closeCart();renderAll();};return;}
+ if(!count()){b.innerHTML='<p class="empty">В заказе пока пусто.</p>';f.innerHTML='<button type="button" class="send2" id="cBack">Выбрать блюда</button>';$("cBack").onclick=function(){closeCart();location.hash="menu";};return;}
+ b.innerHTML="";
+ DISH.forEach(function(d){if(!cart[d.id])return;var r=document.createElement("div");r.className="line";r.innerHTML='<div class="nm">'+d.n+'<small>≈ '+fmt(d.p*cart[d.id])+' ₸</small></div>';r.appendChild(qtyEl(d.id,d.n));b.appendChild(r);});
+ var form=document.createElement("div");
+ form.innerHTML='<div class="fl"><span>Как получить</span><div class="seg">'+MODES.map(function(x){return'<button type="button" data-m="'+x[0]+'" aria-pressed="'+(mode===x[0])+'">'+x[1]+'</button>';}).join("")+'</div></div>'+
+ '<div class="fl"><span>Когда</span><div class="tchips"><button type="button" data-w="asap" aria-pressed="'+(when==="asap")+'">Как можно скорее</button><button type="button" data-w="30" aria-pressed="'+(when==="30")+'">Через 30 мин</button><button type="button" data-w="60" aria-pressed="'+(when==="60")+'">Через час</button><input type="time" id="cTime" aria-label="Своё время" value="'+esc(custom)+'"></div></div>'+
+ '<div class="fl"><label for="cName">Имя</label><input id="cName" autocomplete="given-name" placeholder="Например, Айдана" value="'+esc(name)+'"></div>';
+ b.appendChild(form);
+ form.querySelectorAll("[data-m]").forEach(function(x){x.onclick=function(){mode=x.dataset.m;renderCart();};});
+ form.querySelectorAll("[data-w]").forEach(function(x){x.onclick=function(){when=x.dataset.w;custom="";renderCart();};});
+ $("cTime").addEventListener("change",function(){custom=this.value;when=custom?"own":"asap";renderCart();});
+ $("cName").addEventListener("input",function(){name=this.value;});
+ renderFoot();}
+function renderFoot(){var n=count();$("cFoot").innerHTML='<div class="sum"><span>'+n+' '+word(n)+' · '+modeLabel(mode).toLowerCase()+' · '+timeLabel()+'</span><b>≈ '+fmt(total())+' ₸</b></div><div class="sumn">Цены примерные. Точную сумму подтвердит кафе.</div><button type="button" class="send2" id="cSend">Отправить заказ в WhatsApp</button>';$("cSend").onclick=function(){step="done";renderCart();};}
+var cartEl=$("cart"),lastF;
+function openCart(){lastF=document.activeElement;step="form";renderCart();cartEl.classList.add("open");document.body.style.overflow="hidden";setTimeout(function(){$("cClose").focus();},50);}
+function closeCart(){cartEl.classList.remove("open");document.body.style.overflow="";if(lastF&&lastF.focus)lastF.focus();}
+$("cGo").onclick=openCart;$("cClose").onclick=closeCart;cartEl.addEventListener("click",function(e){if(e.target===cartEl)closeCart();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){if(cartEl.classList.contains("open"))closeCart();if($("sheet").classList.contains("open"))closeSh();}});
+function renderBook(){$("go").textContent=g;var d=$("date").value,dd=d?d.split("-").reverse().join("."):"—",nm=$("bname").value.trim();
+ $("msg").textContent="Здравствуйте!\nХочу забронировать стол через сайт.\n\nДата: "+dd+"\nВремя: "+($("time").value||"—")+"\nГостей: "+g+(nm?"\nИмя: "+nm:"")+"\n\nПодтвердите, пожалуйста, бронь.";}
+function renderAll(){renderMenu();renderBar();if(cartEl.classList.contains("open"))renderCart();}
+(function(){var t=new Date(Date.now()+864e5);$("date").value=t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0");})();
+$("gm").onclick=function(){if(g>1){g--;renderBook();}};$("gp").onclick=function(){if(g<150){g++;renderBook();}};
+["date","time","bname"].forEach(function(i){$(i).addEventListener("input",renderBook);});
+var sh=$("sheet"),lastS;
+function openSh(t,m,n){lastS=document.activeElement;$("shT").textContent=t;$("shM").textContent=m;$("shN").textContent=n;$("shM").style.display=m?"":"none";sh.classList.add("open");$("shC").focus();}
+function closeSh(){sh.classList.remove("open");if(lastS)lastS.focus();}
+$("send").onclick=function(){openSh("Так бронь придёт кафе",$("msg").textContent,"Это демо: сообщение никуда не отправляется. На настоящем сайте оно откроется в WhatsApp кафе, и администратор подтвердит стол.");};
+$("call").onclick=function(){openSh("Звонок в кафе","","На настоящем сайте эта кнопка сразу наберёт номер кафе. В демо мы не звоним.");};
+$("shC").onclick=closeSh;sh.addEventListener("click",function(e){if(e.target===sh)closeSh();});
+(function(){var st=$("top");if(!("IntersectionObserver" in window)||!st)return;new IntersectionObserver(function(e){document.body.classList.toggle("at-top",e[0].isIntersecting&&e[0].intersectionRatio>.3);},{threshold:[0,.3,.6]}).observe(st);})();
+renderAll();renderBook();
+
+var io="IntersectionObserver" in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12}):null;
+document.querySelectorAll(".rv").forEach(function(el){if(io)io.observe(el);else el.classList.add("in");});
+})();
+</script>
+</body>
+</html>
