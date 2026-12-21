@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Daiyn dastarhan · Сарыозек · демо-сайт CIDZO</title>
+<meta name="description" content="Демо-сайт для кафе Daiyn dastarhan в Сарыозеке. Не официальный сайт кафе.">
+<meta name="theme-color" content="#9a1f26">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --red:#9a1f26;--red2:#7c161c;--ink:#3b0a0f;--cream:#fbeedd;--cream2:#f1d9bd;
+  --saf:#f5b83d;--saf2:#e49a1c;--rose:#e0676a;
+  --disp:'Unbounded',system-ui,sans-serif;--body:'Golos Text',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--red);color:var(--cream);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--saf);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1180px,100% - 40px);margin:0 auto}
+
+/* demo ribbon */
+.ribbon{background:var(--ink);color:var(--cream2);font-size:13px;text-align:center;padding:8px 14px;line-height:1.35}
+.ribbon b{color:var(--saf);font-weight:600}
+.ribbon .s{display:none}
+
+/* top */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.logo{font:700 15px/1 var(--disp);letter-spacing:.02em;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--saf);display:grid;place-items:center;box-shadow:inset 0 0 0 5px var(--red),inset 0 0 0 7px var(--saf)}
+.nav{display:flex;gap:26px;font-size:15px}
+.nav a{text-decoration:none;opacity:.85}.nav a:hover{opacity:1;color:var(--saf)}
+.lang{display:flex;background:var(--red2);border-radius:99px;padding:4px;gap:2px}
+.lang button{font:600 13px/1 var(--body);padding:8px 12px;border-radius:99px;color:var(--cream2)}
+.lang button[aria-pressed="true"]{background:var(--cream);color:var(--red)}
+
+/* hero */
+.hero{text-align:center;padding:34px 0 0;position:relative;overflow:hidden}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:var(--cream2)}
+.eyebrow:before,.eyebrow:after{content:"";width:28px;height:2px;background:var(--saf)}
+.brand{font:800 clamp(44px,9.4vw,140px)/.92 var(--disp);letter-spacing:-.035em;margin:18px auto 0;text-transform:lowercase}
+.brand span{color:var(--saf)}
+.lead{font-size:clamp(18px,2vw,23px);max-width:560px;margin:22px auto 0;color:var(--cream)}
+.status{display:inline-flex;align-items:center;gap:9px;margin-top:20px;font-weight:500;font-size:15px;background:var(--red2);padding:9px 16px;border-radius:99px}
+.status i{width:9px;height:9px;border-radius:50%;background:#8fd18a;box-shadow:0 0 0 4px rgba(143,209,138,.18)}
+.status.off i{background:var(--cream2);box-shadow:none;opacity:.6}
+.ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;font:600 16px/1 var(--body);text-decoration:none;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.saf{background:var(--saf);color:var(--ink)}
+.btn.saf:hover{background:#ffc552}
+.btn.line{box-shadow:inset 0 0 0 2px var(--cream2)}
+.btn.line:hover{box-shadow:inset 0 0 0 2px var(--saf);color:var(--saf)}
+.rate{position:absolute;right:max(20px,calc(50% - 590px));top:120px;width:132px;height:132px;border-radius:50%;background:var(--cream);color:var(--red);display:grid;place-content:center;text-align:center;transform:rotate(8deg)}
+.rate b{font:800 38px/1 var(--disp)}
+.rate small{font-size:12px;line-height:1.25;font-weight:500;color:var(--ink);padding:0 14px;margin-top:4px}
+.stage{width:min(760px,96vw);margin:34px auto -38%;position:relative}
+.stage svg{width:100%;height:auto;display:block}
+.spin{transform-origin:300px 300px;animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}*{transition:none!important;scroll-behavior:auto!important}}
+
+/* facts band */
+.band{background:var(--saf);color:var(--ink);position:relative;z-index:2}
+.facts{display:grid;grid-template-columns:repeat(5,1fr)}
+.fact{padding:26px 18px;border-left:2px solid rgba(59,10,15,.14)}
+.fact:first-child{border-left:0}
+.fact b{display:block;font:700 22px/1.1 var(--disp);letter-spacing:-.01em}
+.fact span{display:block;font-size:14px;margin-top:6px;line-height:1.35}
+
+/* sections */
+section{padding:96px 0}
+.kicker{font:600 13px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--saf);display:flex;align-items:center;gap:10px}
+.kicker:before{content:"";width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z' fill='%23f5b83d'/%3E%3C/svg%3E") center/contain no-repeat}
+h2{font:700 clamp(30px,4.4vw,56px)/1.02 var(--disp);letter-spacing:-.025em;margin-top:16px}
+.sub{color:var(--cream2);max-width:560px;margin-top:16px;font-size:18px}
+
+/* reviews */
+.voices{display:grid;grid-template-columns:minmax(260px,380px) 1fr;gap:56px;align-items:start}
+.big5{font:800 clamp(120px,16vw,220px)/.8 var(--disp);color:var(--saf);letter-spacing:-.05em}
+.big5 + p{margin-top:22px;font-size:17px;color:var(--cream2)}
+.big5 + p b{color:var(--cream)}
+.quotes{columns:2;column-gap:20px}
+.q{break-inside:avoid;background:var(--red2);border-radius:22px;padding:22px 22px 18px;margin-bottom:20px}
+.q p{font:500 19px/1.4 var(--body)}
+.q small{display:block;margin-top:12px;font-size:13px;color:var(--cream2);opacity:.85}
+.q.saf{background:var(--cream);color:var(--ink)}
+.q.saf small{color:var(--red)}
+.q.big p{font:600 24px/1.25 var(--disp);letter-spacing:-.01em}
+.src{font-size:13px;color:var(--cream2);margin-top:6px}
+
+/* dishes */
+.dish-head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap}
+.dishes{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:44px}
+.dish{background:var(--red2);border-radius:26px;padding:18px 16px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative}
+.dish svg{width:112px;height:112px;margin-bottom:8px}
+.dish h3{font:700 17px/1.15 var(--disp);letter-spacing:-.01em}
+.dish p{font-size:13.5px;color:var(--cream2);margin-top:6px;line-height:1.35;min-height:36px}
+.dish .add{margin-top:12px;width:100%;min-height:44px;border-radius:99px;box-shadow:inset 0 0 0 2px rgba(251,238,221,.35);font-weight:600;font-size:14.5px}
+.dish .add:hover{box-shadow:inset 0 0 0 2px var(--saf);color:var(--saf)}
+.dish.on .add{background:var(--saf);color:var(--ink);box-shadow:none}
+.dish .tag{position:absolute;top:12px;right:12px;font-size:11px;font-weight:600;background:var(--saf);color:var(--ink);padding:4px 8px;border-radius:99px}
+.note{margin-top:22px;font-size:14.5px;color:var(--cream2);display:flex;gap:10px;align-items:center}
+.note:before{content:"i";flex:none;width:22px;height:22px;border-radius:50%;background:var(--cream2);color:var(--red);font:700 13px/22px var(--disp);text-align:center}
+
+/* builder */
+.builder{background:var(--ink);border-radius:40px;padding:56px;display:grid;grid-template-columns:1.05fr 1fr;gap:56px;align-items:center}
+.btable{position:relative}
+.btable svg{width:100%;height:auto;display:block}
+.count{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:var(--saf);color:var(--ink);font:700 14px/1 var(--disp);padding:10px 16px;border-radius:99px;white-space:nowrap}
+.ctrl h2{margin-top:12px}
+.lbl{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--cream2);margin:26px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:42px;padding:0 16px;border-radius:99px;box-shadow:inset 0 0 0 2px rgba(251,238,221,.25);font-size:15px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--cream);color:var(--red);box-shadow:none}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--cream2)}
+.field input,.stepper{height:48px;border-radius:14px;background:var(--red2);color:var(--cream);border:0;padding:0 12px;font:500 16px var(--body);width:100%;color-scheme:dark}
+.stepper{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.stepper button{width:40px;height:40px;border-radius:10px;font:600 20px/1 var(--body)}
+.stepper button:hover{background:rgba(251,238,221,.1)}
+.stepper output{font:700 17px var(--disp)}
+.hint{font-size:13.5px;color:var(--saf);margin-top:8px;min-height:20px}
+.picked{margin-top:8px;font-size:15px;color:var(--cream);min-height:24px}
+.picked em{font-style:normal;color:var(--cream2)}
+.send{width:100%;margin-top:22px}
+
+/* evening */
+.evening{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.panel{border-radius:32px;padding:40px;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.panel.cream{background:var(--cream);color:var(--ink)}
+.panel.cream .kicker{color:var(--red)}
+.panel.dark{background:var(--red2)}
+.panel h3{font:700 clamp(26px,3vw,38px)/1.05 var(--disp);letter-spacing:-.02em;margin-top:14px;max-width:420px}
+.panel p{margin-top:14px;max-width:440px;font-size:17px}
+.panel ul{list-style:none;margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.panel li{font-size:14px;font-weight:600;padding:8px 13px;border-radius:99px;background:rgba(59,10,15,.08)}
+.panel.dark li{background:rgba(251,238,221,.1)}
+.clock{position:absolute;right:-40px;top:-40px;width:220px;opacity:.95}
+
+/* find */
+.find{display:grid;grid-template-columns:1.1fr 1fr;gap:20px;align-items:stretch}
+.addr{background:var(--saf);color:var(--ink);border-radius:32px;padding:40px}
+.addr .kicker{color:var(--red)}
+.addr .kicker:before{filter:hue-rotate(0)}
+.addr h2{font-size:clamp(28px,3.6vw,46px)}
+.addr dl{margin-top:26px;display:grid;grid-template-columns:auto 1fr;gap:12px 22px;font-size:16px}
+.addr dt{font-weight:600;opacity:.7}
+.addr .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn.ink{background:var(--ink);color:var(--cream)}
+.btn.inkl{box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.road{background:var(--red2);border-radius:32px;padding:40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.road svg{width:100%;height:auto}
+.road p{color:var(--cream2);font-size:15.5px}
+
+/* footer */
+footer{padding:56px 0 120px;border-top:2px solid rgba(251,238,221,.14);font-size:14px;color:var(--cream2)}
+.foot{display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.foot b{color:var(--cream)}
+.foot a{color:var(--saf)}
+
+/* ornament divider */
+.orn{height:26px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 52 26'%3E%3Cpath d='M0 13h8c4 0 6-3 6-6s-2-5-4.5-5S6 4 6 6.5 8 10 10 10M52 13h-8c-4 0-6-3-6-6s2-5 4.5-5S46 4 46 6.5 44 10 42 10M14 13h24M26 13l-4 9h8z' fill='none' stroke='%23f5b83d' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/52px 26px repeat-x;opacity:.55}
+
+/* mobile bar */
+.mbar{display:none}
+/* sheet */
+.sheet{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(36,5,8,.6);opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet.open{opacity:1;pointer-events:auto}
+.card{width:min(520px,100%);background:var(--cream);color:var(--ink);border-radius:28px 28px 0 0;padding:28px 24px calc(24px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
+.sheet.open .card{transform:none}
+.card h4{font:700 22px/1.15 var(--disp);letter-spacing:-.01em}
+.card .demo{display:inline-block;font-size:12px;font-weight:600;background:var(--red);color:var(--cream);padding:4px 10px;border-radius:99px;margin-bottom:12px}
+.msg{margin-top:16px;background:#e9f6df;border-radius:16px 16px 16px 4px;padding:14px 16px;font-size:15px;line-height:1.45;white-space:pre-line;color:#203018;max-height:40vh;overflow:auto}
+.card p{font-size:14.5px;margin-top:14px;color:#5a2a2e}
+.card .btn{width:100%;margin-top:16px}
+
+@media (min-width:768px){.card{border-radius:28px;margin-bottom:5vh}}
+
+@media (max-width:1100px){
+  .dishes{grid-template-columns:repeat(4,1fr)}
+  .builder{padding:40px;gap:36px}
+}
+@media (max-width:980px){
+  .nav{display:none}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .fact:nth-child(4){border-left:0}
+  .fact{border-top:2px solid rgba(59,10,15,.14)}
+  .fact:nth-child(-n+3){border-top:0}
+  .voices{grid-template-columns:1fr;gap:30px}
+  .builder{grid-template-columns:1fr}
+  .btable{max-width:520px;margin:0 auto;width:100%}
+  .evening,.find{grid-template-columns:1fr}
+  .rate{top:auto;bottom:34%;right:20px;width:110px;height:110px}
+  .rate b{font-size:30px}.rate small{font-size:11px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .ribbon .l{display:none}.ribbon .s{display:inline}
+  section{padding:68px 0}
+  .dishes{grid-template-columns:repeat(2,1fr);gap:12px}
+  .dish{padding:16px 12px 12px;border-radius:22px}
+  .dish svg{width:92px;height:92px}
+  .dish h3{font-size:15.5px}
+  .quotes{columns:1}
+  .q.big p{font-size:21px}
+  .builder{padding:26px 18px 28px;border-radius:30px;margin:0 -8px}
+  .row{grid-template-columns:1fr 1fr}
+  .row .field:first-child{grid-column:1/-1}
+  .panel,.addr,.road{padding:28px 22px;border-radius:26px}
+  .clock{width:150px;right:-30px;top:-30px}
+  .addr dl{grid-template-columns:1fr;gap:2px}
+  .addr dd{margin-bottom:10px}
+  .foot{grid-template-columns:1fr;gap:20px}
+  .stage{margin-bottom:-36%}
+  .rate{display:none}
+  .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:var(--ink);border-radius:99px;padding:6px;gap:6px;box-shadow:0 10px 30px rgba(36,5,8,.45)}
+  .mbar a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none}
+  .mbar a.p{background:var(--saf);color:var(--ink)}
+  .facts{grid-template-columns:1fr 1fr}
+  .fact{border-left:2px solid rgba(59,10,15,.14)!important;border-top:2px solid rgba(59,10,15,.14)!important;padding:18px 14px}
+  .fact:nth-child(odd){border-left:0!important}
+  .fact:nth-child(-n+2){border-top:0!important}
+  .fact:last-child{grid-column:1/-1;border-left:0!important}
+  .fact b{font-size:18px}
+}
+@media (max-width:400px){
+  .wrap{width:calc(100% - 28px)}
+  .lang button{padding:7px 9px}
+  .logo{font-size:13px}
+  .btn{padding:0 20px}
+}
+</style>
+</head>
+<body>
+
+<div class="ribbon"><span class="l"><b data-t="demo">Демо-сайт</b> <span data-t="ribbon">от студии CIDZO. Не официальный сайт кафе: заказы и заявки никуда не отправляются.</span></span><span class="s"><b data-t="demo">Демо-сайт</b> <span data-t="ribbonS">CIDZO · не официальный сайт кафе</span></span></div>
+
+<header class="wrap top">
+  <a class="logo" href="#top" aria-label="Daiyn dastarhan"><i></i>Daiyn dastarhan</a>
+  <nav class="nav">
+    <a href="#dishes" data-t="navMenu">Что на столе</a>
+    <a href="#build" data-t="navBuild">Собрать дастархан</a>
+    <a href="#find" data-t="navFind">Как найти</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Язык / Тіл">
+    <button type="button" data-lang="ru" aria-pressed="true">РУС</button>
+    <button type="button" data-lang="kz" aria-pressed="false">ҚАЗ</button>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="eyebrow" data-t="eyebrow">Сарыозек · ул. Туран, 12/1</div>
+    <h1 class="brand">daiyn<br><span>dastarhan</span></h1>
+    <p class="lead" data-t="lead">Накрытый дастархан в центре Сарыозека. Каждый день с 8 утра до 11 вечера.</p>
+    <div class="status" id="status"><i></i><span></span></div>
+    <div class="ctas">
+      <a class="btn saf" href="#build" data-t="ctaBuild">Собрать дастархан</a>
+      <a class="btn line" href="#find" data-t="ctaFind">Как найти</a>
+    </div>
+  </div>
+  <div class="rate" aria-label="Рейтинг 5,0 в 2ГИС"><b>5,0</b><small data-t="rate">175 оценок в 2ГИС</small></div>
+  <div class="stage" id="heroTable" aria-hidden="true"></div>
+</section>
+
+<div class="band">
+  <div class="wrap facts">
+    <div class="fact"><b data-t="f1b">до 60 мест</b><span data-t="f1s">в кафе</span></div>
+    <div class="fact"><b data-t="f2b">Топчаны</b><span data-t="f2s">и столики на улице</span></div>
+    <div class="fact"><b data-t="f3b">Банкеты</b><span data-t="f3s">по заказу</span></div>
+    <div class="fact"><b data-t="f4b">Доставка</b><span data-t="f4s">и заказ навынос</span></div>
+    <div class="fact"><b>≈ 3 000 ₸</b><span data-t="f5s">средний чек по 2ГИС</span></div>
+  </div>
+</div>
+
+<section id="voices">
+  <div class="wrap voices">
+    <div>
+      <div class="kicker" data-t="kVoices">Гости о кафе</div>
+      <div class="big5" style="margin-top:22px">5,0</div>
+      <p data-t="voicesTxt"><b>175 оценок и 32 отзыва</b> в 2ГИС. Чаще всего гости пишут три слова: вкусно, свежо, быстро.</p>
+    </div>
+    <div>
+      <div class="quotes">
+        <div class="q saf big"><p>«Тамақтары өте дәмді және тез әкеліп береді екен»</p><small data-t="guest">гость, 2ГИС</small></div>
+        <div class="q"><p>«Быстрое обслуживание. Чисто. Всё свежее»</p><small data-t="guest">гость, 2ГИС</small></div>
+        <div class="q"><p>«Ночью с другом пришли и покушали сирне, очень вкусно, мясо мягкое и много»</p><small data-t="guest">гость, 2ГИС</small></div>
+        <div class="q"><p>«Кухня классная, а выпечка, пальчики оближешь»</p><small data-t="guest">гость, 2ГИС</small></div>
+        <div class="q"><p>«Қызметкерлері жылы жүзді, өте сыпайы. Тамақтары да өте дәмді, қолжетімді бағада»</p><small data-t="guest">гость, 2ГИС</small></div>
+        <div class="q saf"><p>«Бакырсақтары маған қатты ұнады»</p><small data-t="guest">гость, 2ГИС</small></div>
+      </div>
+      <p class="src" data-t="src">Отзывы из открытой карточки кафе в 2ГИС, сокращены без изменения смысла.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap orn" aria-hidden="true"></div>
+
+<section id="dishes">
+  <div class="wrap">
+    <div class="dish-head">
+      <div>
+        <div class="kicker" data-t="kDishes">Что на столе</div>
+        <h2 data-t="hDishes">Блюда, которые есть в кафе</h2>
+      </div>
+      <p class="sub" data-t="subDishes">Отметьте, что поставить на стол, и соберите дастархан ниже. Кафе подтвердит заказ и сумму.</p>
+    </div>
+    <div class="dishes" id="dishGrid"></div>
+    <p class="note" data-t="noteDishes">Цен здесь нет специально: в полной версии их добавим из меню кафе, вместе с фото блюд.</p>
+  </div>
+</section>
+
+<section id="build" style="padding-top:20px">
+  <div class="wrap">
+    <div class="builder">
+      <div class="btable">
+        <div id="buildTable"></div>
+        <div class="count" id="count"></div>
+      </div>
+      <div class="ctrl">
+        <div class="kicker" data-t="kBuild">Дастархан к приходу</div>
+        <h2 data-t="hBuild">Соберите стол заранее</h2>
+        <div class="lbl" data-t="lOcc">Повод</div>
+        <div class="chips" id="occ"></div>
+        <div class="lbl" data-t="lWhen">Когда и сколько гостей</div>
+        <div class="row">
+          <label class="field"><span data-t="date">Дата</span><input type="date" id="date"></label>
+          <label class="field"><span data-t="time">Время</span><input type="time" id="time" value="19:00" min="08:00" max="22:30"></label>
+          <div class="field"><span data-t="guests">Гостей</span>
+            <div class="stepper"><button type="button" id="gMinus" aria-label="−">−</button><output id="gOut">6</output><button type="button" id="gPlus" aria-label="+">+</button></div>
+          </div>
+        </div>
+        <div class="hint" id="hint"></div>
+        <div class="lbl" data-t="lPicked">На столе</div>
+        <div class="picked" id="picked"></div>
+        <button class="btn saf send" type="button" id="sendBtn" data-t="send">Отправить в WhatsApp</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="evening" style="padding-top:20px">
+  <div class="wrap evening">
+    <div class="panel cream">
+      <svg class="clock" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="#9a1f26"/><circle cx="100" cy="100" r="70" fill="none" stroke="#f5b83d" stroke-width="3" stroke-dasharray="2 14.66" stroke-linecap="round"/><path d="M100 100V52M100 100l30 18" stroke="#fbeedd" stroke-width="7" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="#f5b83d"/></svg>
+      <div>
+        <div class="kicker" data-t="kEve">До 23:00</div>
+        <h3 data-t="hEve">Можно заехать и на поздний ужин</h3>
+        <p data-t="pEve">Кафе работает каждый день с 8:00 до 23:00. Есть топчаны и столики на улице, можно посидеть с ноутбуком.</p>
+      </div>
+      <ul><li data-t="e1">Топчаны</li><li data-t="e2">Столики на улице</li><li data-t="e3">С ноутбуком</li><li data-t="e4">Бронь столика</li></ul>
+    </div>
+    <div class="panel dark">
+      <div>
+        <div class="kicker" data-t="kTo">С собой и домой</div>
+        <h3 data-t="hTo">Чай, кофе и еда навынос</h3>
+        <p data-t="pTo">Можно взять с собой чай, кофе или смузи, а горячее заказать с доставкой. В демо заказ собирается в одно сообщение для кафе.</p>
+      </div>
+      <ul><li data-t="t1">Чай с собой</li><li data-t="t2">Кофе с собой</li><li data-t="t3">Смузи</li><li data-t="t4">Доставка</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="find" style="padding-top:20px">
+  <div class="wrap find">
+    <div class="addr">
+      <div class="kicker" data-t="kFind">Как найти</div>
+      <h2 data-t="hFind">Сарыозек, улица Туран, 12/1</h2>
+      <dl>
+        <dt data-t="dHours">Часы</dt><dd data-t="vHours">Каждый день, 08:00–23:00</dd>
+        <dt data-t="dFloor">Где</dt><dd data-t="vFloor">1 этаж, Кербулакский район</dd>
+        <dt>Instagram</dt><dd><a href="https://www.instagram.com/daiyn_dastarhannn/" target="_blank" rel="noopener">@daiyn_dastarhannn</a></dd>
+      </dl>
+      <div class="acts">
+        <a class="btn ink" href="https://2gis.kz/almaty/firm/70000001112418884" target="_blank" rel="noopener" data-t="open2gis">Открыть в 2ГИС</a>
+        <button class="btn inkl" type="button" id="callBtn" data-t="call">Позвонить</button>
+      </div>
+    </div>
+    <div class="road">
+      <svg viewBox="0 0 400 170" aria-hidden="true">
+        <path d="M10 130 C90 128 120 60 200 70 S320 120 390 40" fill="none" stroke="#fbeedd" stroke-width="3" stroke-dasharray="1 10" stroke-linecap="round" opacity=".55"/>
+        <circle cx="10" cy="130" r="7" fill="#fbeedd"/>
+        <circle cx="390" cy="40" r="7" fill="#fbeedd"/>
+        <circle cx="200" cy="70" r="20" fill="#f5b83d"/><circle cx="200" cy="70" r="8" fill="#7c161c"/>
+        <text x="10" y="160" fill="#f1d9bd" font-family="Golos Text" font-size="14" data-svgt="almaty">Алматы</text>
+        <text x="200" y="38" fill="#fbeedd" font-family="Unbounded" font-weight="700" font-size="15" text-anchor="middle" data-svgt="sary">Сарыозек</text>
+        <text x="390" y="22" fill="#f1d9bd" font-family="Golos Text" font-size="14" text-anchor="end" data-svgt="taldy">Талдыкорган</text>
+      </svg>
+      <p data-t="pRoad">Сарыозек стоит на трассе между Алматы и Талдыкорганом. Точный вход в кафе показан в карточке 2ГИС.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div><b>Daiyn dastarhan</b> · <span data-t="footL">демо-версия сайта, сделанная студией CIDZO. Это не официальный сайт кафе. Рейтинг, отзывы, часы и услуги взяты из открытой карточки кафе в 2ГИС. Цен нет: их добавим из меню кафе. Заказы и заявки в демо никуда не отправляются.</span></div>
+    <div data-t="footR">Нет фото блюд: в демо мы не используем чужие фотографии. В полной версии будут настоящие фото кафе.</div>
+  </div>
+</footer>
+
+<nav class="mbar" aria-label="Быстрые действия">
+  <a href="#dishes" data-t="mMenu">Меню</a>
+  <a class="p" href="#build" data-t="mBuild">Собрать стол</a>
+</nav>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+  <div class="card">
+    <span class="demo" data-t="demo">Демо-сайт</span>
+    <h4 id="shTitle"></h4>
+    <div class="msg" id="shMsg"></div>
+    <p id="shNote"></p>
+    <button class="btn saf" type="button" id="shClose" data-t="close">Понятно</button>
+  </div>
+</div>
+
+<script>
+(function(){
+var T={
+ru:{demo:"Демо-сайт",ribbon:"от студии CIDZO. Не официальный сайт кафе: заказы и заявки никуда не отправляются.",ribbonS:"CIDZO · не официальный сайт кафе",
+navMenu:"Что на столе",navBuild:"Собрать дастархан",navFind:"Как найти",eyebrow:"Сарыозек · ул. Туран, 12/1",
+lead:"Накрытый дастархан в Сарыозеке. Каждый день с 8 утра до 11 вечера.",ctaBuild:"Собрать дастархан",ctaFind:"Как найти",rate:"175 оценок в 2ГИС",
+f1b:"до 60 мест",f1s:"в кафе",f2b:"Топчаны",f2s:"и столики на улице",f3b:"Банкеты",f3s:"по заказу",f4b:"Доставка",f4s:"и заказ навынос",f5s:"средний чек по 2ГИС",
+kVoices:"Гости о кафе",voicesTxt:"<b>175 оценок и 32 отзыва</b> в 2ГИС. Чаще всего гости пишут три слова: вкусно, свежо, быстро.",guest:"гость, 2ГИС",
+src:"Отзывы из открытой карточки кафе в 2ГИС, сокращены без изменения смысла.",
+kDishes:"Что на столе",hDishes:"Блюда, которые есть в кафе",subDishes:"Отметьте, что поставить на стол, и соберите дастархан ниже. Кафе подтвердит заказ и сумму.",
+noteDishes:"Цен здесь нет специально: в полной версии их добавим из меню кафе, вместе с фото блюд.",
+kBuild:"Дастархан к приходу",hBuild:"Соберите стол заранее",lOcc:"Повод",lWhen:"Когда и сколько гостей",date:"Дата",time:"Время",guests:"Гостей",lPicked:"На столе",send:"Отправить в WhatsApp",
+kEve:"До 23:00",hEve:"Можно заехать и на поздний ужин",pEve:"Кафе работает каждый день с 8:00 до 23:00. Есть топчаны и столики на улице, можно посидеть с ноутбуком.",
+e1:"Топчаны",e2:"Столики на улице",e3:"С ноутбуком",e4:"Бронь столика",
+kTo:"С собой и домой",hTo:"Чай, кофе и еда навынос",pTo:"Можно взять с собой чай, кофе или смузи, а горячее заказать с доставкой. В демо заказ собирается в одно сообщение для кафе.",
+t1:"Чай с собой",t2:"Кофе с собой",t3:"Смузи",t4:"Доставка",
+kFind:"Как найти",hFind:"Сарыозек, улица Туран, 12/1",dHours:"Часы",vHours:"Каждый день, 08:00–23:00",dFloor:"Где",vFloor:"1 этаж, Кербулакский район",open2gis:"Открыть в 2ГИС",call:"Позвонить",
+pRoad:"Сарыозек стоит на трассе между Алматы и Талдыкорганом. Точный вход в кафе показан в карточке 2ГИС.",
+footL:"демо-версия сайта, сделанная студией CIDZO. Это не официальный сайт кафе. Рейтинг, отзывы, часы и услуги взяты из открытой карточки кафе в 2ГИС. Цен нет: их добавим из меню кафе. Заказы и заявки в демо никуда не отправляются.",
+footR:"Нет фото блюд: в демо мы не используем чужие фотографии. В полной версии будут настоящие фото кафе.",
+mMenu:"Меню",mBuild:"Собрать стол",close:"Понятно",
+open:"Сейчас открыто · до 23:00",closed:"Сейчас закрыто · откроется в 8:00",add:"+ На стол",added:"На столе",
+empty:"Пока пусто. Отметьте блюда выше или нажмите на пустую тарелку.",of:"блюд на столе",
+hintBig:"Больше 60 гостей: уточним у кафе, поместятся ли все.",hintTime:"Кафе работает с 8:00 до 23:00.",
+shTitle:"Так сообщение придёт кафе",shNote:"Это демо, сообщение никуда не отправляется. На настоящем сайте оно откроется в WhatsApp кафе, и администратор подтвердит заказ и сумму.",
+callTitle:"Звонок в кафе",callMsg:"На настоящем сайте эта кнопка сразу наберёт номер кафе.",callNote:"В демо мы не звоним и не показываем номер, чтобы никто случайно не позвонил по тестовой кнопке.",
+hi:"Здравствуйте!",msgHead:"Хочу заказать дастархан через сайт.",msgOcc:"Повод",msgDate:"Дата",msgTime:"Время",msgGuests:"Гостей",msgDishes:"На стол",msgNone:"блюда хочу обсудить с вами",msgEnd:"Подскажите, пожалуйста, сумму и подтвердите время.",
+almaty:"Алматы",sary:"Сарыозек",taldy:"Талдыкорган"},
+kz:{demo:"Демо-сайт",ribbon:"CIDZO студиясынан. Бұл кафенің ресми сайты емес: тапсырыстар ешқайда жіберілмейді.",ribbonS:"CIDZO · кафенің ресми сайты емес",
+navMenu:"Дастарханда не бар",navBuild:"Дастархан жинау",navFind:"Қалай табуға болады",eyebrow:"Сарыөзек · Тұран көшесі, 12/1",
+lead:"Сарыөзектегі дайын дастархан. Күн сайын таңғы 8-ден кешкі 23-ке дейін.",ctaBuild:"Дастархан жинау",ctaFind:"Мекенжай",rate:"2ГИС-те 175 баға",
+f1b:"60 орынға дейін",f1s:"кафеде",f2b:"Топчандар",f2s:"және сыртта үстелдер",f3b:"Банкеттер",f3s:"тапсырыс бойынша",f4b:"Жеткізу",f4s:"және алып кету",f5s:"2ГИС бойынша орташа чек",
+kVoices:"Қонақтар пікірі",voicesTxt:"2ГИС-те <b>175 баға және 32 пікір</b>. Қонақтар көбіне үш нәрсені жазады: дәмді, жаңа, тез.",guest:"қонақ, 2ГИС",
+src:"Пікірлер кафенің 2ГИС-тегі ашық парақшасынан алынды, мағынасы өзгертілмей қысқартылды.",
+kDishes:"Дастарханда не бар",hDishes:"Кафедегі тағамдар",subDishes:"Дастарханға не қоярыңызды белгілеңіз де, төменде жинаңыз. Тапсырыс пен соманы кафе растайды.",
+noteDishes:"Бағалар әдейі көрсетілмеген: толық нұсқада оларды кафенің мәзірінен тағам суреттерімен бірге қосамыз.",
+kBuild:"Келгенге дейін",hBuild:"Дастарханды алдын ала жинаңыз",lOcc:"Себеп",lWhen:"Қашан және неше қонақ",date:"Күні",time:"Уақыты",guests:"Қонақ",lPicked:"Дастарханда",send:"WhatsApp-қа жіберу",
+kEve:"23:00-ге дейін",hEve:"Кешкі асқа кешірек келсеңіз де болады",pEve:"Кафе күн сайын 8:00-ден 23:00-ге дейін жұмыс істейді. Топчандар мен сыртта үстелдер бар, ноутбукпен отыруға болады.",
+e1:"Топчандар",e2:"Сыртта үстелдер",e3:"Ноутбукпен",e4:"Үстел брондау",
+kTo:"Өзіңізбен бірге",hTo:"Шай, кофе және алып кететін тағам",pTo:"Шай, кофе не смузиді өзіңізбен ала кетуге, ал ыстық тағамға жеткізу арқылы тапсырыс беруге болады. Демода тапсырыс кафеге бір хабарлама болып жиналады.",
+t1:"Шай өзіңізбен",t2:"Кофе өзіңізбен",t3:"Смузи",t4:"Жеткізу",
+kFind:"Қалай табуға болады",hFind:"Сарыөзек, Тұран көшесі, 12/1",dHours:"Уақыты",vHours:"Күн сайын, 08:00–23:00",dFloor:"Қай жерде",vFloor:"1-қабат, Кербұлақ ауданы",open2gis:"2ГИС-те ашу",call:"Қоңырау шалу",
+pRoad:"Сарыөзек Алматы мен Талдықорған арасындағы трассада орналасқан. Кафенің кіреберісі 2ГИС парақшасында көрсетілген.",
+footL:"CIDZO студиясы жасаған сайттың демо-нұсқасы. Бұл кафенің ресми сайты емес. Рейтинг, пікірлер, жұмыс уақыты мен қызметтер кафенің 2ГИС-тегі ашық парақшасынан алынды. Бағалар жоқ: оларды кафенің мәзірінен қосамыз. Демода тапсырыстар ешқайда жіберілмейді.",
+footR:"Тағам суреттері жоқ: демода біз бөтен суреттерді қолданбаймыз. Толық нұсқада кафенің өз суреттері болады.",
+mMenu:"Мәзір",mBuild:"Дастархан жинау",close:"Түсінікті",
+open:"Қазір ашық · 23:00-ге дейін",closed:"Қазір жабық · 8:00-де ашылады",add:"+ Дастарханға",added:"Дастарханда",
+empty:"Әзірге бос. Жоғарыдан тағамды белгілеңіз немесе бос табаққа басыңыз.",of:"тағам дастарханда",
+hintBig:"60-тан көп қонақ: бәрі сыя ма, кафеден нақтылаймыз.",hintTime:"Кафе 8:00-ден 23:00-ге дейін жұмыс істейді.",
+shTitle:"Хабарлама кафеге осылай келеді",shNote:"Бұл демо, хабарлама ешқайда жіберілмейді. Нағыз сайтта ол кафенің WhatsApp-ында ашылады, ал әкімші тапсырыс пен соманы растайды.",
+callTitle:"Кафеге қоңырау",callMsg:"Нағыз сайтта бұл батырма кафенің нөмірін бірден тереді.",callNote:"Демода біз қоңырау шалмаймыз және нөмірді көрсетпейміз.",
+hi:"Сәлеметсіз бе!",msgHead:"Сайт арқылы дастархан тапсырыс бергім келеді.",msgOcc:"Себеп",msgDate:"Күні",msgTime:"Уақыты",msgGuests:"Қонақ саны",msgDishes:"Дастарханға",msgNone:"тағамды сізбен ақылдасқым келеді",msgEnd:"Соманы айтып, уақытты растап жіберіңізші.",
+almaty:"Алматы",sary:"Сарыөзек",taldy:"Талдықорған"}};
+
+var OCC=[["lunch","Обед или ужин","Түскі не кешкі ас"],["toi","Той или день рождения","Той не туған күн"],["banket","Банкет","Банкет"],["take","Навынос","Алып кету"],["deliv","Доставка","Жеткізу"]];
+
+/* colors */
+var C={cr:"#fbeedd",cr2:"#f1d9bd",sf:"#f5b83d",sf2:"#e49a1c",br:"#7a2e16",br2:"#a24a22",gr:"#7fa25a",gr2:"#5c7f3c",tm:"#d9443c",tea:"#b5541a",ink:"#3b0a0f"};
+function plate(r){return '<circle r="'+r+'" fill="'+C.cr+'"/><circle r="'+(r*.78)+'" fill="none" stroke="'+C.cr2+'" stroke-width="2"/>';}
+function dots(n,R,col,sz,seed){var s="",a=seed||1;for(var i=0;i<n;i++){a=(a*9301+49297)%233280;var t=a/233280*6.283;a=(a*9301+49297)%233280;var rr=Math.sqrt(a/233280)*R;s+='<circle cx="'+(Math.cos(t)*rr).toFixed(1)+'" cy="'+(Math.sin(t)*rr).toFixed(1)+'" r="'+sz+'" fill="'+col+'"/>';}return s;}
+var ICON={
+plov:function(){return '<ellipse rx="86" ry="78" fill="'+C.cr+'"/><ellipse rx="72" ry="64" fill="none" stroke="'+C.cr2+'" stroke-width="2.5"/><ellipse rx="60" ry="53" fill="'+C.sf+'"/>'+dots(140,52,C.cr,2.2,7)+dots(26,46,"#e8792a",3.2,3)+'<g fill="'+C.br+'"><rect x="-14" y="-12" width="15" height="12" rx="4"/><rect x="4" y="-6" width="14" height="12" rx="4"/><rect x="-6" y="6" width="14" height="12" rx="4"/><rect x="-24" y="2" width="13" height="11" rx="4"/></g><circle cx="20" cy="-24" r="7" fill="'+C.cr+'"/><circle cx="-26" cy="-26" r="6" fill="'+C.cr+'"/>';},
+sirne:function(){return plate(46)+'<g fill="'+C.br+'"><rect x="-22" y="-20" width="20" height="17" rx="6"/><rect x="2" y="-22" width="19" height="16" rx="6"/><rect x="-14" y="2" width="21" height="17" rx="6"/><rect x="9" y="0" width="16" height="15" rx="5"/></g><g fill="'+C.br2+'"><rect x="-18" y="-16" width="8" height="5" rx="2"/><rect x="6" y="-18" width="8" height="5" rx="2"/><rect x="-9" y="6" width="8" height="5" rx="2"/></g><g fill="'+C.cr2+'"><circle cx="-28" cy="12" r="5"/><circle cx="26" cy="20" r="4"/></g>';},
+shash:function(){var s=plate(46);[-14,0,14].forEach(function(y,i){s+='<line x1="-36" y1="'+(y-8)+'" x2="36" y2="'+(y+8)+'" stroke="#8c6a4a" stroke-width="2.5" stroke-linecap="round"/>';for(var k=-2;k<=2;k++){var x=k*12,yy=y+k*12*16/72;s+='<rect x="'+(x-5)+'" y="'+(yy-5)+'" width="10" height="10" rx="3" fill="'+(k%2?C.br2:C.br)+'"/>';}});return s+'<g stroke="#f5f0e4" stroke-width="2" fill="none"><path d="M-30 30c6-3 10-3 16 0"/><path d="M14 -34c6 3 10 3 16 0"/></g>';},
+salad:function(){return plate(46)+'<g fill="'+C.gr+'"><ellipse cx="-12" cy="-10" rx="16" ry="9" transform="rotate(-30 -12 -10)"/><ellipse cx="12" cy="10" rx="16" ry="9" transform="rotate(20 12 10)"/><ellipse cx="10" cy="-14" rx="12" ry="7" fill="'+C.gr2+'" transform="rotate(40 10 -14)"/></g><g fill="'+C.tm+'"><circle cx="-14" cy="14" r="9"/><circle cx="16" cy="-4" r="7"/></g><g fill="#f7d7c8"><circle cx="-14" cy="14" r="4"/><circle cx="16" cy="-4" r="3"/></g><path d="M-30 -2c10 4 18 4 26 0M4 26c8-6 14-6 22-2" stroke="#efe6ff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".9"/>';},
+soup:function(){return '<circle r="44" fill="'+C.cr+'"/><circle r="36" fill="'+C.sf2+'"/><circle r="36" fill="none" stroke="'+C.cr2+'" stroke-width="3"/>'+dots(10,26,"#e8792a",3.5,11)+dots(6,24,C.gr,3,5)+'<g fill="'+C.br+'"><rect x="-8" y="-8" width="12" height="10" rx="3"/><rect x="6" y="4" width="10" height="9" rx="3"/></g>';},
+baur:function(){var s='<circle r="44" fill="'+C.cr+'"/><circle r="36" fill="'+C.cr2+'"/>',p=[[-14,-14],[8,-18],[20,2],[2,4],[-18,8],[-4,22],[16,22]];p.forEach(function(q,i){s+='<rect x="'+(q[0]-9)+'" y="'+(q[1]-9)+'" width="18" height="18" rx="7" fill="'+(i%2?C.sf:C.sf2)+'" transform="rotate('+(i*23)+' '+q[0]+' '+q[1]+')"/>';});return s;},
+bake:function(){var s=plate(46);[[-14,-10],[14,-8],[0,16]].forEach(function(q){s+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="15" fill="'+C.sf2+'"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="10" fill="'+C.sf+'"/>'+'<g transform="translate('+q[0]+' '+q[1]+')">'+dots(6,7,C.br2,1.4,q[0]+20)+'</g>';});return s;},
+tea:function(){var s='';[[-22,-14],[20,-18],[0,22]].forEach(function(q){s+='<g transform="translate('+q[0]+' '+q[1]+')"><circle r="19" fill="'+C.cr+'"/><circle r="13" fill="'+C.tea+'"/><circle r="13" fill="none" stroke="#2f6fa8" stroke-width="2.5" stroke-dasharray="3 4"/><ellipse cx="-4" cy="-4" rx="4" ry="2.5" fill="#e9a067" opacity=".7"/></g>';});return s;},
+coffee:function(){return '<circle r="40" fill="'+C.cr2+'"/><circle r="26" fill="'+C.cr+'"/><circle r="19" fill="#6b3a1f"/><path d="M-8 -4c6-6 14 2 18-4" stroke="#d8b08a" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="24" y="-6" width="16" height="12" rx="6" fill="'+C.cr+'"/>';},
+smooth:function(){return '<circle r="34" fill="'+C.cr+'"/><circle r="27" fill="#e46a8c"/><circle r="27" fill="none" stroke="#f7c2d2" stroke-width="3"/>'+dots(8,18,"#f7c2d2",2.4,4)+'<circle cx="6" cy="-6" r="5" fill="'+C.cr+'"/><line x1="6" y1="-6" x2="40" y2="-40" stroke="'+C.sf+'" stroke-width="6" stroke-linecap="round"/>';}
+};
+var DISH=[
+["plov","Плов","Палау","Горячее","Ыстық тағам"],
+["sirne","Сирне","Сірне","Гости хвалят мягкое мясо","Қонақтар жұмсақ етін мақтайды",1],
+["shash","Шашлык","Шашлық","Горячее","Ыстық тағам"],
+["soup","Супы","Сорпалар","Первые блюда","Бірінші тағамдар"],
+["salad","Салаты","Салаттар","К столу","Дастарханға"],
+["baur","Бауырсаки","Бауырсақ","Гости их хвалят","Қонақтар мақтайды",1],
+["bake","Выпечка","Тоқаштар","Гости её хвалят","Қонақтар мақтайды",1],
+["tea","Чай","Шай","Есть и с собой","Өзіңізбен алуға болады"],
+["coffee","Кофе","Кофе","Есть и с собой","Өзіңізбен алуға болады"],
+["smooth","Смузи","Смузи","Напитки","Сусындар"]
+];
+var lang="ru",sel={},occ="lunch",guests=6;
+
+/* ornament ring */
+function ornRing(R){var s="",n=24;for(var i=0;i<n;i++){var a=i*360/n;s+='<g transform="rotate('+a+' 300 300) translate(300 '+(300-R)+')"><path d="M-9 0c0-6 4-9 9-9s9 3 9 9M-9 0c0 4 3 6 6 6M9 0c0 4-3 6-6 6M0 -9v-6" fill="none" stroke="'+C.sf+'" stroke-width="2.4" stroke-linecap="round"/><circle cy="-18" r="2.6" fill="'+C.sf+'"/></g>';}return s;}
+var SLOTS=(function(){var o={plov:[300,300]},ring=DISH.slice(1),R=172;ring.forEach(function(d,i){var a=-Math.PI/2+i*2*Math.PI/ring.length;o[d[0]]=[300+Math.cos(a)*R,300+Math.sin(a)*R];});return o;})();
+function table(all,interactive){
+  var s='<svg viewBox="0 0 600 600" role="img"><circle cx="300" cy="300" r="292" fill="'+C.ink+'" opacity=".22"/><circle cx="300" cy="300" r="282" fill="#b42b31"/><circle cx="300" cy="300" r="282" fill="none" stroke="'+C.sf+'" stroke-width="4"/><circle cx="300" cy="300" r="268" fill="none" stroke="'+C.sf+'" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"/><g class="spin">'+ornRing(250)+'</g><circle cx="300" cy="300" r="228" fill="#a8252b"/>';
+  DISH.forEach(function(d){var p=SLOTS[d[0]],on=all||sel[d[0]],sc=d[0]==="plov"?1:.95;
+    if(on){s+='<g transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+') scale('+sc+')"'+(interactive?' class="slot" data-id="'+d[0]+'" style="cursor:pointer"':'')+'>'+ICON[d[0]]()+'</g>';}
+    else if(interactive){var r=d[0]==="plov"?70:42;s+='<g transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')" class="slot" data-id="'+d[0]+'" style="cursor:pointer"><circle r="'+r+'" fill="rgba(251,238,221,.06)" stroke="'+C.cr+'" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 7"/><text y="6" text-anchor="middle" fill="'+C.cr+'" fill-opacity=".8" font-family="Golos Text" font-weight="600" font-size="'+(d[0]==="plov"?17:14)+'">'+(lang==="kz"?d[2]:d[1])+'</text></g>';}
+  });
+  return s+'</svg>';
+}
+function t(k){return T[lang][k]||T.ru[k]||"";}
+
+function renderDishes(){
+  var g=document.getElementById("dishGrid");g.innerHTML="";
+  DISH.forEach(function(d){var on=!!sel[d[0]];var el=document.createElement("div");el.className="dish"+(on?" on":"");
+    el.innerHTML=(d[5]?'<span class="tag">'+(lang==="kz"?"Пікірден":"Из отзывов")+'</span>':'')+'<svg viewBox="-60 -60 120 120" aria-hidden="true">'+(d[0]==="plov"?'<g transform="scale(.62)">'+ICON.plov()+'</g>':ICON[d[0]]())+'</svg><h3>'+(lang==="kz"?d[2]:d[1])+'</h3><p>'+(lang==="kz"?d[4]:d[3])+'</p><button type="button" class="add" aria-pressed="'+on+'" data-id="'+d[0]+'">'+(on?"✓ "+t("added"):t("add"))+'</button>';
+    g.appendChild(el);});
+}
+function renderBuild(){
+  document.getElementById("buildTable").innerHTML=table(false,true);
+  var names=DISH.filter(function(d){return sel[d[0]];}).map(function(d){return lang==="kz"?d[2]:d[1];});
+  document.getElementById("count").textContent=names.length+" / "+DISH.length+" · "+t("of");
+  document.getElementById("picked").innerHTML=names.length?names.join(", "):'<em>'+t("empty")+'</em>';
+  var h="";if(guests>60)h=t("hintBig");var tm=document.getElementById("time").value;if(tm&&(tm<"08:00"||tm>"22:59"))h=(h?h+" ":"")+t("hintTime");
+  document.getElementById("hint").textContent=h;
+  document.getElementById("gOut").textContent=guests;
+}
+function renderOcc(){var c=document.getElementById("occ");c.innerHTML="";OCC.forEach(function(o){var b=document.createElement("button");b.type="button";b.className="chip";b.textContent=lang==="kz"?o[2]:o[1];b.setAttribute("aria-pressed",o[0]===occ);b.onclick=function(){occ=o[0];renderOcc();};c.appendChild(b);});}
+function toggle(id){if(sel[id])delete sel[id];else sel[id]=1;renderDishes();renderBuild();}
+function status(){var el=document.getElementById("status");var h;try{h=+new Intl.DateTimeFormat("en-GB",{hour:"2-digit",hour12:false,timeZone:"Asia/Almaty"}).format(new Date());}catch(e){h=new Date().getHours();}
+  var open=h>=8&&h<23;el.className="status"+(open?"":" off");el.querySelector("span").textContent=open?t("open"):t("closed");}
+function apply(){
+  document.documentElement.lang=lang==="kz"?"kk":"ru";
+  document.querySelectorAll("[data-t]").forEach(function(e){var k=e.getAttribute("data-t");if(T[lang][k]!=null){if(/<b>/.test(T[lang][k]))e.innerHTML=T[lang][k];else e.textContent=T[lang][k];}});
+  document.querySelectorAll("[data-svgt]").forEach(function(e){e.textContent=t(e.getAttribute("data-svgt"));});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.dataset.lang===lang);});
+  renderDishes();renderOcc();renderBuild();status();
+}
+function msg(){
+  var o=OCC.filter(function(x){return x[0]===occ;})[0];var d=document.getElementById("date").value,tm=document.getElementById("time").value;
+  var names=DISH.filter(function(x){return sel[x[0]];}).map(function(x){return lang==="kz"?x[2]:x[1];});
+  var dd=d?d.split("-").reverse().join("."):"—";
+  return t("hi")+"\n"+t("msgHead")+"\n\n"+t("msgOcc")+": "+(lang==="kz"?o[2]:o[1])+"\n"+t("msgDate")+": "+dd+"\n"+t("msgTime")+": "+(tm||"—")+"\n"+t("msgGuests")+": "+guests+"\n"+t("msgDishes")+": "+(names.length?names.join(", "):t("msgNone"))+"\n\n"+t("msgEnd");
+}
+var sheet=document.getElementById("sheet"),last=null;
+function openSheet(title,m,note){last=document.activeElement;document.getElementById("shTitle").textContent=title;document.getElementById("shMsg").textContent=m;document.getElementById("shNote").textContent=note;sheet.classList.add("open");document.getElementById("shClose").focus();}
+function closeSheet(){sheet.classList.remove("open");if(last)last.focus();}
+
+document.getElementById("heroTable").innerHTML=table(true,false);
+document.getElementById("dishGrid").addEventListener("click",function(e){var b=e.target.closest(".add");if(b)toggle(b.dataset.id);});
+document.getElementById("buildTable").addEventListener("click",function(e){var s=e.target.closest(".slot");if(s)toggle(s.getAttribute("data-id"));});
+document.getElementById("gMinus").onclick=function(){if(guests>1){guests--;renderBuild();}};
+document.getElementById("gPlus").onclick=function(){if(guests<200){guests++;renderBuild();}};
+document.getElementById("time").addEventListener("input",renderBuild);
+document.getElementById("sendBtn").onclick=function(){openSheet(t("shTitle"),msg(),t("shNote"));};
+document.getElementById("callBtn").onclick=function(){openSheet(t("callTitle"),t("callMsg"),t("callNote"));};
+document.getElementById("shClose").onclick=closeSheet;
+sheet.addEventListener("click",function(e){if(e.target===sheet)closeSheet();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&sheet.classList.contains("open"))closeSheet();});
+document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){lang=b.dataset.lang;apply();};});
+var dt=new Date(Date.now()+864e5),pad=function(n){return(n<10?"0":"")+n;};document.getElementById("date").value=dt.getFullYear()+"-"+pad(dt.getMonth()+1)+"-"+pad(dt.getDate());
+sel.plov=1;sel.baur=1;sel.tea=1;
+apply();setInterval(status,60000);
+})();
+</script>
+</body>
+</html>
