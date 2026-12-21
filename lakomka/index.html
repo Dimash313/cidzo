@@ -531,8 +531,8 @@ footer a{color:var(--honey);text-decoration:none}
     if(!q){ pb.innerHTML = `<p style="color:var(--muted);margin:22px 0">В заказе пока ничего нет.</p>`; pf.innerHTML = `<button class="btn btn-line" type="button" data-close>Вернуться к меню</button>`; return; }
     pb.innerHTML = `<ul class="lines">${Object.keys(cart).map(k=>`<li><div>${by[k][1]} <span>× ${cart[k]}</span></div><span>≈ ${f(by[k][3]*cart[k])} ₸</span></li>`).join("")}</ul>
       <div class="tot"><span>Итого</span><b>≈ ${f(s)} ₸</b></div>
-      <span class="lbl">Когда будете</span>${radios("when",["Через 30 минут","Через час","Поем в зале"],when)}
-      <span class="lbl" style="margin-top:18px">Как получить</span>${radios("how",["Заберу сам","Доставка по Сарыозеку"],how)}
+      <span class="lbl">Когда будете</span>${radios("when",["Через 30 минут","Через час","Через 2 часа"],when)}
+      <span class="lbl" style="margin-top:18px">Как получить</span>${radios("how",["Заберу сам","Поем в зале","Доставка"],how)}
       <span class="lbl" style="margin-top:18px">Сообщение для кафе</span><div class="msg" id="oMsg">${orderText()}</div>
       ${demo("Заказ никуда не отправляется.")}`;
     pb.querySelectorAll('input[name="when"]').forEach(r=>r.addEventListener("change",()=>{when=r.value;pb.querySelector("#oMsg").textContent=orderText();}));
