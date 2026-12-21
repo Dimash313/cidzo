@@ -236,7 +236,8 @@ footer a{color:var(--mint);text-decoration:none}
   .menu-layout .note{display:none}
   .mnote{display:block!important}
   .bar{display:flex}
-  .orderbar{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .orderbar{bottom:calc(12px + env(safe-area-inset-bottom))}
+  body.has-order .bar{transform:translateY(110%)}
   footer{padding-bottom:150px}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
   .panel-s{top:auto;height:min(88vh,720px);width:100%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transform:translateY(100%)}
@@ -560,7 +561,7 @@ footer a{color:var(--mint);text-decoration:none}
     document.querySelectorAll(".step").forEach(st => { const q = cart[st.dataset.id]||0; st.dataset.q = q; st.querySelector(".q").textContent = q; });
     const {q,s} = totals();
     obSum.innerHTML = q ? `${q} ${word(q)} · <b>≈ ${fmt(s)} ₸</b>` : "";
-    ob.classList.toggle("show", q>0);
+    ob.classList.toggle("show", q>0); document.body.classList.toggle("has-order", q>0);
     if(sheet.classList.contains("open") && mode==="order") renderOrder();
   }
   host.addEventListener("click", e => {
@@ -599,7 +600,7 @@ footer a{color:var(--mint);text-decoration:none}
   });
   function orderText(){
     const lines = Object.keys(cart).map(k => `• ${byId[k][1]} × ${cart[k]}`);
-    return `Здравствуйте! Заказ из сайта Myata Mix.\n${lines.join("\n")}\nФормат: ${how.toLowerCase()}.\nСумма по меню: ≈ ${fmt(totals().s)} ₸`;
+    return `Здравствуйте! Заказ с сайта Myata Mix.\n${lines.join("\n")}\nФормат: ${how.toLowerCase()}.\nСумма по меню: ≈ ${fmt(totals().s)} ₸`;
   }
   function renderOrder(){
     sTitle.textContent = "Ваш заказ";
