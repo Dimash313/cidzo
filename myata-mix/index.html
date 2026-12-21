@@ -41,6 +41,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .ribbon{border-bottom:1px solid var(--line);color:var(--muted)}
 .ribbon .wrap{display:flex;gap:12px;justify-content:space-between;align-items:center;padding-top:9px;padding-bottom:9px}
 .ribbon p{margin:0;font-size:12.5px;line-height:1.4}
+.ribbon .short{display:none}
 .ribbon a{color:var(--mint);text-decoration:none;white-space:nowrap;font-size:12.5px}
 
 /* header */
@@ -241,7 +242,9 @@ footer a{color:var(--mint);text-decoration:none}
   .panel-s{top:auto;height:min(88vh,720px);width:100%;border-left:0;border-top:1px solid var(--line);border-radius:14px 14px 0 0;transform:translateY(100%)}
 }
 @media (max-width:560px){
-  .ribbon a{display:none}
+  .ribbon a,.ribbon .long{display:none}
+  .ribbon .short{display:inline}
+  .hero-art{max-width:300px;margin-left:auto;margin-right:auto;width:100%}
   .facts{grid-template-columns:minmax(0,1fr)}
   .facts div,.facts div+div{padding:16px 0;border-left:0}
   .facts div+div{border-top:1px solid var(--line)}
@@ -264,7 +267,7 @@ footer a{color:var(--mint);text-decoration:none}
 <body>
 <div class="ribbon" role="note">
   <div class="wrap">
-    <p>Демонстрационная версия сайта от студии CIDZO. Это не официальный сайт кафе, заказы и брони здесь не отправляются.</p>
+    <p><span class="long">Демонстрационная версия сайта от студии CIDZO. Это не официальный сайт кафе, заказы и брони здесь не отправляются.</span><span class="short">Демо от студии CIDZO, не официальный сайт кафе</span></p>
     <a href="../">Другие работы CIDZO</a>
   </div>
 </div>
