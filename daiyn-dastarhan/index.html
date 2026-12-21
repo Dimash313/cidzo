@@ -220,7 +220,8 @@ footer{padding:56px 0 120px;border-top:2px solid rgba(251,238,221,.14);font-size
   .addr dl{grid-template-columns:1fr;gap:2px}
   .addr dd{margin-bottom:10px}
   .foot{grid-template-columns:1fr;gap:20px}
-  .stage{margin-bottom:-36%}
+  .stage{margin-bottom:-24%}
+  .btable svg text{font-size:25px}
   .rate{display:none}
   .mbar{display:flex;position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;background:var(--ink);border-radius:99px;padding:6px;gap:6px;box-shadow:0 10px 30px rgba(36,5,8,.45)}
   .mbar a{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:99px;font-weight:600;font-size:15px;text-decoration:none}
@@ -517,7 +518,7 @@ function table(all,interactive){
   var s='<svg viewBox="0 0 600 600" role="img"><circle cx="300" cy="300" r="292" fill="'+C.ink+'" opacity=".22"/><circle cx="300" cy="300" r="282" fill="#b42b31"/><circle cx="300" cy="300" r="282" fill="none" stroke="'+C.sf+'" stroke-width="4"/><circle cx="300" cy="300" r="268" fill="none" stroke="'+C.sf+'" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"/><g class="spin">'+ornRing(250)+'</g><circle cx="300" cy="300" r="228" fill="#a8252b"/>';
   DISH.forEach(function(d){var p=SLOTS[d[0]],on=all||sel[d[0]],sc=d[0]==="plov"?1:.95;
     if(on){s+='<g transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+') scale('+sc+')"'+(interactive?' class="slot" data-id="'+d[0]+'" style="cursor:pointer"':'')+'>'+ICON[d[0]]()+'</g>';}
-    else if(interactive){var r=d[0]==="plov"?70:42;s+='<g transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')" class="slot" data-id="'+d[0]+'" style="cursor:pointer"><circle r="'+r+'" fill="rgba(251,238,221,.06)" stroke="'+C.cr+'" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 7"/><text y="6" text-anchor="middle" fill="'+C.cr+'" fill-opacity=".8" font-family="Golos Text" font-weight="600" font-size="'+(d[0]==="plov"?17:14)+'">'+(lang==="kz"?d[2]:d[1])+'</text></g>';}
+    else if(interactive){var r=d[0]==="plov"?70:42;s+='<g transform="translate('+p[0].toFixed(1)+' '+p[1].toFixed(1)+')" class="slot" data-id="'+d[0]+'" style="cursor:pointer"><circle r="'+r+'" fill="rgba(251,238,221,.06)" stroke="'+C.cr+'" stroke-opacity=".45" stroke-width="2" stroke-dasharray="5 7"/><text y="6" text-anchor="middle" fill="'+C.cr+'" fill-opacity=".8" font-family="Golos Text" font-weight="600" font-size="'+(d[0]==="plov"?19:16)+'">'+(lang==="kz"?d[2]:d[1])+'</text></g>';}
   });
   return s+'</svg>';
 }
