@@ -76,7 +76,7 @@ h1 span{color:var(--sun2)}
 .sec{display:grid;grid-template-columns:64px 1fr;gap:0;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .vlabel{writing-mode:vertical-rl;transform:rotate(180deg);font:400 13px/1 var(--disp);letter-spacing:.38em;text-transform:uppercase;color:var(--muted);padding:34px 0;border-right:1px solid var(--line);text-align:end;display:flex;align-items:center;justify-content:flex-end}
 .vlabel span{color:var(--sun2);margin-bottom:14px}
-.inner{padding:56px 48px}
+.inner{padding:56px 48px;min-width:0}
 h2{font:600 clamp(34px,4vw,58px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
 h2 span{color:var(--sun2)}
 .lead{color:var(--paper2);max-width:560px;margin-top:14px;font-size:17px}
@@ -178,9 +178,9 @@ footer b{color:var(--paper)}
   .c-hero{grid-column:1/-1;grid-template-columns:1fr;min-height:0}
   .c-hero .txt{padding:28px 22px 26px}
   .c-hero .art{height:230px;order:-1;border-bottom:1px solid var(--line)}
-  h1{font-size:clamp(46px,14vw,64px);margin-top:16px}
+  h1{font-size:clamp(40px,12vw,64px);margin-top:16px}
   .c-hero p{font-size:16.5px}
-  .ctas .btn{flex:1}
+  .ctas .btn{flex:1 1 100%}
   .c-rate,.c-status{grid-column:span 1;padding:20px 16px}
   .c-rate b{font-size:56px}
   .c-feat,.c-order{grid-column:1/-1;padding:22px}
@@ -189,6 +189,7 @@ footer b{color:var(--paper)}
   .sec{grid-template-columns:1fr}
   .vlabel{writing-mode:horizontal-tb;transform:none;padding:16px 20px;border-right:0;border-bottom:1px solid var(--line);letter-spacing:.3em}
   .vlabel span{margin:0 12px 0 0}
+  .vlabel{justify-content:flex-start;text-align:start}
   .inner{padding:34px 20px}
   .q{flex-basis:262px}
   .mi{padding:16px 14px}
