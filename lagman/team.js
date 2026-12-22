@@ -74,7 +74,7 @@ async function tableDialog(n){
  const os=ordersAt(r),items=dueAt(r).flatMap(o=>o.lines)
  show(labelTable(n),`<div class="stack">
  ${register.newButton(n)}
- <div class="qr"><canvas id="qr"></canvas><div class="stack"><b>${t('Вход для гостей','Қонақтар үшін')}</b><small>${demo?t('Демо на этом устройстве.','Демо осы құрылғыда.'):t('Код действует до закрытия стола.','Код үстел жабылғанша жарамды.')}</small><a target="_blank" rel="noopener" class="link" id="visit">${t('Открыть меню','Мәзірді ашу')} →</a>
+ <div class="qr"><img id="qr" alt="${t('QR-код меню','Мәзірдің QR коды')} · ${labelTable(n)}" width="176" height="176"><div class="stack"><b>${t('Вход для гостей','Қонақтар үшін')}</b><small>${demo?t('Демо на этом устройстве.','Демо осы құрылғыда.'):t('Код действует до закрытия стола.','Код үстел жабылғанша жарамды.')}</small><a target="_blank" rel="noopener" class="link" id="visit">${t('Открыть меню','Мәзірді ашу')} →</a>
  <a class="link" id="download">${t('Скачать QR','QR жүктеу')} ↓</a></div></div>
  <h3>${t('Гости','Қонақтар')} · ${r.users.length}</h3>${shares(r.users,items,false)}
  ${os.map(o=>`<div class="row"><b>№${o.number}</b>${o.payment?t('Оплачено','Төленді'):stamp(o)}<b>${money(o.total)}</b></div>`).join('')}
@@ -86,11 +86,15 @@ async function tableDialog(n){
  const url=new URL('table.html',location.href)
  url.searchParams.set('table',n)
  if(!demo)url.searchParams.set('key',r.key)
- const canvas=$('#qr')
+ // The QR renderer sets inline pixel dimensions. Keep the print canvas offscreen.
+ const preview=$('#qr'),canvas=document.createElement('canvas')
  $('#visit').href=url.href
- await window.makeQR(canvas,url.href,{width:650,margin:3,errorCorrectionLevel:'M'})
- if($('#qr')!==canvas)return
- $('#download').href=canvas.toDataURL();$('#download').download='LC-'+n+'.png'
+ await window.makeQR(canvas,url.href,{width:650,margin:4,errorCorrectionLevel:'M'})
+ if($('#qr')!==preview)return
+ const png=canvas.toDataURL()
+ preview.src=png
+ $('#download').href=png
+ $('#download').download='LC-'+n+'.png'
 }
 function ticketView(o){
  const action=[t('Начать готовить','Дайындауды бастау'),t('Готово','Дайын'),o.mode===1?t('Передать курьеру','Курьерге беру'):t('Выдать','Беру'),t('Доставлен','Жеткізілді')][o.stage]

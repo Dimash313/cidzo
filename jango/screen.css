@@ -346,7 +346,7 @@ body:is([data-page=kitchen],[data-page=admin]){background:#f4f5ee}
 .login{display:grid;min-height:98vh;place-items:center}.login .panel{width:min(94vw,445px);gap:30px}
 #settings{max-width:740px}
 .qrTile{text-align:center}
-#qr{max-width:100%;height:auto;max-height:300px;width:300px}
+#qr{display:block;width:min(100%,280px);height:auto;aspect-ratio:1;margin:8px auto 0}
 @media(max-width:1050px){
  .tickets{grid-template-columns:repeat(2,minmax(0,1fr))}
  .board{gap:10px}.board section{padding:10px}.board .panel{padding:15px}

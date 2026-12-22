@@ -287,8 +287,11 @@ progress{width:100%;height:12px}
 .chairs i{border-radius:5px;width:16px;height:5px;background:currentColor;transform:translateY(-11px)}
 .chairs i:nth-child(even){align-self:end;transform:translateY(11px)}
 .occupied{background:#ffebcf;color:#78410b}.ready{background:#dcebdd;color:#1d4e30}.called{background:var(--red);color:white}
-.qr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:center}
-.qr canvas{width:100%;height:auto}
+.qr{display:grid;grid-template-columns:min(45%,176px) minmax(0,1fr);gap:14px;align-items:center;padding-block:8px;border-block:1px solid var(--line)}
+.qr img{display:block;width:100%;height:auto;aspect-ratio:1}
+.qr .stack{gap:4px;min-width:0;align-items:flex-start}
+.qr .link{display:inline-flex;align-items:center;min-height:40px}
+@media(max-width:380px){.qr{gap:10px}.qr .link,.qr small{font-size:13px}.qr .stack{gap:2px}}
 .foodrow{display:grid;grid-template-columns:74px 1fr .3fr 117px 46px;align-items:center;gap:18px;padding:14px 0}
 .foodrow .pill{min-height:39px}
 dialog.editor{width:min(94vw,670px)}

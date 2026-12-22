@@ -100,15 +100,22 @@ function qrPage(){
  ${demo?'<div class="notice">Для демонстрации. Заказ с другого устройства не появится в этой панели.</div>':''}
  ${choose('qrTable','Номер стола',Array.from({length:30},(_,i)=>[i+1,'Стол '+(i+1)]),tableNumber)}
  <div class="tools"><a class="dark" id="download">Скачать PNG ↓</a><a class="textlink" target="_blank" id="openQR">Открыть меню →</a></div></div>
- <div class="qrTile"><h3 id="qrTitle"></h3><canvas id="qr" width="460" height="460"></canvas></div></div>`
+ <div class="qrTile"><h3 id="qrTitle"></h3><img id="qr" alt="QR-код меню · Стол ${tableNumber}" width="300" height="300"></div></div>`
 }
 async function makeCode(){
  const url=new URL('./?table='+tableNumber,location.href).href
  $('#openQR').href=url;$('#qrTitle').textContent='JANGO · Стол '+tableNumber
- const canvas=$('#qr')
+ // Render the print PNG separately so inline canvas dimensions cannot stretch the preview.
+ const preview=$('#qr'),canvas=document.createElement('canvas')
+ const selected=tableNumber
+ $('#download').removeAttribute('href')
  await window.makeQR(canvas,url,{width:620,margin:4,color:{dark:'#10432e'}})
- if(!$('#download'))return
- $('#download').href=canvas.toDataURL();$('#download').download='Jango-'+tableNumber+'.png'
+ if($('#qr')!==preview||tableNumber!==selected)return
+ const png=canvas.toDataURL()
+ preview.alt='QR-код меню · Стол '+selected
+ preview.src=png
+ $('#download').href=png
+ $('#download').download='Jango-'+selected+'.png'
 }
 function board(){
  const list=state.orders.filter(o=>o.stage>=0&&o.stage<3).reverse()
