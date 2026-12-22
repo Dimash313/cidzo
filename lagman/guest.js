@@ -139,7 +139,7 @@ function tablePage(){
  ${demo||key&&tableNo?joinForm():empty('qr',t('Сканируйте код стола','Үстел кодын сканерлеңіз'),t('Попросите у официанта QR-код для вашей компании.','Даяшыдан үстелдің QR-кодын сұраңыз.'))}</div>
  <aside class="panel photoCard"><img src="assets/hero760.webp" alt="">${contact()}</aside></div>`
  const used=state.orders.filter(o=>o.room===r.key&&o.stage!==5)
- const items=used.flatMap(o=>o.lines)
+ const items=used.filter(o=>!(o.payment||o.paid)).flatMap(o=>o.lines)
  return heading(labelTable(r.n),btn('leave',t('Выйти из режима стола','Үстел режимінен шығу'),'link'))+`<div class="columns"><div class="stack"><section class="panel stack"><h3>${t('Гости за столом','Үстелдегі қонақтар')} · ${r.users.length}</h3><div class="flex">
  ${r.users.map(u=>demo?btn('who:'+u.id,esc(u.name)+(u.id===me?' ✓':''),'cat','',pressed(u.id===me)):'<span class="pill">'+esc(u.name)+(u.id===me?' ✓':'')+'</span>').join('')}
  ${demo&&r.users.length<D.capacity(r.n)?btn('person',icon('plus',18)+t('Ещё гость','Қонақ қосу'),'light'):''}</div>
@@ -148,8 +148,8 @@ function tablePage(){
  </section>
  <div class="panel stack"><h3>${t('Обслуживание','Қызмет көрсету')}</h3><div class="flex">${['help','bill'].map((k,i)=>btn('call:'+k,icon(i?'order':'bell')+(i?t('Попросить счёт','Шот сұрау'):t('Позвать официанта','Даяшыны шақыру')),'light','',r.calls.some(c=>c.kind===k)?'disabled':'')).join('')}</div>
  ${r.calls.length?'<div class="notice">'+t('Официант получил вызов','Даяшы шақырылды')+'</div>':''}</div>
- ${inDemo()}</div><aside class="stack"><div class="panel stack"><h3>${t('Счёт стола','Үстел шоты')}</h3>${used.map(o=>`<div class="row"><a href="orders.html" class="link">№${o.number}</a>${stamp(o)} <b>${money(o.total)}</b></div>`).join('')}
- ${billLines({total:D.sum(items)})}<small>${t('Только отправленные заказы, без корзины.','Тек жіберілген тапсырыстар. Себет есептелмейді.')}</small></div>
+ ${inDemo()}</div><aside class="stack"><div class="panel stack"><h3>${t('Счёт стола','Үстел шоты')}</h3>${used.map(o=>`<div class="row"><a href="orders.html" class="link">№${o.number}</a>${o.payment||o.paid?'<span class="pill phase2">'+t('Оплачено','Төленді')+'</span>':stamp(o)} <b>${money(o.total)}</b></div>`).join('')}
+ <div class="row total"><b>${t('К оплате','Төлеуге')}</b><b>${money(D.sum(items))}</b></div><small>${t('Только неоплаченные заказы, без корзины.','Тек төленбеген тапсырыстар. Себет есептелмейді.') }</small></div>
  ${items.length?splitBlock(r.users,items,even):''}</aside></div>`
 }
 function orderPage(){
@@ -158,8 +158,8 @@ function orderPage(){
  <div class="row"><h3>№${o.number} · ${o.n?labelTable(o.n):loc(D.modes[o.mode])}</h3>${stamp(o)}</div>
  <small>${date(o.at,true)}${o.when?' · '+t('К ','Уақыты ')+date(o.when,true):''}</small>
  ${o.stage===5?'':`<div class="track">${[0,1,2,...(o.mode===1?[3]:[]),4].map(i=>`<span class="${i<=o.stage?'on':''}">${loc(D.stages[i])}</span>`).join('')}</div>`}
- ${lines(o)}${billLines(o)}
- ${o.n?'<a class="link" href="table.html">'+t('К счёту стола','Үстел шотына')+' →</a>':o.stage===0?btn('cancel:'+o.number,t('Отменить заказ','Тапсырыстан бас тарту'),'light'):!D.active(o)?btn('again:'+o.number,t('Повторить','Қайталау'),'light'):''}
+ ${lines(o)}${billLines(o)}${o.payment||o.paid?'<span class="pill phase2">'+t('Оплачено','Төленді')+'</span>':''}
+ ${o.n?'<a class="link" href="table.html">'+t('К счёту стола','Үстел шотына')+' →</a>':o.stage===0&&!(o.paid||o.payment)?btn('cancel:'+o.number,t('Отменить заказ','Тапсырыстан бас тарту'),'light'):!D.active(o)?btn('again:'+o.number,t('Повторить','Қайталау'),'light'):''}
  </div>`).join(''):empty('order',t('Заказов пока нет','Әзірге тапсырыс жоқ'),'',toMenu())}</div>
  <aside class="stack">${inDemo()}<div class="panel">${contact()}</div></aside></div>`
 }

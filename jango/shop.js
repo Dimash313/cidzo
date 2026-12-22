@@ -124,7 +124,7 @@ function checkout(){
  ${promo?`<div class="row notice">${esc(promo)} · −${s.percent}% ${btn('removeCode',icon('close',17),'','Убрать промокод')}</div>`:`<div class="row coupon"><input name="coupon" aria-label="Промокод" maxlength="20" placeholder="Промокод" value="${esc(formData.coupon||'')}">${btn('apply','Применить','outline')}</div>`}
  ${state.balance?checkBox('spend','Списать бонусы (до 30%) · '+money(state.balance),spend):''}
  ${b?summaryRows(b):'<p class="red">Проверьте позиции в корзине</p>'}
- ${b?.earn?`<div class="flex good">${icon('gift',18)} +${b.earn} бонусов после выдачи</div>`:''}
+ ${b?.earn?`<div class="flex good">${icon('gift',18)} +${b.earn} бонусов после оплаты и выдачи</div>`:''}
  <button class="primary" ${!b||!s.enabled?'disabled':''}>${s.enabled?(demo?'Оформить демо-заказ':'Подтвердить заказ'):'Приём приостановлен'} ${icon('arrow',19)}</button>
  <small>Оплата при получении. Время подтвердит сотрудник.</small></aside></div></form>`
 }
@@ -141,12 +141,13 @@ function tracker(o){
  ${o.stage>=0?`<div class="timeline">${flow.map((l,i)=>`<div class="${o.stage>=i?'reached':''}"><i></i>${l}</div>`).join('')}</div>`:''}
  ${o.address?'<p>'+esc(o.address)+'</p>':''}
  ${orderList(o)}${summaryRows(o)}
- ${o.stage===0?btn('cancel:'+o.id+':0','Отменить заказ','outline'):J.finished(o)?btn('again:'+o.id,'Повторить заказ','dark'):'<small>Статус обновляется автоматически</small>'}
+ ${o.stage===0&&!(o.payment||o.paid)?btn('cancel:'+o.id+':0','Отменить заказ','outline'):J.finished(o)?btn('again:'+o.id,'Повторить заказ','dark'):'<small>Статус обновляется автоматически</small>'}
  </article>`
 }
 function ordersPage(){
+ const mine=state.orders.filter(o=>!o.counter)
  return `<div class="wrap inner">${titlebar('Мои заказы')}
- ${staffLinks}<div class="columns"><div class="flow">${state.orders.length?state.orders.map(tracker).join(''):empty('order','Здесь появятся ваши заказы','После оформления можно следить за приготовлением.',linkMenu)}</div>
+ ${staffLinks}<div class="columns"><div class="flow">${mine.length?mine.map(tracker).join(''):empty('order','Здесь появятся ваши заказы','После оформления можно следить за приготовлением.',linkMenu)}</div>
  <aside class="panel flow sticky green">${icon('gift',38)}<h3>Мои бонусы</h3><h2>${money(state.balance)}</h2><p>Оплачивайте бонусами до 30% стоимости блюд. История и бонусы доступны в этом браузере.</p><a href="offers.html" class="cream">Все предложения ${icon('arrow',18)}</a></aside></div></div>`
 }
 function otherPage(){

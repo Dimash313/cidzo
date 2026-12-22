@@ -108,19 +108,37 @@ const J = (() => {
   check(!slot||slots(b.mode,now-60000).includes(slot),'Выберите доступное время')
   const address=b.mode===0?str(payload.address,180):''
   if(b.mode===0)check(address.length>=5,'Укажите улицу и дом')
-  return {...b,id,stage:0,created:now,updated:now,slot,table,phone:table?'':phone,address,customer:str(payload.customer,40),note:str(payload.note||'',200,true)}
+  return {...b,id,rewardOnPayment:true,stage:0,created:now,updated:now,slot,table,phone:table?'':phone,address,customer:str(payload.customer,40),note:str(payload.note||'',200,true)}
+ }
+ function counterOrder(state,payload,id,now=Date.now()){
+  check(int(payload.n,0,30),'Проверьте номер стола')
+  const b=bill(state,payload.items,payload.n?2:1)
+  check(b.items.length&&state.rev===payload.rev&&b.total===payload.total,'Меню изменилось. Проверьте заказ заново.')
+  return {...b,id,counter:true,earn:0,stage:0,created:now,updated:now,slot:0,table:payload.n,
+   phone:'',address:'',customer:str(payload.name||'',40,true)||'Гость',note:str(payload.note||'',200,true)}
+ }
+ function pay(o,a,who){
+  check(who==='admin','Нет доступа к кассе')
+  check(o&&o.stage>=0&&!o.payment,'Заказ отменён или уже оплачен')
+  check(a.total===o.total&&['cash','kaspi','card'].includes(a.method),'Проверьте сумму и способ оплаты')
+  const received=a.method==='cash'?a.received:o.total
+  check(int(received,o.total,Number.MAX_SAFE_INTEGER),'Недостаточно наличных')
+  o.payment={method:a.method,at:Date.now(),total:o.total,received,change:received-o.total}
+  // Earlier versions already issued bonuses on handover.
+  return finished(o)&&o.rewardOnPayment?o.earn:0
  }
  function advance(o,action,stamp,who){
   check(stamp===o.stage&&!finished(o),'Статус уже изменился')
   if(action==='cancel'){
-    check(who==='admin'||(who==='guest'&&o.stage===0),'Заказ уже принят. Позвоните в Jango.')
+    check(!o.payment,'Оплаченный заказ нельзя отменить без возврата')
+    check(who==='admin'||(!o.counter&&who==='guest'&&o.stage===0),'Заказ уже принят. Позвоните в Jango.')
     o.stage=-1
   }else{
     check(action==='next'&&(who==='admin'||(who==='kitchen'&&o.stage<=2)),'Недоступное действие')
     o.stage++
   }
   o.updated=Date.now()
-  return o.stage<0?o.used:finished(o)?o.earn:0
+  return o.stage<0?o.used:finished(o)&&o.payment?o.earn:0
  }
  function product(x){
   check(typeof x.id==='string'&&/^[a-z0-9-]{1,42}$/.test(x.id)&&pictures.includes(x.img)&&int(x.cat,1,6)&&int(x.price,50,999999),'Проверьте категорию и цену')
@@ -142,7 +160,7 @@ const J = (() => {
   }else throw Error('Неизвестное действие')
   s.rev++
  }
- return {categories,pictures,menu,init,choices,bill,line,int,money,check,advance,product,settings,update,flow,modes,status,finished,slots,newOrder}
+ return {categories,pictures,menu,init,choices,bill,line,int,money,check,advance,product,settings,update,flow,modes,status,finished,slots,newOrder,counterOrder,pay}
 })()
 if(typeof module!=='undefined')module.exports=J
 
@@ -292,7 +310,7 @@ function summaryRows(b){
  ${b.discount?`<div class="row good"><span>Скидка · ${esc(b.code)}</span>−${money(b.discount)}</div>`:''}
  ${b.used?`<div class="row good"><span>Бонусы</span>−${money(b.used)}</div>`:''}
  ${b.mode===0?`<div class="row"><span>Доставка</span>${b.fee?money(b.fee):'Бесплатно'}</div>`:''}
- <div class="row grand"><span>К оплате</span>${money(b.total)}</div></div>`
+ <div class="row grand"><span>${b.payment||b.paid?'Оплачено':b.stage===-1?'Итого':'К оплате'}</span>${money(b.total)}</div></div>`
 }
 async function api(action){
  const res=await fetch('/api/'+(action?'action':'state')+'?role='+role,{method:action?'POST':'GET',cache:'no-store',...(action?{headers:{'Content-Type':'application/json','X-Jango':'1'},body:JSON.stringify(action)}:{})})
@@ -308,6 +326,14 @@ function localAction(a){
    const o=J.newOrder(s,a,(s.seq||1000)+1)
    s.balance-=o.used;s.seq=o.id;s.orders.unshift({...o,request:a.request})
   }
+ }else if(a.type==='counter'){
+  J.check(role==='admin')
+  if(!s.orders.some(o=>o.counter&&o.request===a.request)){
+   const o=J.counterOrder(s,a,(s.seq||1000)+1)
+   s.seq=o.id;s.orders.unshift({...o,request:a.request})
+  }
+ }else if(a.type==='pay'){
+  s.balance+=J.pay(s.orders.find(x=>x.id===a.id),a,role)
  }else if(a.type==='next'||a.type==='cancel'){
   const o=s.orders.find(x=>x.id===a.id)
   J.check(o,'Заказ не найден')
@@ -323,7 +349,7 @@ async function command(a){
  if(working)throw Error('Дождитесь обновления')
  working=true;generation++
  try{
-  state=demo?localAction(a):await api(a)
+  state=demo?(navigator.locks?await navigator.locks.request(prefix+'data',()=>localAction(a)):localAction(a)):await api(a)
   locked=!!state.locked
  }finally{working=false}
 }
@@ -476,7 +502,7 @@ function checkout(){
  ${promo?`<div class="row notice">${esc(promo)} · −${s.percent}% ${btn('removeCode',icon('close',17),'','Убрать промокод')}</div>`:`<div class="row coupon"><input name="coupon" aria-label="Промокод" maxlength="20" placeholder="Промокод" value="${esc(formData.coupon||'')}">${btn('apply','Применить','outline')}</div>`}
  ${state.balance?checkBox('spend','Списать бонусы (до 30%) · '+money(state.balance),spend):''}
  ${b?summaryRows(b):'<p class="red">Проверьте позиции в корзине</p>'}
- ${b?.earn?`<div class="flex good">${icon('gift',18)} +${b.earn} бонусов после выдачи</div>`:''}
+ ${b?.earn?`<div class="flex good">${icon('gift',18)} +${b.earn} бонусов после оплаты и выдачи</div>`:''}
  <button class="primary" ${!b||!s.enabled?'disabled':''}>${s.enabled?(demo?'Оформить демо-заказ':'Подтвердить заказ'):'Приём приостановлен'} ${icon('arrow',19)}</button>
  <small>Оплата при получении. Время подтвердит сотрудник.</small></aside></div></form>`
 }
@@ -493,12 +519,13 @@ function tracker(o){
  ${o.stage>=0?`<div class="timeline">${flow.map((l,i)=>`<div class="${o.stage>=i?'reached':''}"><i></i>${l}</div>`).join('')}</div>`:''}
  ${o.address?'<p>'+esc(o.address)+'</p>':''}
  ${orderList(o)}${summaryRows(o)}
- ${o.stage===0?btn('cancel:'+o.id+':0','Отменить заказ','outline'):J.finished(o)?btn('again:'+o.id,'Повторить заказ','dark'):'<small>Статус обновляется автоматически</small>'}
+ ${o.stage===0&&!(o.payment||o.paid)?btn('cancel:'+o.id+':0','Отменить заказ','outline'):J.finished(o)?btn('again:'+o.id,'Повторить заказ','dark'):'<small>Статус обновляется автоматически</small>'}
  </article>`
 }
 function ordersPage(){
+ const mine=state.orders.filter(o=>!o.counter)
  return `<div class="wrap inner">${titlebar('Мои заказы')}
- ${staffLinks}<div class="columns"><div class="flow">${state.orders.length?state.orders.map(tracker).join(''):empty('order','Здесь появятся ваши заказы','После оформления можно следить за приготовлением.',linkMenu)}</div>
+ ${staffLinks}<div class="columns"><div class="flow">${mine.length?mine.map(tracker).join(''):empty('order','Здесь появятся ваши заказы','После оформления можно следить за приготовлением.',linkMenu)}</div>
  <aside class="panel flow sticky green">${icon('gift',38)}<h3>Мои бонусы</h3><h2>${money(state.balance)}</h2><p>Оплачивайте бонусами до 30% стоимости блюд. История и бонусы доступны в этом браузере.</p><a href="offers.html" class="cream">Все предложения ${icon('arrow',18)}</a></aside></div></div>`
 }
 function otherPage(){

@@ -70,7 +70,7 @@ const D=(()=>{
   if(role==='admin'||role==='waiter')return s
   if(role==='kitchen')return {orders:s.orders.filter(o=>o.stage<2).map(({number,mode,n,lines,note,when,at,stage})=>({number,mode,n,lines,note,when,at,stage}))}
   const rooms=s.rooms.filter(r=>user(r,id))
-  const orders=s.orders.filter(o=>o.members.includes(id)||rooms.some(r=>r.key===o.room)).map(({request,members,room,...order})=>({...order,room:rooms.some(r=>r.key===room)?room:''}))
+  const orders=s.orders.filter(o=>o.members.includes(id)||rooms.some(r=>r.key===o.room)).map(({request,members,room,payment,...order})=>({...order,paid:!!payment,room:rooms.some(r=>r.key===room)?room:''}))
   return {menu:s.menu,fee:s.fee,free:s.free,enabled:s.enabled,rev:s.rev,rooms,orders}
  }
  function apply(s,a,who,fresh){
@@ -100,6 +100,7 @@ const D=(()=>{
    case 'close':
     validate();ok(fl)
     ok(!room.items.length&&!s.orders.some(o=>o.room===room.key&&active(o)),'busy')
+    ok(!s.orders.some(o=>o.room===room.key&&o.stage!==5&&!o.payment),'unpaid')
     s.rooms=s.rooms.filter(r=>r!==room);break
    case 'put':
     validate();rev();ok(guest&&room.items.length<60)
@@ -111,6 +112,50 @@ const D=(()=>{
     if(a.qty===0)room.items=room.items.filter(l=>l!==item)
     else{item.qty=a.qty;item.cost=item.price*a.qty}
     room.version++;break
+   }
+   case 'counter':{
+    ok(fl,'access')
+    ok(typeof a.request==='string'&&/^[a-f0-9-]{36}$/.test(a.request))
+    if(s.orders.some(o=>o.counter&&o.request===a.request))break
+    rev()
+    ok(valid(a.n,0,16))
+    const mode=a.n?0:2,b=bill(s,a.items,mode)
+    ok(b.total===a.total,'refresh')
+    // A free table is opened only after a valid ticket is submitted.
+    // Existing visits must match the one selected by the waiter.
+    ok((room?.key||'')===a.key,'visit')
+    const diner=a.diner?user(room,a.diner):null
+    ok(!a.diner||diner,'visit')
+    const note=str(a.note||'',200,false)
+    const name=diner?.name||str(a.name||'',40,false)||'№'+(s.seq+1)
+    const current=room||(a.n?{n:a.n,key:fresh,items:[],users:[],calls:[],version:0}:null)
+    const users=current?.users.map(u=>({...u}))||[]
+    for(const line of b.lines){
+     line.owner=name;line.by=diner?.id||'';line.share=!!current&&!diner
+    }
+    if(!room&&current)s.rooms.push(current)
+    s.orders.unshift({...b,request:a.request,counter:true,mode,n:a.n,room:current?.key||'',
+     members:users.map(u=>u.id),users,phone:'',name,address:'',when:0,note,number:++s.seq,at:now,stage:0})
+    break
+   }
+   case 'pay':{
+    ok(fl,'access')
+    ok(Array.isArray(a.ids)&&a.ids.length&&new Set(a.ids).size===a.ids.length)
+    const group=a.ids.map(num=>s.orders.find(o=>o.number===num))
+    ok(group.every(o=>o&&o.stage!==5&&!o.payment),'settled')
+    if(a.key){
+     validate()
+     const due=s.orders.filter(o=>o.room===room.key&&o.stage!==5&&!o.payment)
+     ok(group.length===due.length&&group.every(o=>due.includes(o)),'changed')
+    }else ok(group.length===1)
+    const total=group.reduce((v,o)=>v+o.total,0)
+    ok(total===a.total,'changed')
+    ok(['cash','kaspi','card'].includes(a.method))
+    const received=a.method==='cash'?a.received:total
+    ok(valid(received,total,Number.MAX_SAFE_INTEGER),'short')
+    const payment={ref:fresh,method:a.method,at:now,total,received,change:received-total,role}
+    for(const o of group)o.payment=payment
+    break
    }
    case 'order':{
     ok(guest&&valid(a.mode,0,2)&&typeof a.request==='string'&&/^[a-f0-9-]{36}$/.test(a.request))
@@ -137,7 +182,7 @@ const D=(()=>{
    case 'cancel':case 'advance':{
     const o=s.orders.find(o=>o.number===a.number)
     ok(o&&active(o)&&o.stage===a.stage,'changed')
-    if(a.type==='cancel'){ok(admin||guest&&o.mode!==0&&o.stage===0&&o.members.includes(id),'access');o.stage=5}
+    if(a.type==='cancel'){ok(!o.payment,'settled');ok(admin||guest&&!o.counter&&o.mode!==0&&o.stage===0&&o.members.includes(id),'access');o.stage=5}
     else{
      ok(admin||(role==='kitchen'&&o.stage<2)||(role==='waiter'&&o.stage>=2),'access')
      o.stage=o.stage===2&&o.mode!==1?4:o.stage+1

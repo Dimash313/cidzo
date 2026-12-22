@@ -1,7 +1,22 @@
 'use strict'
 const admin=role==='admin',cook=role==='kitchen'
-let tab=role==='waiter'?1:0,filterIndex=0,find='',revEdit,activeTable
-const tabs=()=>[[t('Заказы','Тапсырыстар'),'order'],[t('Зал','Зал'),'people'],[t('Меню','Мәзір'),'hot'],[t('Аналитика','Талдау'),'grid'],[t('Настройки','Баптаулар'),'filters']]
+let tab=!cook&&location.hash==='#pos'?5:role==='waiter'?1:0,filterIndex=0,find='',revEdit,activeTable
+const register=createRegister({
+ tr:t,number:o=>o.number,stampTime:n=>date(n,true),day:D.day,mode:o=>o.n?labelTable(o.n):loc(D.modes[o.mode]),
+ valid:o=>o.stage!==5,product:p=>loc(p.name),source:o=>o.lines,image:p=>'s'+p.img,
+ select,tableLabel:labelTable,visit:n=>D.table(state,n),categories:()=>D.cats.map(loc),limit:20,maxLines:60,maxTable:16,
+ primary:'red',light:'light',dark:'black',lines,summary:billLines,
+ calculate:x=>D.line(state,x),noteOf:x=>x.comment,lineInfo:details,
+ optionForm(p,l){
+  const extra=D.extra(p)
+  return select('big',t('Порция','Үлес'),[[0,p.weight],[1,t('Большая','Үлкен')+' +'+money(D.sizePrice(p))]],+l.big)+
+   (p.cat<5?select('heat',t('Острота','Ащылығы'),[[0,t('Без острого','Ащы емес')],[1,t('Умеренно','Орташа')],[2,t('Остро','Ащы')]],l.heat):'')+
+   (extra?check('add',loc(extra[0])+' +'+money(extra[1]),l.add):'')
+ },
+ optionsOf:(p,f)=>({big:f.get('big')==='1',heat:+f.get('heat'),add:f.has('add'),comment:f.get('posRemark')}),
+ afterSend(){filterIndex=0}
+})
+const tabs=()=>[[t('Заказы','Тапсырыстар'),'order'],[t('Зал','Зал'),'people'],[t('Меню','Мәзір'),'hot'],[t('Аналитика','Талдау'),'grid'],[t('Настройки','Баптаулар'),'filters'],[t('Касса','Касса'),'bag']]
 const roleName=()=>admin?t('Управление','Басқару'):cook?t('Кухня','Асүй'):t('Официант','Даяшы')
 let acoustic,enabledSound=false,previousEvents
 const soundLabel=()=>enabledSound?t('Звук вкл.','Дыбыс қосулы'):t('Включить звук','Дыбысты қосу')
@@ -33,7 +48,8 @@ function signin(){
 }
 const count=n=>'<span class="count">'+n+'</span>'
 const ordersAt=r=>state.orders.filter(o=>o.room===r.key&&o.stage!==5)
-const totalAt=r=>ordersAt(r).reduce((a,b)=>a+b.total,0)
+const dueAt=r=>ordersAt(r).filter(o=>!o.payment)
+const totalAt=r=>dueAt(r).reduce((a,b)=>a+b.total,0)
 const calls=()=>state.rooms.flatMap(r=>r.calls.map(c=>({...c,n:r.n})))
 const service=k=>k==='help'?t('Зовут официанта','Даяшыны шақырды'):t('Просят счёт','Шот сұрады')
 function notifications(){
@@ -46,7 +62,7 @@ function floor(){
   const n=i+1,r=D.table(state,n)
   const ready=r&&ordersAt(r).some(o=>o.stage===2)
   const call=r?.calls[0]
-  const status=call?service(call.kind):ready?t('Готово к подаче','Беруге дайын'):r?money(totalAt(r)):t('Свободен','Бос')
+  const status=call?service(call.kind):ready?t('Готово к подаче','Беруге дайын'):r&&ordersAt(r).length&&!totalAt(r)?t('Оплачено','Төленді'):r?money(totalAt(r)):t('Свободен','Бос')
   return btn('table:'+n,`<span class="row"><strong>${labelTable(n)}</strong>${call?icon('bell',18):'<small>'+icon('people',16)+' '+(r?.users.length||0)+'/'+D.capacity(n)+'</small>'}</span>
    <span class="chairs">${Array.from({length:D.capacity(n)},()=>'<i></i>').join('')}</span><span>${status}</span>`,'seat '+(call?'called':ready?'ready':r?'occupied':''))
  }).join('')}</div>`
@@ -54,14 +70,16 @@ function floor(){
 async function tableDialog(n){
  const r=D.table(state,n)
  activeTable=n
- if(!r){show(labelTable(n),`<div class="stack"><p>${t('Мест за столом','Орын саны')} · ${D.capacity(n)}</p>${btn('open:'+n,icon('qr')+t('Открыть стол и создать QR','Үстелді ашып, QR жасау'),'red')}</div>`);return}
- const os=ordersAt(r),items=os.flatMap(o=>o.lines)
+ if(!r){show(labelTable(n),`<div class="stack"><p>${t('Мест за столом','Орын саны')} · ${D.capacity(n)}</p>${register.newButton(n)}${btn('open:'+n,icon('qr')+t('Открыть стол и создать QR','Үстелді ашып, QR жасау'),'red')}</div>`);return}
+ const os=ordersAt(r),items=dueAt(r).flatMap(o=>o.lines)
  show(labelTable(n),`<div class="stack">
+ ${register.newButton(n)}
  <div class="qr"><canvas id="qr"></canvas><div class="stack"><b>${t('Вход для гостей','Қонақтар үшін')}</b><small>${demo?t('Демо на этом устройстве.','Демо осы құрылғыда.'):t('Код действует до закрытия стола.','Код үстел жабылғанша жарамды.')}</small><a target="_blank" rel="noopener" class="link" id="visit">${t('Открыть меню','Мәзірді ашу')} →</a>
  <a class="link" id="download">${t('Скачать QR','QR жүктеу')} ↓</a></div></div>
  <h3>${t('Гости','Қонақтар')} · ${r.users.length}</h3>${shares(r.users,items,false)}
- ${os.map(o=>`<div class="row"><b>№${o.number}</b>${stamp(o)}<b>${money(o.total)}</b></div>`).join('')}
- ${billLines({total:totalAt(r)})}
+ ${os.map(o=>`<div class="row"><b>№${o.number}</b>${o.payment?t('Оплачено','Төленді'):stamp(o)}<b>${money(o.total)}</b></div>`).join('')}
+ <div class="row total"><b>${t('К оплате','Төлеуге')}</b><b>${money(totalAt(r))}</b></div>
+ ${totalAt(r)?btn('settle:'+n+':'+r.key,t('Принять оплату за стол','Үстел төлемін қабылдау'),'black'):''}
  ${r.items.length?`<div class="stack"><b>${t('В корзине стола','Үстел себетінде')}</b>${r.items.map(l=>`<div class="row"><span>${l.qty} × ${esc(loc(l.name))}</span>${btn('discard:'+n+':'+l.uid,icon('close',16),'round',t('Убрать','Алып тастау'))}</div>`).join('')}</div>`:''}
  ${btn('finish:'+n,t('Закрыть стол','Үстелді жабу'),'light')}
  </div>`)
@@ -81,9 +99,9 @@ function ticketView(o){
  return `<article class="panel stack ticket">
  <div class="row"><h3>№${o.number}</h3>${D.active(o)?`<small data-age="${o.at}">${age(o.at)}</small>`:''}${stamp(o)}</div>
  <div><b>${o.n?labelTable(o.n):loc(D.modes[o.mode])} · ${date(o.at,true)}</b>${o.when?'<p class="notice">'+t('К ','Дайын болу уақыты ')+date(o.when,true)+'</p>':''}
- ${cook||o.n?'':`<p>${esc(o.name)} · <a class="link" href="tel:${o.phone}">${o.phone}</a></p><p>${esc(o.address)}</p>`}</div>
- ${lines(o)}${cook?'':billLines(o)}
- ${D.active(o)?`<div class="tools">${next?btn('advance:'+ref,action+icon('right',17),'black'):''}${admin?btn('cancel:'+ref,t('Отменить','Бас тарту'),'light'):''}</div>`:''}</article>`
+ ${cook||o.n?'':o.counter?'<p>'+esc(o.name)+'</p>':`<p>${esc(o.name)} · <a class="link" href="tel:${o.phone}">${o.phone}</a></p><p>${esc(o.address)}</p>`}</div>
+ ${lines(o)}${cook?'':billLines(o)+register.paymentTag(o)}
+ ${D.active(o)?`<div class="tools">${next?btn('advance:'+ref,action+icon('right',17),'black'):''}${admin&&!o.payment?btn('cancel:'+ref,t('Отменить','Бас тарту'),'light'):''}</div>`:''}</article>`
 }
 const noOrders=()=>empty('order',t('Пока нет заказов','Тапсырыстар жоқ'),t('Новые заказы появятся здесь автоматически.','Жаңа тапсырыстар осында көрсетіледі.'),demo?btn('sample',t('Добавить пример','Мысал қосу'),'black'):'')
 function ordersPanel(){
@@ -100,18 +118,17 @@ function board(){
  }).join('')}</div>`
 }
 function stats(all=false){
- const list=state.orders.filter(o=>all||D.day(o.at)===D.day(Date.now()))
- const done=list.filter(o=>o.stage===4),total=done.reduce((a,o)=>a+o.total,0)
- const boxes=[[all?t('Выдано за всё время','Барлық берілген сома'):t('Выдано сегодня','Бүгін берілді'),money(total)],[t('Средний чек','Орташа чек'),money(done.length?Math.round(total/done.length):0)],[t('В работе сейчас','Қазір орындалуда'),state.orders.filter(D.active).length],[t('Занято столов','Бос емес үстелдер'),state.rooms.length+' / 16']]
+ const done=register.paid(all),total=register.sum(done)
+ const boxes=[[all?t('Выручка за всё время','Барлық түсім'):t('Выручка сегодня','Бүгінгі түсім'),money(total)],[t('Средний заказ','Орташа тапсырыс'),money(done.length?Math.round(total/done.length):0)],[t('В работе сейчас','Қазір орындалуда'),state.orders.filter(D.active).length],[t('Занято столов','Бос емес үстелдер'),state.rooms.length+' / 16']]
  const html=`<div class="stats">${boxes.map(([l,v])=>`<div class="panel"><small>${l}</small><h3>${v}</h3></div>`).join('')}</div>`
  if(!all)return html
  const agg=new Map()
  done.flatMap(o=>o.lines).forEach(l=>{const item=agg.get(l.id)||{name:l.name,num:0,amount:0};item.num+=l.qty;item.amount+=l.cost;agg.set(l.id,item)})
  const top=[...agg.values()].sort((a,b)=>b.num-a.num)
  return html+`<div class="columns"><div class="panel stack"><h3>${t('Популярность блюд','Танымал тағамдар')}</h3>
- ${top.map(x=>`<div><div class="row"><b>${esc(loc(x.name))} × ${x.num}</b><b>${money(x.amount)}</b></div><progress value="${x.num}" max="${top[0].num}"></progress></div>`).join('')||'<p>'+t('Данные появятся после выдачи заказа.','Тапсырыс берілген соң деректер көрсетіледі.')+'</p>'}</div>
- <div class="panel stack"><h3>${t('Выданные заказы','Берілген тапсырыстар')}</h3>${D.modes.map((m,i)=>`<div class="row"><span>${loc(m)}</span>${count(done.filter(o=>o.mode===i).length)}</div>`).join('')}
- <small>${t('По статусу выдачи, без проверки оплаты.','Тапсырыстың берілген күйі бойынша, төлемді тексерусіз.')}</small></div></div>`
+ ${top.map(x=>`<div><div class="row"><b>${esc(loc(x.name))} × ${x.num}</b><b>${money(x.amount)}</b></div><progress value="${x.num}" max="${top[0].num}"></progress></div>`).join('')||'<p>'+t('Данные появятся после оплаты.','Деректер төлемнен кейін көрсетіледі.')+'</p>'}</div>
+ <div class="panel stack"><h3>${t('Оплаченные заказы','Төленген тапсырыстар')}</h3>${D.modes.map((m,i)=>`<div class="row"><span>${loc(m)}</span>${count(done.filter(o=>o.mode===i).length)}</div>`).join('')}
+ <small>${t('По отметкам об оплате в кассе.','Кассадағы төлем белгілері бойынша.')}</small></div></div>`
 }
 function menuRows(){
  return state.menu.filter(p=>p.name.join(' ').toLowerCase().includes(find.toLowerCase().trim())).map(p=>`<div class="foodrow"><img src="assets/s${p.img}.webp" alt=""><div><b>${esc(loc(p.name))}</b><small>${loc(D.cats[p.cat])}</small></div><strong>${money(p.price)}</strong>
@@ -139,7 +156,7 @@ function settings(){
  return `<form id="settings" data-rev="${state.rev}" class="panel stack"><h3>${t('Условия заказа','Тапсырыс шарттары')}</h3>
  <div class="fields">${field('fee',t('Доставка, ₸','Жеткізу, ₸'),state.fee,'type="number" min="0" max="30000" required')}
  ${field('free',t('Бесплатно от, ₸','Тегін жеткізу шегі, ₸'),state.free,'type="number" min="0" max="500000" required')}</div>
- ${check('enabled',t('Принимать заказы','Тапсырыс қабылдау'),state.enabled)}
+ ${check('enabled',t('Принимать заказы с сайта','Сайттан тапсырыс қабылдау'),state.enabled)}
  <button class="black">${t('Сохранить','Сақтау')}</button></form>`
 }
 function renderTeam(){
@@ -148,10 +165,10 @@ function renderTeam(){
  watchQueue()
  const savedSettings=admin&&tab===4&&$('#settings')&&+$('#settings').dataset.rev===state.rev?Object.fromEntries(new FormData($('#settings'))):null
  const focusSearch=document.activeElement?.name==='find'
- const header=heading(roleName(),demo&&cook?'<small>'+t('Экран кухни','Асүй экраны')+'</small>':'')
- const options=admin?tabs():tabs().slice(0,2)
- const menu=cook?'':`<div class="tools tabs">${options.map(([name,i],k)=>btn('tab:'+k,icon(i,18)+name,'cat','',pressed(k===tab))).join('')}</div>`
- const content=cook?board():notifications()+menu+[()=> (admin?stats():'')+ordersPanel(),floor,editor,()=>stats(true),settings][tab]()
+ const header=heading(roleName(),!cook?register.newButton():demo&&cook?'<small>'+t('Экран кухни','Асүй экраны')+'</small>':'')
+ const options=admin?[0,5,1,2,3,4]:[0,5,1]
+ const menu=cook?'':`<div class="tools tabs">${options.map(k=>btn('tab:'+k,icon(tabs()[k][1],18)+tabs()[k][0],'cat','',pressed(k===tab))).join('')}</div>`
+ const content=cook?board():notifications()+menu+[()=> (admin?stats():'')+ordersPanel(),floor,editor,()=>stats(true),settings,register.dashboard][tab]()
  main.innerHTML=topTeam()+'<div class="wrap work">'+header+content+'</div>'
  if(savedSettings){
   for(const k of ['fee','free'])$('#settings [name='+k+']').value=savedSettings[k]
@@ -160,19 +177,26 @@ function renderTeam(){
  if(focusSearch&&$('[name=find]'))$('[name=find]').focus()
 }
 async function teamAction(a,k,v){
+ if(a.startsWith('pos')&&!cook)return register.action(a,k,v)
  const r=D.table(state,+k)
+ if(a==='settle'){
+  if(!r||r.key!==v)throw Error('visit')
+  return register.payment(dueAt(r),r)
+ }
  if(a==='sound'){
   if(!acoustic)acoustic=new AudioContext()
   await acoustic.resume();enabledSound=!enabledSound;chime();renderTeam();return
  }
  if(a==='logout'){await command({type:'logout'});renderTeam();return}
- if(a==='tab'){tab=+k;renderTeam();return}
+ if(a==='tab'){tab=+k;history.replaceState(null,'',location.pathname+(tab===5?'#pos':''));renderTeam();return}
  if(a==='filter'){filterIndex=+k;renderTeam();return}
  if(a==='table')return tableDialog(+k)
  if(a==='product')return editDish(k)
  if(a==='open'){await command({type:'open',n:+k});renderTeam();return tableDialog(+k)}
  if(a==='served'){await command({type:'served',n:+k,key:r.key,at:+v})}
  if(a==='finish'){
+  if(!r)throw Error('visit')
+  if(totalAt(r))throw Error('unpaid')
   show(t('Закрыть стол?','Үстелді жабасыз ба?'),`<div class="stack"><p>${labelTable(+k)} · ${money(totalAt(r))}</p><p>${t('Убедитесь, что гости рассчитались. QR-код перестанет действовать.','Қонақтардың төлегенін тексеріңіз. QR-код жарамсыз болады.')}</p>${btn('end:'+k+':'+r.key,t('Закрыть стол','Үстелді жабу'),'red')}</div>`)
   return
  }
@@ -191,6 +215,7 @@ async function teamAction(a,k,v){
  renderTeam()
 }
 async function teamForm(f,v){
+ if(f.id.startsWith('pos')&&!cook)return register.submit(f,v)
  if(f.id==='login')await command({type:'login',password:v.password})
  if(f.id==='edit'){
   await command({type:'save',rev:revEdit,value:{id:+f.dataset.id,img:+v.img,cat:+v.cat,price:+v.price,weight:v.weight,name:[v.ru,v.kk],desc:[v.d0,v.d1],active:!!v.active}})

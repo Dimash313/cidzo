@@ -108,19 +108,37 @@ const J = (() => {
   check(!slot||slots(b.mode,now-60000).includes(slot),'Выберите доступное время')
   const address=b.mode===0?str(payload.address,180):''
   if(b.mode===0)check(address.length>=5,'Укажите улицу и дом')
-  return {...b,id,stage:0,created:now,updated:now,slot,table,phone:table?'':phone,address,customer:str(payload.customer,40),note:str(payload.note||'',200,true)}
+  return {...b,id,rewardOnPayment:true,stage:0,created:now,updated:now,slot,table,phone:table?'':phone,address,customer:str(payload.customer,40),note:str(payload.note||'',200,true)}
+ }
+ function counterOrder(state,payload,id,now=Date.now()){
+  check(int(payload.n,0,30),'Проверьте номер стола')
+  const b=bill(state,payload.items,payload.n?2:1)
+  check(b.items.length&&state.rev===payload.rev&&b.total===payload.total,'Меню изменилось. Проверьте заказ заново.')
+  return {...b,id,counter:true,earn:0,stage:0,created:now,updated:now,slot:0,table:payload.n,
+   phone:'',address:'',customer:str(payload.name||'',40,true)||'Гость',note:str(payload.note||'',200,true)}
+ }
+ function pay(o,a,who){
+  check(who==='admin','Нет доступа к кассе')
+  check(o&&o.stage>=0&&!o.payment,'Заказ отменён или уже оплачен')
+  check(a.total===o.total&&['cash','kaspi','card'].includes(a.method),'Проверьте сумму и способ оплаты')
+  const received=a.method==='cash'?a.received:o.total
+  check(int(received,o.total,Number.MAX_SAFE_INTEGER),'Недостаточно наличных')
+  o.payment={method:a.method,at:Date.now(),total:o.total,received,change:received-o.total}
+  // Earlier versions already issued bonuses on handover.
+  return finished(o)&&o.rewardOnPayment?o.earn:0
  }
  function advance(o,action,stamp,who){
   check(stamp===o.stage&&!finished(o),'Статус уже изменился')
   if(action==='cancel'){
-    check(who==='admin'||(who==='guest'&&o.stage===0),'Заказ уже принят. Позвоните в Jango.')
+    check(!o.payment,'Оплаченный заказ нельзя отменить без возврата')
+    check(who==='admin'||(!o.counter&&who==='guest'&&o.stage===0),'Заказ уже принят. Позвоните в Jango.')
     o.stage=-1
   }else{
     check(action==='next'&&(who==='admin'||(who==='kitchen'&&o.stage<=2)),'Недоступное действие')
     o.stage++
   }
   o.updated=Date.now()
-  return o.stage<0?o.used:finished(o)?o.earn:0
+  return o.stage<0?o.used:finished(o)&&o.payment?o.earn:0
  }
  function product(x){
   check(typeof x.id==='string'&&/^[a-z0-9-]{1,42}$/.test(x.id)&&pictures.includes(x.img)&&int(x.cat,1,6)&&int(x.price,50,999999),'Проверьте категорию и цену')
@@ -142,6 +160,6 @@ const J = (() => {
   }else throw Error('Неизвестное действие')
   s.rev++
  }
- return {categories,pictures,menu,init,choices,bill,line,int,money,check,advance,product,settings,update,flow,modes,status,finished,slots,newOrder}
+ return {categories,pictures,menu,init,choices,bill,line,int,money,check,advance,product,settings,update,flow,modes,status,finished,slots,newOrder,counterOrder,pay}
 })()
 if(typeof module!=='undefined')module.exports=J

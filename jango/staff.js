@@ -1,8 +1,28 @@
 'use strict'
-const panels=[['order','Заказы'],['logo','Меню'],['gift','Акции и доставка'],['qr','QR для столов']]
-let tab=0,filterIndex=0,searchText='',editRev=0,tableNumber=1
+const panels=[['order','Заказы'],['logo','Меню'],['gift','Акции и доставка'],['qr','QR для столов'],['bag','Касса']]
+let tab=role==='admin'&&location.hash==='#pos'?4:0,filterIndex=0,searchText='',editRev=0,tableNumber=1
 const counter=n=>`<span class="number">${n}</span>`
 const isAdmin=role==='admin'
+const register=createRegister({
+ tr:s=>s,number:o=>o.id,stampTime:timeLabel,day:dayKey,mode:modeLabel,valid:o=>o.stage>=0,
+ product:p=>p.name,source:o=>o.items,image:p=>'tn-'+p.img,select:choose,tableLabel:n=>'Стол '+n,
+ categories:()=>J.categories,limit:30,maxLines:40,maxTable:30,
+ primary:'primary',light:'outline',dark:'dark',lines:orderList,summary:summaryRows,
+ calculate:x=>J.line(state.menu,x),noteOf:x=>x.remark,lineInfo:x=>[...x.details,x.remark].filter(Boolean).join(' · '),
+ optionForm(p,l){
+  return Object.entries(J.choices(p)).map(([key,[label,values,multi]])=>
+   '<fieldset><legend>'+label+'</legend><div class="flex">'+values.map(([v,price],i)=>{
+    const on=multi?l.opts[key].includes(i):l.opts[key]===i
+    return `<label class="option"><input type="${multi?'checkbox':'radio'}" name="${key}" value="${i}" ${on?'checked':''}><span>${esc(v)}${price?' +'+money(price):''}</span></label>`
+   }).join('')+'</div></fieldset>').join('')
+ },
+ optionsOf(p,f){
+  const opts={}
+  for(const [k,[,,multi]] of Object.entries(J.choices(p)))opts[k]=multi?f.getAll(k).map(Number):+f.get(k)
+  return {opts,remark:f.get('posRemark')}
+ },
+ afterSend(){filterIndex=0}
+})
 function login(){
  return `<div class="login"><div class="panel flow">${logo}<h1>${isAdmin?'Управление':'Кухня'}</h1>
  <form class="flow" id="login">${field('password','Пароль сотрудника','','type="password" required autocomplete="current-password"')}
@@ -17,21 +37,21 @@ function staffHeader(){
 }
 function stats(){
  const today=state.orders.filter(o=>dayKey(o.created)===dayKey(Date.now()))
- const done=today.filter(o=>o.stage>0&&J.finished(o))
+ const done=register.paid()
  const total=done.reduce((sum,o)=>sum+o.total,0)
- return `<div class="stats">${[['К оплате за выданные',money(total)],['Средний чек',money(done.length?Math.round(total/done.length):0)],['Заказов сегодня',today.length],['Сейчас в работе',state.orders.filter(o=>!J.finished(o)).length]].map(([label,value])=>`<div class="panel"><small>${label}</small><h3>${value}</h3></div>`).join('')}</div>`
+ return `<div class="stats">${[['Выручка сегодня',money(total)],['Средний чек',money(done.length?Math.round(total/done.length):0)],['Заказов сегодня',today.length],['Сейчас в работе',state.orders.filter(o=>!J.finished(o)).length]].map(([label,value])=>`<div class="panel"><small>${label}</small><h3>${value}</h3></div>`).join('')}</div>`
 }
 function controls(o){
  const next=['Принять','Начать готовить','Готово',o.mode===0?'Передать курьеру':'Выдать','Доставлен'][o.stage]
  const ref=o.id+':'+o.stage
- return J.finished(o)?'':`<div class="tools">${btn('next:'+ref,next+icon('arrow',17),'dark')}${isAdmin?btn('cancel:'+ref,'Отменить','outline'):''}</div>`
+ return J.finished(o)?'':`<div class="tools">${btn('next:'+ref,next+icon('arrow',17),'dark')}${isAdmin&&!o.payment?btn('cancel:'+ref,'Отменить','outline'):''}</div>`
 }
 function adminOrder(o){
  return `<article class="panel flow ticket">
  <div class="row"><div class="flex"><h3>№${o.id}</h3>${stamp(o)}</div><small>${timeLabel(o.created)}</small></div>
  <div><b>${modeLabel(o)} · ${o.slot?timeLabel(o.slot):'Как можно скорее'}</b>
  <p>${esc(o.customer)} ${o.phone?'· <a class="textlink" href="tel:'+o.phone+'">'+o.phone+'</a>':''}</p><p>${esc(o.address)}</p></div>
- ${orderList(o)}${summaryRows(o)}${controls(o)}</article>`
+ ${orderList(o)}${summaryRows(o)}${register.paymentTag(o)}${controls(o)}</article>`
 }
 const noOrders=()=>empty('order','Заказов пока нет','Новые заказы появятся здесь автоматически.',demo?btn('sample','Добавить пример заказа','dark'):'')
 function adminOrders(){
@@ -71,7 +91,7 @@ function settingsForm(){
  <div class="fields">${number('fee','Доставка, ₸',20000)}${number('free','Бесплатно от, ₸',500000)}
  ${field('code','Промокод',s.code,'maxlength="20" placeholder="Латиница и цифры"')}
  ${number('percent','Скидка, %',80)}${number('cash','Начисление бонусов, %',30)}</div>
- ${checkBox('enabled','Принимать заказы',s.enabled)}
+ ${checkBox('enabled','Принимать заказы с сайта',s.enabled)}
  <small>Пустой код отключает скидку. Изменения действуют только для новых заказов.</small>
  <button class="dark">Сохранить настройки</button></form>`
 }
@@ -104,13 +124,14 @@ function renderStaff(){
  if(locked){main.innerHTML=login();return}
  if(!isAdmin){main.innerHTML=staffHeader()+board();return}
  if(tab===2&&$('#settings')&&+$('#settings').dataset.rev===state.rev)return
- const tabs=panels.map(([iconName,l],i)=>btn('tab:'+i,icon(iconName,19)+l,'category','','aria-pressed="'+(i===tab)+'"')).join('')
- main.innerHTML=staffHeader()+`<div class="wrap inner">${titlebar('Управление','<span class="chip phase'+(state.settings.enabled?3:-1)+'">'+(state.settings.enabled?'Приём открыт':'Приём закрыт')+'</span>')}<div class="tools tabs">${tabs}</div>${[adminOrders,menuEditor,settingsForm,qrPage][tab]()}</div>`
+ const tabs=[0,4,1,2,3].map(i=>btn('tab:'+i,icon(panels[i][0],19)+panels[i][1],'category','','aria-pressed="'+(i===tab)+'"')).join('')
+ main.innerHTML=staffHeader()+`<div class="wrap inner">${titlebar('Управление','<div class="tools"><span class="chip phase'+(state.settings.enabled?3:-1)+'">'+(state.settings.enabled?'Сайт принимает заказы':'Заказы с сайта на паузе')+'</span>'+register.newButton()+'</div>')}<div class="tools tabs">${tabs}</div>${[adminOrders,menuEditor,settingsForm,qrPage,register.dashboard][tab]()}</div>`
  if(tab===3)makeCode().catch(report)
 }
-async function staffAction(a,k){
+async function staffAction(a,k,v){
+ if(a.startsWith('pos')&&isAdmin)return register.action(a,k,v)
  if(a==='logout'){await command({type:'logout'});render();return}
- if(a==='tab'){if(tab===+k)return;tab=+k;render()}
+ if(a==='tab'){if(tab===+k)return;tab=+k;history.replaceState(null,'',location.pathname+(tab===4?'#pos':''));render()}
  if(a==='filter'){filterIndex=+k;render()}
  if(a==='product')editProduct(k)
  if(a==='toggle'){
@@ -121,11 +142,12 @@ async function staffAction(a,k){
  if(a==='sample'&&demo){
   const items=state.menu.filter(p=>p.active).slice(0,2).map(p=>({id:p.id,qty:1}))
   const b=J.bill(state,items,2)
-  await command({type:'order',items,mode:2,table:4,total:b.total,customer:'Демо',note:'Упаковать с собой',request:uuid(),rev:state.rev})
+  await command({type:'order',items,mode:2,table:4,total:b.total,customer:'Демо',note:'Пример заказа',request:uuid(),rev:state.rev})
   render()
  }
 }
 async function staffSubmit(f,v){
+ if(f.id.startsWith('pos')&&isAdmin)return register.submit(f,v)
  if(f.id==='login'){
   await command({type:'login',password:v.password})
  }else if(f.id==='product'){

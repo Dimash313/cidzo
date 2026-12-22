@@ -51,7 +51,7 @@ function summaryRows(b){
  ${b.discount?`<div class="row good"><span>Скидка · ${esc(b.code)}</span>−${money(b.discount)}</div>`:''}
  ${b.used?`<div class="row good"><span>Бонусы</span>−${money(b.used)}</div>`:''}
  ${b.mode===0?`<div class="row"><span>Доставка</span>${b.fee?money(b.fee):'Бесплатно'}</div>`:''}
- <div class="row grand"><span>К оплате</span>${money(b.total)}</div></div>`
+ <div class="row grand"><span>${b.payment||b.paid?'Оплачено':b.stage===-1?'Итого':'К оплате'}</span>${money(b.total)}</div></div>`
 }
 async function api(action){
  const res=await fetch('/api/'+(action?'action':'state')+'?role='+role,{method:action?'POST':'GET',cache:'no-store',...(action?{headers:{'Content-Type':'application/json','X-Jango':'1'},body:JSON.stringify(action)}:{})})
@@ -67,6 +67,14 @@ function localAction(a){
    const o=J.newOrder(s,a,(s.seq||1000)+1)
    s.balance-=o.used;s.seq=o.id;s.orders.unshift({...o,request:a.request})
   }
+ }else if(a.type==='counter'){
+  J.check(role==='admin')
+  if(!s.orders.some(o=>o.counter&&o.request===a.request)){
+   const o=J.counterOrder(s,a,(s.seq||1000)+1)
+   s.seq=o.id;s.orders.unshift({...o,request:a.request})
+  }
+ }else if(a.type==='pay'){
+  s.balance+=J.pay(s.orders.find(x=>x.id===a.id),a,role)
  }else if(a.type==='next'||a.type==='cancel'){
   const o=s.orders.find(x=>x.id===a.id)
   J.check(o,'Заказ не найден')
@@ -82,7 +90,7 @@ async function command(a){
  if(working)throw Error('Дождитесь обновления')
  working=true;generation++
  try{
-  state=demo?localAction(a):await api(a)
+  state=demo?(navigator.locks?await navigator.locks.request(prefix+'data',()=>localAction(a)):localAction(a)):await api(a)
   locked=!!state.locked
  }finally{working=false}
 }
