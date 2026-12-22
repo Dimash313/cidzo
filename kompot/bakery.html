@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffbf5">
+<meta name="robots" content="noindex,nofollow">
+<meta name="app-mode" content="demo">
+<title>Свежая выпечка · Компот, Щучинск</title>
+<meta name="description" content="Столовая «Компот», Щучинск. Свежая выпечка. Домашние обеды, свежая выпечка, доставка и самовывоз на Боровской, 86.">
+<meta property="og:title" content="Компот · Домашние обеды в Щучинске">
+<meta property="og:image" content="https://dimash313.github.io/cidzo/kompot/assets/lunch1600.webp">
+<link rel="icon" href="assets/apple.svg">
+
+<link rel="preload" as="font" type="font/woff2" href="assets/ru.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/basic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/r-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/currency.woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+
+
+
+<script defer src="guest.js"></script>
+</head>
+<body data-page="bakery">
+<header><div class="wrap bar"><a class="logo" aria-label="Компот" href="./"><img src="assets/logo.svg" width="154" height="56" alt="Компот"></a><button type="button" data-a="place" class="place"  ><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Щучинск</button><nav><a href="./#menu" >Меню</a><a href="bakery.html" aria-current="page">Выпечка</a><a href="office.html" >В офис</a><a href="delivery.html" >Доставка</a><a href="orders.html" >Мои заказы</a></nav>
+ <div class="tools"><button type="button" data-a="lang" class="lang" aria-label="RU · Қазақша" >RU<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><button type="button" data-a="favorites" class="round love " aria-label="Избранное" ><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 4 13Q-2 6 5 3.5q4-1.6 7 3 3-4.6 7-3Q26 6 20 13Z"/></svg></button>
+ <a class="red basket" href="cart.html" aria-label="Корзина 0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l1 13H3L4 8Zm4 2V6a4 4 0 0 1 8 0v4"/></svg><span>Корзина</span><b>0</b></a><button type="button" data-a="nav" class="round burger" aria-label="Навигация" ><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h20M2 12h20M2 18h20"/></svg></button></div></div></header>
+<div id="offline" role="alert" hidden>Нет связи · Байланыс жоқ</div>
+<div id="groupbar"></div>
+<main class="wrap"><section class="bake"><div><span class="kicker">Из нашей печи</span><h1>Свежая выпечка</h1><p>К чаю дома или на весь офис</p></div><img src="assets/12.webp" alt="" width="480" height="480" ><img src="assets/17.webp" alt="" width="480" height="480" ></section><section id="menu"><div class="menurow"><h2>Витрина</h2>
+ <button type="button" data-a="date" class="day"  ><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2ZM8 2v4m8-4v4M3 10h18M8 14h1m4 0h1m-6 3h1"/></svg>Сегодня, 22 дек.<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+ <div class="menutools"><label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0Zm-2.3 5.5L22 22"/></svg><input id="query" type="search" placeholder="Найти блюдо" aria-label="Найти блюдо" value=""></label><button type="button" data-a="filters" class="light" aria-label="Фильтры" aria-pressed="false"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h4m5 0h9M3 18h10m5 0h3M12 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm6 12a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></svg><span>Фильтры</span></button></div></div>
+ 
+ <div id="grid" class="grid"><article class="tile "><div class="food"><button type="button" data-a="pick:12" class="photo" aria-label="Самса с мясом" ><img src="assets/s12.webp" alt="" width="480" height="480" fetchpriority="low"></button>
+ <span class="tag ">Из печи</span>
+ <button type="button" data-a="fav:12" class="heart round " aria-label="В избранное Самса с мясом" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 4 13Q-2 6 5 3.5q4-1.6 7 3 3-4.6 7-3Q26 6 20 13Z"/></svg></button></div>
+ <div class="body"><button type="button" data-a="pick:12" class="name"  >Самса с мясом</button>
+ <small>140 г · Порций 20</small>
+ <div class="row"><strong>550 ₸</strong><button type="button" data-a="add:12" class="quick" aria-label="Добавить Самса с мясом" ><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button></div></div></article><article class="tile "><div class="food"><button type="button" data-a="pick:13" class="photo" aria-label="Баурсаки" ><img src="assets/s13.webp" alt="" width="480" height="480" fetchpriority="low"></button>
+ 
+ <button type="button" data-a="fav:13" class="heart round " aria-label="В избранное Баурсаки" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 4 13Q-2 6 5 3.5q4-1.6 7 3 3-4.6 7-3Q26 6 20 13Z"/></svg></button></div>
+ <div class="body"><button type="button" data-a="pick:13" class="name"  >Баурсаки</button>
+ <small>150 г · Порций 15</small>
+ <div class="row"><strong>490 ₸</strong><button type="button" data-a="add:13" class="quick" aria-label="Добавить Баурсаки" ><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button></div></div></article><article class="tile "><div class="food"><button type="button" data-a="pick:15" class="photo" aria-label="Булочка с корицей" ><img src="assets/s15.webp" alt="" width="480" height="480" fetchpriority="low"></button>
+ 
+ <button type="button" data-a="fav:15" class="heart round " aria-label="В избранное Булочка с корицей" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 4 13Q-2 6 5 3.5q4-1.6 7 3 3-4.6 7-3Q26 6 20 13Z"/></svg></button></div>
+ <div class="body"><button type="button" data-a="pick:15" class="name"  >Булочка с корицей</button>
+ <small>130 г · Порций 7</small>
+ <div class="row"><strong>650 ₸</strong><button type="button" data-a="add:15" class="quick" aria-label="Добавить Булочка с корицей" ><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button></div></div></article><article class="tile "><div class="food"><button type="button" data-a="pick:16" class="photo" aria-label="Медовик" ><img src="assets/s16.webp" alt="" width="480" height="480" fetchpriority="low"></button>
+ <span class="tag last">Осталось 6</span>
+ <button type="button" data-a="fav:16" class="heart round " aria-label="В избранное Медовик" aria-pressed="false"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21 4 13Q-2 6 5 3.5q4-1.6 7 3 3-4.6 7-3Q26 6 20 13Z"/></svg></button></div>
+ <div class="body"><button type="button" data-a="pick:16" class="name"  >Медовик</button>
+ <small>150 г · Порций 6</small>
+ <div class="row"><strong>850 ₸</strong><button type="button" data-a="add:16" class="quick" aria-label="Добавить Медовик" ><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></button></div></div></article></div></section>
+ <a class="officeStrip" href="office.html"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-2a6 6 0 0 0-12 0v2M13 6a4 4 0 1 1-8 0 4 4 0 1 1 8 0Zm4-3a4 4 0 0 1 0 7m1 4q4 0 4 7"/></svg><div><h3>Обед для всей команды</h3><p>Каждый выбирает своё, а заказ приедет вместе</p></div><span class="dark">Собрать заказ <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span></a></main>
+<footer><div class="wrap foot"><div class="footrow"><a class="logo" aria-label="Компот" href="./"><img src="assets/logo.svg" width="154" height="56" alt="Компот"></a><span>Щучинск · Боровская, 86</span><a href="tel:+77474323709">+7 747 432 37 09</a><a href="admin.html">Сотрудникам <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a></div>
+ <div class="fine">Демо CIDZO · Блюда, цены, фото и остатки для примера. Заказы в кафе не поступают.</div></div></footer><div id="dock"></div>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status"></div>
+<noscript>Для заказа включите JavaScript. +7 747 432 37 09</noscript>
+</body></html>
