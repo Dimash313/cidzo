@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#faf7ee">
+<meta name="robots" content="noindex,nofollow">
+<meta name="app-mode" content="demo">
+<meta name="description" content="Jango Street Food, Аягоз. Меню и доставка. Бургеры, донеры, панини, комбо и напитки. Демонстрационная версия от CIDZO.">
+<title>Меню и доставка · Jango Street Food, Аягоз</title>
+<meta property="og:title" content="Jango Street Food · Аягоз">
+<meta property="og:description" content="Демо меню от CIDZO. Соберите свой комбо-обед в пару кликов.">
+<meta property="og:image" content="https://dimash313.github.io/cidzo/jango/assets/main.webp">
+<link rel="icon" href="assets/burger.svg">
+<link rel="preload" as="image" fetchpriority="high" href="assets/mobile.webp" media="(max-width:700px)"><link rel="preload" as="image" fetchpriority="high" href="assets/main.webp" media="(min-width:701px)">
+<link rel="preload" as="font" href="assets/onest-cyrillic.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/onest-latin.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/title.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/head-ru.woff2" type="font/woff2" crossorigin>
+<link rel="preload" as="font" href="assets/head.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script defer src="domain.js"></script>
+<script defer src="ui.js"></script>
+<script defer src="app.js"></script>
+<script defer src="shop.js"></script>
+<script defer src="main.js"></script>
+</head>
+<body data-page="index" id="top">
+<header><div class="wrap top"><a href="./" class="logo" ><img width="60" height="56" src="assets/burger.svg" alt=""><span>JANGO <small>Street Food</small></span></a>
+ <button type="button" class="place" data-a="location"  ><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>Аягоз<small>11:00 – 23:00</small></span></button>
+ <nav><a href="./#menu">Меню</a><a href="offers.html">Акции</a><a href="delivery.html">Доставка</a><a href="orders.html">Мои заказы</a></nav>
+ <div class="actions"><button type="button" class="hearttop circle" data-a="favorites" aria-label="Избранное" ><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 4.2 13C-2 6.5 6.4-1 12 6.2 17.6-1 26 6.5 19.8 13Z"/></svg></button>
+ <a class="basket" href="cart.html"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h16l1 12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM8 9V6a4 4 0 0 1 8 0v3"/></svg><span>Корзина</span> <b id="count">0</b></a>
+ <button type="button" class="bars" data-a="nav" aria-label="Открыть меню" ><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button></div></div></header>
+<main><div class="wrap"><section id="promo" aria-label="Предложения"><div class="hero s0">
+  <picture><source media="(max-width:700px)" srcset="assets/mobile.webp"><img class="feast" fetchpriority="high" width="1774" height="887" src="assets/main.webp" alt=""></picture>
+  <div class="pitch"><div class="ribbon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6 7 1-5 5 1.3 7-6.3-3.4L5.7 21 7 14 2 9l7-1Z"/></svg> Комбо дня</div>
+   <h1>JANGO <em>КОМБО</em></h1><p>Двойной чизбургер, картофель фри и напиток на выбор</p>
+   <button type="button" class="primary" data-a="item:f4"  >Собрать комбо<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+  </div>
+  <div class="burst" style="clip-path:polygon(100% 50%,92.47059864559093% 56.72668199672993%,97.55282581475768% 65.45084971874736%,88.31328054009981% 69.52159148880051%,90.45084971874738% 79.38926261462366%,80.40559159102155% 80.40559159102153%,79.38926261462366% 90.45084971874738%,69.52159148880051% 88.31328054009981%,65.45084971874738% 97.55282581475768%,56.72668199672993% 92.47059864559093%,50% 100%,43.273318003270084% 92.47059864559093%,34.549150281252636% 97.55282581475768%,30.47840851119949% 88.31328054009981%,20.61073738537635% 90.45084971874738%,19.59440840897846% 80.40559159102155%,9.549150281252636% 79.38926261462366%,11.686719459900182% 69.52159148880051%,2.447174185242325% 65.45084971874738%,7.529401354409082% 56.72668199672993%,0% 50.00000000000001%,7.5294013544090745% 43.27331800327008%,2.447174185242311% 34.54915028125266%,11.686719459900182% 30.478408511199493%,9.54915028125263% 20.61073738537635%,19.59440840897845% 19.59440840897846%,20.61073738537634% 9.549150281252636%,30.478408511199483% 11.686719459900182%,34.54915028125262% 2.447174185242325%,43.27331800327006% 7.529401354409082%,49.99999999999999% 0%,56.72668199672992% 7.5294013544090745%,65.45084971874736% 2.447174185242318%,69.52159148880051% 11.686719459900175%,79.38926261462365% 9.549150281252622%,80.40559159102153% 19.59440840897845%,90.45084971874736% 20.610737385376332%,88.31328054009981% 30.47840851119948%,97.55282581475768% 34.54915028125262%,92.47059864559091% 43.27331800327006%)"><span>2 990 ₸</span></div>
+  <svg viewBox="0 0 150 76" class="swoosh" fill="none" stroke="currentColor" stroke-width="3.3" stroke-linecap="round" aria-hidden="true"><path d="M4 35c39 34 82 29 77 8S44 52 75 63c19 8 46-13 62-53m-23 12 24-14 2 24"/></svg>
+  <svg viewBox="0 0 60 58" class="strokes" fill="none" stroke-linecap="round" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="m7 12 28 22M5 39l20 5M37 4l10 20"/></svg>
+  <div class="indicators"><button type="button" class="dot" data-a="slide:0" aria-label="Слайд 1" aria-pressed="true"></button><button type="button" class="dot" data-a="slide:1" aria-label="Слайд 2" aria-pressed="false"></button><button type="button" class="dot" data-a="slide:2" aria-label="Слайд 3" aria-pressed="false"></button></div>
+  <div class="arrows"><button type="button" class="circle" data-a="slide:2" aria-label="Предыдущий слайд" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><button type="button" class="circle" data-a="slide:1" aria-label="Следующий слайд" ><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button></div>
+ </div></section>
+  <section id="menu" aria-label="Меню">
+  <div class="filter"><div id="cats"><button type="button" class="category" data-a="cat:0"  aria-pressed="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Всё меню</button><button type="button" class="category" data-a="cat:1"  aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 10C2 1 22 1 22 10H2Zm1 7h18q0 4-4 4H7q-4 0-4-4Zm0-3c3-4 5 3 9 0s6 2 9 0M9 7h.1m4-1h.1m3 1h.1"/></svg>Бургеры</button><button type="button" class="category" data-a="cat:2"  aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8 6 21h6L21 8l-4-5-4-1zM3 8l9 13m0-10 7-6M7 6l3 2m2-4 2 2M5 16l3-1"/></svg>Донеры</button><button type="button" class="category" data-a="cat:3"  aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15c0-6.5 13-6.5 13 0H2zm0 3h13q-.5 3-3 3H5q-2.5 0-3-3ZM11 7h11m-10 0 .2 2m9-2-1.5 14h-2M16 7l1-4 4-1"/></svg>Комбо</button><button type="button" class="category" data-a="cat:4"  aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14 11 4q1-1 3 0l7 3q2 1 0 3l-9 9zm0 0 1 4 9 4 9-9v-3M8 8l4 2m-7 1 4 2m2-8 4 2"/></svg>Панини</button><button type="button" class="category" data-a="cat:5"  aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10q9 6 18 0l-2 11H5zm3 1-2-7 4-1 2 8m0 1V2h4v10m0-2 3-6 4 1-2 6"/></svg>Закуски</button><button type="button" class="category" data-a="cat:6"  aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16l-2 15H6zm-1 0h18m-9 0 1-4 5-1M6 13c4 3 8-3 13 0"/></svg>Напитки</button></div>
+  <label class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.3" cy="10.3" r="7.3"/><path d="m16 16 5.5 5.5"/></svg><input id="query" type="search" placeholder="Поиск по меню" aria-label="Поиск по меню" autocomplete="off"></label></div>
+  <div class="row titleline"><h2 id="menuTitle">Наше меню</h2>
+   <label class="sort"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h5m5 0h8M3 17h9m5 0h4"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="14.5" cy="17" r="2.5"/></svg><span id="sortName">По популярности</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg><select id="sort" aria-label="Сортировка"><option>По популярности</option><option>Сначала дешевле</option><option>Сначала дороже</option><option>По названию</option></select></label></div>
+  <div class="grid" id="products"><article class="product">
+  <button type="button" class="heart" data-a="fav:f0" aria-label="В избранное · Дабл Чиз" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 4.2 13C-2 6.5 6.4-1 12 6.2 17.6-1 26 6.5 19.8 13Z"/></svg></button>
+  <span class="badge "><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="currentColor" d="M13 2c2 7-4 7-2 11 2-1 3-2 4-5 7 6 5 14-3 14S1 14 8 8q0 3 1 3c-1-5 4-6 4-9Z"/></svg>Хит</span>
+  <button type="button" class="preview" data-a="item:f0"  ><img src="assets/f0.webp" alt="" class="food" srcset="assets/tn-f0.webp 320w, assets/f0.webp 512w" sizes="(max-width:620px) 38vw, 255px" fetchpriority="low" width="512"  height="512" ><span class="productTitle">Дабл Чиз</span></button>
+  <p>Две говяжьи котлеты, чеддер, томат, салат, огурчики и фирменный соус</p>
+  <div class="row price"><div><strong>2 190 ₸</strong> <small>340 г</small></div>
+  <button type="button" class="add" data-a="item:f0" aria-label="Выбрать Дабл Чиз" ><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></div>
+ </article><article class="product">
+  <button type="button" class="heart" data-a="fav:f1" aria-label="В избранное · Донер с курицей" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 4.2 13C-2 6.5 6.4-1 12 6.2 17.6-1 26 6.5 19.8 13Z"/></svg></button>
+  
+  <button type="button" class="preview" data-a="item:f1"  ><img src="assets/f1.webp" alt="" class="food" srcset="assets/tn-f1.webp 320w, assets/f1.webp 512w" sizes="(max-width:620px) 38vw, 255px" fetchpriority="low" width="512"  height="512" ><span class="productTitle">Донер с курицей</span></button>
+  <p>Курица гриль, томаты, хрустящий салат и чесночный соус в тонком лаваше</p>
+  <div class="row price"><div><strong>1 590 ₸</strong> <small>390 г</small></div>
+  <button type="button" class="add" data-a="item:f1" aria-label="Выбрать Донер с курицей" ><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></div>
+ </article><article class="product">
+  <button type="button" class="heart" data-a="fav:f2" aria-label="В избранное · Крылышки BBQ" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 4.2 13C-2 6.5 6.4-1 12 6.2 17.6-1 26 6.5 19.8 13Z"/></svg></button>
+  <span class="badge ">Острое</span>
+  <button type="button" class="preview" data-a="item:f2"  ><img src="assets/f2.webp" alt="" class="food" srcset="assets/tn-f2.webp 320w, assets/f2.webp 512w" sizes="(max-width:620px) 38vw, 255px" fetchpriority="low" width="512"  height="512" loading="lazy"><span class="productTitle">Крылышки BBQ</span></button>
+  <p>Куриные крылья в острой глазури BBQ, кунжут и соус ранч</p>
+  <div class="row price"><div><strong>1 790 ₸</strong> <small>6 шт.</small></div>
+  <button type="button" class="add" data-a="item:f2" aria-label="Выбрать Крылышки BBQ" ><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></div>
+ </article><article class="product">
+  <button type="button" class="heart" data-a="fav:f3" aria-label="В избранное · Панини с курицей" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21 4.2 13C-2 6.5 6.4-1 12 6.2 17.6-1 26 6.5 19.8 13Z"/></svg></button>
+  <span class="badge new">Новинка</span>
+  <button type="button" class="preview" data-a="item:f3"  ><img src="assets/f3.webp" alt="" class="food" srcset="assets/tn-f3.webp 320w, assets/f3.webp 512w" sizes="(max-width:620px) 38vw, 255px" fetchpriority="low" width="512"  height="512" loading="lazy"><span class="productTitle">Панини с курицей</span></button>
+  <p>Чиабатта на гриле, сочная курица, чеддер, салат и помидоры</p>
+  <div class="row price"><div><strong>1 490 ₸</strong> <small>260 г</small></div>
+  <button type="button" class="add" data-a="item:f3" aria-label="Выбрать Панини с курицей" ><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M12 4v16"/></svg></button></div>
+ </article></div>
+ </section></div></main>
+<footer><div class="wrap"><div class="footgrid"><a href="./" class="logo" ><img width="60" height="56" src="assets/burger.svg" alt=""><span>JANGO <small>Street Food</small></span></a><div><b>Аягоз, ул. Ауэзова, 9</b><p>Ежедневно с 11:00 до 23:00</p></div>
+ <div><a href="tel:+77759404105">+7 775 940 41 05</a><p><a href="https://www.instagram.com/jango_streetfood_ayagoz/">Instagram</a> · <a href="https://2gis.kz/semey/firm/70000001093945531">2ГИС</a></p></div>
+ <a class="cream" href="delivery.html">Как заказать <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></a></div>
+ <div class="fine"><span class="demo-note">Демо CIDZO · Изображения, составы, условия и цены для примера. Заказы не поступают в кафе.</span><a href="#top">Наверх ↑</a></div></div></footer>
+<dialog aria-labelledby="dialogTitle" id="modal"></dialog>
+<div id="toast" role="status"></div>
+<noscript>Включите JavaScript для оформления заказа. Телефон Jango +7 775 940 41 05.</noscript>
+</body>
+</html>
