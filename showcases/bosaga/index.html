@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Босаға, входные двери</title>
+<meta name="claude:search" content="Демонстрационный сайт вымышленной мастерской входных дверей. Посетитель крутит и открывает 3D-дверь, выбирает модель, цвет, размер и замки, видит цену и отправляет заявку, владелец меняет статусы и цены в кабинете. Каменная стена, терракотовый акцент. Конструктор дверей, каталог, 3D-конфигуратор.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;700&family=Onest:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="demo">Концепт студии CIDZO. Компания, цены и сроки вымышлены.</div>
+<header class="top"><div class="w"><a class="logo" href="#home"><svg viewBox="0 0 24 30" aria-hidden="true"><path d="M2 29V2h20v27" fill="none" stroke="#1d1a17" stroke-width="3"/><path d="M7 29V7l10 3.5V29z" fill="#a8401f"/></svg>Босаға</a>
+<nav aria-label="Разделы"><a href="#models">Модели</a><a href="#build">Конструктор</a><a href="#order">Моя заявка</a><a href="#cabinet">Кабинет владельца</a></nav></div></header>
+<nav class="m" aria-label="Разделы"></nav>
+<main>
+<div class="view" id="home">
+<section class="hero"><div class="c"><canvas id="c1" aria-label="Трёхмерная входная дверь, её можно повернуть"></canvas></div><div class="w"><div class="t"><h1>Входная дверь по размеру вашего проёма</h1><p>Выберите модель, цвет и замки. Цена посчитается сразу, а мастер приедет на замер.</p><div class="row"><a class="btn" href="#build">Собрать свою дверь</a><button class="btn alt" type="button" id="knock">Открыть дверь</button></div><div class="tones" id="tones" role="group" aria-label="Цвет двери"></div></div></div></section>
+<section class="band"><div class="w"><h2>С чего начать</h2><p class="lead">Любую модель можно изменить под себя: размер, цвет, ручку и сторону открывания.</p><div class="grid" id="g1"></div></div></section>
+<section class="band cut"><div class="w in"><div><h2>Что внутри двери</h2><p class="lead">Нажмите на слой, чтобы увидеть его в разрезе.</p><ul class="layers" id="layers"></ul></div><svg id="slice" viewBox="0 0 560 520" role="img" aria-label="Разрез дверного полотна по слоям"></svg></div></section>
+<section class="band"><div class="w"><h2>От заявки до новой двери</h2><ol class="steps"><li><span class="num">Сегодня</span>Собираете дверь и оставляете телефон. Предоплата не нужна.</li><li><span class="num">День 2</span>Мастер измеряет проём и подтверждает цену.</li><li><span class="num">День 3–12</span>Изготавливаем и красим. Статус виден на сайте.</li><li><span class="num">День 14</span>Ставим новую дверь и увозим старую.</li></ol></div></section>
+<section class="band call"><div class="w"><h2>Узнайте цену своей двери за минуту</h2><a class="btn" href="#build">Открыть конструктор</a></div></section>
+</div>
+<div class="view band" id="models" hidden><div class="w"><h1>Модели дверей</h1><p class="lead">Цена указана за проём 96 × 205 см с одним замком.</p><div class="fil" id="fil" role="group" aria-label="Назначение"></div><div class="grid" id="g2"></div></div></div>
+<div class="view" id="build" hidden><div class="build"><div class="stage"><canvas id="c2" aria-label="Ваша дверь, её можно повернуть"></canvas><span class="dims" id="dims"></span><div class="row"><button class="btn" type="button" id="swing">Открыть</button></div></div>
+<div class="panel"><h1>Соберите дверь</h1>
+<fieldset><legend>Модель</legend><div class="six" id="oStyle"></div></fieldset>
+<fieldset><legend>Цвет</legend><div class="opts" id="oColor"></div></fieldset>
+<fieldset><legend>Размер проёма</legend><label class="rl" for="rw"><span>Ширина</span><b id="vw"></b></label><input type="range" id="rw" min="80" max="120" step="1"><label class="rl" for="rh"><span>Высота</span><b id="vh"></b></label><input type="range" id="rh" min="190" max="230" step="1"></fieldset>
+<fieldset><legend>Ручка</legend><div class="opts" id="oHandle"></div></fieldset>
+<fieldset><legend>Фурнитура</legend><div class="opts" id="oFin"></div></fieldset>
+<fieldset><legend>Петли</legend><div class="opts" id="oSide"></div></fieldset>
+<fieldset><legend>Замки</legend><div class="opts" id="oLock"></div></fieldset>
+<fieldset><legend>Утепление</legend><div class="opts" id="oWarm"></div></fieldset>
+<div class="bill" id="bill" aria-live="polite"></div>
+<form class="f" id="form" novalidate><h2 style="font-size:26px;margin-top:20px">Записаться на замер</h2><label for="fn">Имя<input id="fn" autocomplete="name" maxlength="40"></label><label for="fp">Телефон<input id="fp" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 7__ ___ __ __"></label><label for="fd">День замера<select id="fd"></select></label><p class="err" id="err" role="alert"></p><button class="btn" type="submit">Отправить заявку</button><p class="note">Это демо: заявка сохранится только в вашем браузере и появится в кабинете владельца.</p></form></div></div></div>
+<div class="view band" id="order" hidden><div class="w" id="ordBox"></div></div>
+<div class="view band" id="cabinet" hidden><div class="w"><h1>Кабинет владельца</h1><p class="lead">Измените статус, и клиент увидит его на странице заявки. Измените цену, и она обновится на всём сайте.</p><div class="kpi" id="kpi"></div><div class="cab"><div id="reqs"></div><div class="set"><h3>Цены моделей, ₸</h3><div id="prices"></div><button class="btn alt" type="button" id="reset" style="margin-top:18px;width:100%">Вернуть исходные данные</button></div></div></div></div>
+</main>
+<footer><div class="w"><p>Босаға, вымышленная мастерская входных дверей</p><p>Сайт и конструктор: студия CIDZO</p></div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script><script src="door3d.js"></script><script src="app.js"></script></body></html>
