@@ -421,3 +421,6 @@ body:has(#dock) .fine{padding-bottom:100px}
 body:has(#dock) #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
 #products .product:nth-child(n+5){content-visibility:auto;contain-intrinsic-size:auto 360px}
 @media(max-width:620px){#products .product:nth-child(n+5){contain-intrinsic-size:auto 258px}}
+
+footer{content-visibility:auto;contain-intrinsic-size:auto 244px}
+@media(max-width:620px){footer{contain-intrinsic-size:auto 390px}}
