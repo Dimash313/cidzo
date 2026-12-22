@@ -58,7 +58,8 @@ main{min-height:60vh;overflow-wrap:anywhere}
 .lines>div{border-top:1px solid var(--line);padding:14px 0;gap:4px}
 .lines .row{align-items:baseline}
 .row>b:last-child{white-space:nowrap}
-.lines .row>b:first-child{white-space:normal}
+.lines .row>b:first-child{white-space:normal;overflow-wrap:anywhere}
+.lines .row>b+b{flex:none}
 .status{padding:6px 12px;font-size:13px;font-weight:700;border-radius:30px;background:#ffe8a9;color:#633107}
 .s1{background:#fbe4cb;color:#8f3109}
 .s2,.s4{color:#1d613a;background:#dcf6e2}
