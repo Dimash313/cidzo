@@ -31,7 +31,8 @@ const J = (() => {
  const flow=m=>['Новый','Принят','Готовится','Готов',...(m===0?['В пути']:[]),'Выдан']
  const status=o=>o.stage===-1?'Отменён':flow(o.mode)[o.stage]
  const finished=o=>o.stage<0||o.stage===flow(o.mode).length-1
- const money=v=>new Intl.NumberFormat('ru-RU').format(v)+' ₸'
+ const currency=new Intl.NumberFormat('ru-RU')
+ const money=v=>currency.format(v)+' ₸'
  const list=s=>s.split(',').map(a=>a.trim()).filter(Boolean)
  const sides=[['Фри',0],['Дольки',100]]
  const drinks=[['Кола',0],['Цитрус и мята',300],['Клубничный лимонад',400]]
