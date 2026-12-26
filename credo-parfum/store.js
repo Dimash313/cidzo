@@ -104,10 +104,21 @@ function cost(v){
  const p=byId(v.id);if(!p||p.hidden)return 0
  return (v.mode==='r'?fixed(p).find(s=>s[0]===v.ml)?.[1]:v.mode==='b'?p.bottles&&p.ml===v.ml&&p.bottle:p.custom&&v.ml>=1&&v.ml<=30&&(fixed(p).find(s=>s[0]===v.ml)?.[1]||v.ml*p.unit))||0
 }
-const lowest=p=>Math.min(...[...fixed(p).map(s=>s[1]),p.custom?p.unit:0,p.bottles?p.bottle:0].filter(Boolean))
+function minOffer(p,style='all'){
+ let opts=style==='b'?[]:fixed(p)
+ if(style!=='b'&&p.custom)opts.push([1,cost({id:p.id,mode:'m',ml:1})])
+ if(style!=='r'&&p.bottles)opts.push([p.ml,p.bottle])
+ return opts.sort((a,b)=>a[1]-b[1]||b[0]-a[0])[0]
+}
+const lowest=p=>minOffer(p)[1]
+function amount(p,style='all'){
+ let [ml,price]=minOffer(p,style)
+ return money(price)+'<small class="unit"> / '+ml+' мл</small>'
+}
 const modeNames={r:'Распив',m:'Свой объём',b:'Флакон'}
 const label=v=>modeNames[v.mode]+' · '+v.ml+' мл'
 let bag=read('list',[]), kit=read('kit',[]), person={},answers=[],pick,qty=1;
+trim()
 let family=-1,form='all',sort='',term='',ceiling='',last='catalog'
 function trim(){
  bag=bag.filter(i=>i.set?i.set.every(cost):cost(i))
@@ -125,23 +136,23 @@ function add(v,n=1){
  if(f)f.qty=Math.min(99,f.qty+n);else bag.push({...v,qty:n})
  writeBag();showCart()
 }
-$('#bar').innerHTML=`<div class="topbar row between"><span class="row">${icon('pin',14)} Актау</span><span>Доставка по Казахстану</span><span>Демо <span class="desktop">· тестовые цены</span></span></div>`
-$('header').innerHTML=`<div class="row mobile">${ib('menu','Меню','menu')}${ib('search','Поиск по каталогу','search')}</div><a href="#home" aria-label="CREDO PARFUM · главная">${mark}</a><nav>${links}</nav><div class="row">${ib('search','Поиск по каталогу','search','desktop')}<a href="#saved" class="ib" aria-label="Избранное">${icon('heart')}${counter('saved',0)}</a><button class="ib" data-act="bag" aria-label="Корзина">${icon('cart')}${counter('bag',0)}</button></div>`
-$('footer').innerHTML=`<div class="row between"><a href="#home">${mark}</a><nav>${links}</nav><a class="plain" href="#stores">Магазины ${icon('up',16)}</a></div><div class="footnote">Демонстрационная витрина CIDZO. Ароматы, иллюстрации, наличие и цены приведены для примера. Оплата не принимается.</div>`
+if(!$('#bar').firstElementChild)$('#bar').innerHTML=`<div class="topbar row between"><span class="row">${icon('pin',14)} Актау</span><span>Доставка по Казахстану</span><span>Демо <span class="desktop">· тестовые цены</span></span></div>`
+if(!$('header').firstElementChild)$('header').innerHTML=`<div class="row mobile">${ib('menu','Меню','menu')}${ib('search','Поиск по каталогу','search')}</div><a href="#home" title="На главную">${mark}</a><nav>${links}</nav><div class="row">${ib('search','Поиск по каталогу','search','desktop')}<a href="#saved" class="ib" aria-label="Избранное">${icon('heart')}${counter('saved',0)}</a><button class="ib" data-act="bag" aria-label="Корзина">${icon('cart')}${counter('bag',0)}</button></div>`
+if(!$('footer').firstElementChild)$('footer').innerHTML=`<div class="row between"><a href="#home">${mark}</a><nav>${links}</nav><a class="plain" href="#stores">Магазины ${icon('up',16)}</a></div><div class="footnote">Демонстрационная витрина CIDZO. Ароматы, иллюстрации, наличие и цены приведены для примера. Оплата не принимается.</div>`
 const home=()=>`<section class="hero">
-<div class="heroart"><img src="assets/main.webp" alt="Флакон Credo с бордовым георгином" fetchpriority="high"></div>
+<div class="heroart"><img src="assets/main.webp" srcset="assets/phone.webp 990w, assets/main.webp 1672w" sizes="(max-width:650px) 110vw, 100vw" width="1672" height="941" alt="Флакон Credo с бордовым георгином" fetchpriority="high"></div>
 <div class="heroInfo"><div class="kicker">Нишевая и люксовая парфюмерия</div><h1>Ваш аромат,<br><em>ваша история</em></h1><p>Выберите целый флакон или попробуйте<br class="desktop"> несколько ароматов на распив.</p>
 <div class="row"><a href="#catalog" class="primary">В каталог ${icon('next',20)}</a><a href="#quiz" class="plain">${icon('spark',18)} Подобрать аромат</a></div></div></section>
 <section class="section sell"><div class="row between"><h2>Коллекция</h2><a class="plain" href="#catalog">Все ароматы ${icon('next',18)}</a></div>
 <div class="products">${cards(stock().slice(0,4))}</div></section>
-<section class="gift"><img loading="lazy" width="1254" height="1254" src="assets/box.webp" alt="Набор из трёх пробников в подарочной коробке"><div><div class="kicker">Комбо-бокс</div><h2>Три аромата <em>в одном наборе</em></h2><p>Для первого знакомства или в подарок. Выберите три аромата и объём каждого.</p><a href="#box" class="primary">Собрать бокс ${icon('gift')}</a></div></section>
+<section class="gift"><img loading="lazy" fetchpriority="low" width="1254" height="1254" src="assets/box.webp" alt="Набор из трёх пробников в подарочной коробке"><div><div class="kicker">Комбо-бокс</div><h2>Три аромата <em>в одном наборе</em></h2><p>Для первого знакомства или в подарок. Выберите три аромата и объём каждого.</p><a href="#box" class="primary">Собрать бокс ${icon('gift')}</a></div></section>
 <section class="section duo topics"><div><div class="kicker">Помощь с выбором</div><h2>Об ароматах</h2></div><div>${faq([['Что такое распив?','Парфюм из большого флакона отливают в небольшой атомайзер. Так можно познакомиться с ароматом или взять его с собой в поездку.'],['Как выбрать объём?','Для первого знакомства можно начать с 2–3 мл. В карточке есть готовые объёмы и возможность выбрать свой, если она доступна для аромата.'],['Как оформить заказ?','Соберите корзину, выберите получение и проверьте текст. В демоверсии вы сами выбираете чат WhatsApp. Магазин не получает ничего автоматически.']])}</div></section>`
 function cards(items,box=false){
  if(!items.length)return '<p class="nores">Ничего не нашлось. Попробуйте изменить условия поиска.</p>'
  return items.map(p=>`<article class="card"><a href="#scent/${p.id}">${art(p)}<div class="cardNotes">${safe(p.notes.split(',').slice(0,2).join(' · '))}</div><h3>${safe(p.name)}</h3></a>
- ${heart(p)}<div class="row between price"><b>от ${money(lowest(p))}</b>${box?`<button class="ib" data-act="kitpick:${p.id}" aria-label="Добавить ${safe(p.name)} в бокс">${icon('plus')}</button>`:ib('quick:'+p.id,'Выбрать объём '+p.name,'plus')}</div></article>`).join('')
+ ${heart(p)}<div class="row between price"><b>${amount(p,box?'r':'all')}</b>${box?`<button class="ib" data-act="kitpick:${p.id}" aria-label="Добавить ${safe(p.name)} в бокс">${icon('plus')}</button>`:ib('quick:'+p.id,'Выбрать объём '+p.name,'plus')}</div></article>`).join('')
 }
-function matchPrice(p){return form==='b'?p.bottle:form==='r'?Math.min(...[...fixed(p).map(t=>t[1]),p.custom?p.unit:0].filter(Boolean)):lowest(p)}
+function matchPrice(p){return minOffer(p,form)[1]}
 function matching(){
  let res=stock().filter(p=>(family===-1||p.k===family)&&(form==='all'||(form==='r'?normal(p):p.bottles))&&(!ceiling||matchPrice(p)<=+ceiling)&&term.toLowerCase().trim().split(/\s+/).every(t=>[p.name,kinds[p.k],p.notes,p.desc].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').includes(t.normalize('NFD').replace(/[\u0300-\u036f]/g,''))))
  if(sort)res.sort((a,b)=>(sort==='low'?1:-1)*(matchPrice(a)-matchPrice(b)))
@@ -149,7 +160,7 @@ function matching(){
 }
 function listview(){
  let res=matching();$('#catalog-grid').innerHTML=cards(res)
- if(form!=='all')$$('#catalog-grid article').forEach((a,i)=>a.querySelector('b').textContent=(form==='b'?'':'от ')+money(matchPrice(res[i])))
+ if(form!=='all')$$('#catalog-grid article').forEach((a,i)=>a.querySelector('b').innerHTML=amount(res[i],form))
  $('#found').textContent=res.length
 }
 const reset=()=>{family=-1;term='';sort='';form='all';ceiling=''}
@@ -203,7 +214,7 @@ function quiz(top){
  let max=[5000,15000,40000,Infinity][answers[2]],families=[[1],[0],[2,3],[4,3]][answers[0]],mood=['На каждый день','Вечер',''][answers[1]]
  const score=p=>Number(families.includes(p.k))*5+Number(p.mood===mood)*2
  let matches=stock().filter(p=>lowest(p)<=max).sort((a,b)=>score(b)-score(a)).slice(0,3)
- h=`<h1>Ваши ароматы</h1><p class="sub spaced">${answers.map((v,j)=>q[j][1][v]).join(' · ')}. Указана цена за минимальный доступный объём.</p><div class="products">${cards(matches)}</div><button class="secondary spaced" data-act="redo">Подобрать заново</button>`
+ h=`<h1>Ваши ароматы</h1><p class="sub spaced">${answers.map((v,j)=>q[j][1][v]).join(' · ')}. На карточках указаны объёмы и самые доступные цены.</p><div class="products">${cards(matches)}</div><button class="secondary spaced" data-act="redo">Подобрать заново</button>`
  }
  update('<section class="section">'+h+'</section>','Подбор аромата',top)
 }

@@ -95,12 +95,12 @@ const labels=['Ширина, см|Высота, см','Ширина, см|Дли
 const extras=[['Автоматика','Калитка','Навес','Монтаж'],['Подсветка','Водосток','Боковая стенка','Монтаж'],['Сохранить живой край','Прямая кромка','Пропитка маслом','Доставка']]
 const styles=[['Откатные','Распашные','Нужен совет'],['Прямой','Арочный','Нужен совет'],['Обеденный','Журнальный','По эскизу']]
 const fullname=p=>kinds[p.k].slice(0,-(p.k===0?0:1)||undefined)+' «'+p.name+'»'
-$('#bar').innerHTML=`<div class="topbar row between"><span class="row">${icon('pin',14)}${locationText}</span><span>ДЕМО <span class="desktop"> / CIDZO</span></span></div>`
-$('header').innerHTML=`<a href="#home" aria-label="GRIZZLY EMPIRE · главная">${mark}</a><nav>${links}</nav><div class="row">
+if(!$('#bar').firstElementChild)$('#bar').innerHTML=`<div class="topbar row between"><span class="row">${icon('pin',14)}${locationText}</span><span>ДЕМО <span class="desktop"> / CIDZO</span></span></div>`
+if(!$('header').firstElementChild)$('header').innerHTML=`<a href="#home" title="На главную">${mark}</a><nav>${links}</nav><div class="row">
 <a class="ib" href="#saved" aria-label="Избранное">${icon('heart')}${counter('saved',0)}</a>
 <a href="#order" class="ib" aria-label="Моя заявка">${icon('bag')}${counter('bag',0)}</a>
 <button class="primary desktop" data-act="new">Заявка на расчёт ${icon('up',17)}</button>${ib('menu','Меню','menu','mobile')}</div>`
-$('footer').innerHTML=`<div class="row between"><a href="#home">${mark}</a><nav>${links}</nav><button class="primary" data-act="new">Обсудить проект ${icon('up',18)}</button></div><div class="footnote">Концепция сайта от CIDZO · Все изображения и размеры иллюстративные. Это не фотографии работ мастерской. Заявка остаётся у вас до выбора чата.</div>`
+if(!$('footer').firstElementChild)$('footer').innerHTML=`<div class="row between"><a href="#home">${mark}</a><nav>${links}</nav><button class="primary" data-act="new">Обсудить проект ${icon('up',18)}</button></div><div class="footnote">Концепция сайта от CIDZO · Все изображения и размеры иллюстративные. Это не фотографии работ мастерской. Заявка остаётся у вас до выбора чата.</div>`
 function card(p){return `<article class="card"><a href="#project/${p.id}">${art(p)}<div class="meta">${kinds[p.k]} <span>/</span> ${safe(p.size)}</div><div class="row between"><h3>${safe(p.name)}</h3>${icon('up',26)}</div></a>${heart(p)}</article>`}
 const gallery=(rows)=>rows.length?rows.map(card).join(''):empty('Пока нет проектов.','portfolio','Все проекты');
 function browse(){

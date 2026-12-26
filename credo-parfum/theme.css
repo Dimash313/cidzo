@@ -80,3 +80,5 @@ button:disabled{cursor:not-allowed;opacity:.55}.cartrow.compact .art{width:92px}
 }
 @media(max-width:365px){header .ib{width:32px}.heroInfo .primary{padding-inline:12px;gap:7px}.heroInfo>.row{gap:11px}.price .ib{width:31px}.price b{font-size:11px}.card h3{font-size:22px}.slot{gap:5px}}
 
+
+.price .unit{font:500 12px Man,Arial,sans-serif;color:var(--sub);white-space:nowrap}.price b{line-height:1.35}@media(max-width:480px){.price .unit{font-size:11px}.price b{display:flex;align-items:baseline;gap:3px;flex-wrap:wrap;font-size:13px}}
