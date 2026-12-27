@@ -1,0 +1,9 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<circle cx="32" cy="32" r="31" fill="#096044"/>
+<g transform="rotate(-14 32 32)" stroke-linejoin="round" stroke="#712011" stroke-width="1.5">
+<path fill="#ffdf64" d="M10 18Q32 3 54 18L34 55q-2 4-4 0Z"/>
+<path fill="#ee8c2d" d="M9 15Q31 0 55 15c4 2 0 11-4 8q-19-12-38 0c-5 3-8-5-4-8Z"/>
+<path fill="none" stroke="#ffdda2" stroke-linecap="round" stroke-width="3" d="M13 17q15-10 28-6"/>
+<g fill="#ea3824"><circle cx="24" cy="26" r="5"/><circle cx="40" cy="25" r="5"/><circle cx="32" cy="39" r="5"/></g>
+<path stroke="#157344" stroke-width="3" d="m31 21 2-2m3 14 3-1m-14 2-1-2"/>
+</g></svg>
