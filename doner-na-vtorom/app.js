@@ -1,14 +1,15 @@
 
 
 
+
 const $=s=>document.querySelector(s),root=$('#root'),m=$('#modal'),key='rdn-direct-1',money=n=>n.toLocaleString('ru-RU')+' ₸',esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const read=()=>JSON.parse(localStorage.getItem(key)||'null')||{cart:[],orders:[],ed:{},stock:[40,25,14,10,40,20],wait:20}
 let db=read(),cat=0,slide=0,mode=0,kz=localStorage.lang==='kk',search='',last,checkoutData={},tab=0,filter='',timer
 const page=document.body.dataset.page
-const targets={'go()':'menu','group()':'group','contacts()':'contacts','historyList()':'orders','cart()':'cart'}
+const targets={'start()':'index','go()':'menu','group()':'group','contacts()':'contacts','historyList()':'orders','cart()':'cart'}
 function navLink(t,fn,cl=''){
  const target=targets[fn]
- return `<a class="${cl}" href="${target}.html" ${page===target?'aria-current="page"':''}>${t}</a>`
+ return `<a class="${cl}" href="${target==='index'?'./':target+'.html'}" ${page===target?'aria-current="page"':''}>${t}</a>`
 }
 function remember(){sessionStorage.setItem('rdn-form',JSON.stringify({mode,checkoutData,people,limit}))}
 function restore(){
@@ -25,7 +26,7 @@ const estimate=rows=>rows.some(r=>r.i===24)?T('Предварительно · �
 
 function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{db=read();toast('Нет места для сохранения. Выберите меньшее фото.');return false}}
 function toast(t){let a=$('#toast');(m.open?m:document.body).append(a);a.textContent=t;clearTimeout(timer);timer=setTimeout(()=>a.textContent='',2500)}
-const icons={pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13 M15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0',bag:'M4 7h16l1 14H3L4 7 M8 10V6a4 4 0 0 1 8 0v4',plus:'M12 5v14M5 12h14',x:'M5 5l14 14M5 19L19 5',right:'M4 12h16M13 5l7 7-7 7',left:'M20 12H4M11 5l-7 7 7 7',search:'M17 17l5 5M19 11a8 8 0 1 0-16 0 8 8 0 0 0 16 0',team:'M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-2a8 5 0 0 1 16 0v2M18 4q6 4 0 7M20 15q3 1 2 6',tune:'M3 7h7m4 0h7M3 17h11m4 0h3M14 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',menu:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',fire:'M13 2C14 9 3 10 5 17c1 6 13 7 14-1 1-4-1-7-2-8l-2 4c1-5-1-8-2-10Z',heart:'M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5z'}
+const icons={home:'M3 10L12 3L21 10V21H15V14H9V21H3Z',phone:'M5 3H9L11 8L8 11Q10 15 14 16L17 13L22 16L21 20Q20 23 14 20Q5 16 3 7Q2 3 5 3Z',edit:'M4 16L16 4L20 8L8 20H4Z M13 7L17 11',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13 M15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0',bag:'M4 7h16l1 14H3L4 7 M8 10V6a4 4 0 0 1 8 0v4',plus:'M12 5v14M5 12h14',x:'M5 5l14 14M5 19L19 5',right:'M4 12h16M13 5l7 7-7 7',left:'M20 12H4M11 5l-7 7 7 7',search:'M17 17l5 5M19 11a8 8 0 1 0-16 0 8 8 0 0 0 16 0',team:'M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-2a8 5 0 0 1 16 0v2M18 4q6 4 0 7M20 15q3 1 2 6',tune:'M3 7h7m4 0h7M3 17h11m4 0h3M14 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',menu:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',fire:'M13 2C14 9 3 10 5 17c1 6 13 7 14-1 1-4-1-7-2-8l-2 4c1-5-1-8-2-10Z',heart:'M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5z'}
 const ic=k=>`<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="${icons[k]}"/></svg>`
 const b=(t,fn,cl='btn')=>targets[fn]&&!(page==='cart'&&fn==='cart()'&&m.open)?navLink(t,fn,cl):`<button type="button" class="${cl}" onclick="${fn}">${t}</button>`,icon=(k,fn,label,cl='')=>`<button class="icon ${cl}" type="button" aria-label="${label}" onclick="${fn}">${ic(k)}</button>`
 const chips=(ls,s,fn,small=true)=>`<div class="tabs ${small?'sm':''}">${ls.map((l,i)=>b(l,fn+'('+i+')',i===s?'on':'')).join('')}</div>`
@@ -38,25 +39,25 @@ const title=t=>`<h2>${t}</h2>`,sheet=(t,s,keep=false)=>pop(`<div class="inside s
 const sum=(a,fn)=>a.reduce((s,v)=>s+fn(v),0),unit=r=>price(r.i)+sum(r.extra||[],price),total=(a=db.cart)=>sum(a,r=>unit(r)*r.q),count=()=>sum(db.cart,r=>r.q)
 const logo=()=>`<a class="logo" href="./" onclick="window.scrollTo(0,0)"><img src="mark.svg" alt="">Донер<br>на втором</a>`
 const menuName=()=>T('Меню','Мәзір'),bagName=()=>T('Корзина','Себет')
-function badges(){document.querySelectorAll('.badge').forEach(x=>x.textContent=count()?' · '+count():'');if($('#float')){$('#float').innerHTML=ic('bag')+' '+bagName()+' · '+money(total());$('#float').hidden=!count();$('#float').classList.toggle('hide',!count())}}
+function badges(){document.querySelectorAll('.badge').forEach(x=>x.textContent=count()?(x.closest('nav')?'':' · ')+count():'');if($('#float')){$('#float').innerHTML=ic('bag')+' '+bagName()+' · '+money(total());$('#float').hidden=!count();$('#float').classList.toggle('hide',!count())}}
 function home(){document.documentElement.lang=kz?'kk':'ru';
 let content=''
 if(page==='index'){
  content=`<section class="hero"></section><section id="menu"><div class="row menu">${title(T('Из меню','Мәзірден'))}${navLink(T('Всё меню','Толық мәзір')+ic('right'),'go()','btn gold')}</div><em id="desk"></em><p class="photo-note">${T('Часть изображений создана с помощью ИИ. Внешний вид и подача блюд могут отличаться.','Кейбір суреттер жасанды интеллект арқылы жасалған. Тағамның көрінісі мен ұсынылуы өзгеше болуы мүмкін.')}</p><div id="items" class="grid"></div></section>`
 }else if(page==='menu'){
- content=`<section id="menu"><div class="row menu">${title(menuName())}<div class="flex">${b(ic('team')+T('На компанию','Достарға'),'group()','btn desktop')+icon('heart','category(7)','Избранное')+icon('search','toggleSearch()','Поиск')}</div></div><input id="search" class="hide" type="search" placeholder="${T('Найти блюдо','Тағам іздеу')}" oninput="search=this.value;cards()"><div class="row news"><button onclick="specials()">${T('Дуэт · Ножки и сырные палочки','Дуэт · Тауық пен ірімшік')} ↗</button><em id="desk"></em></div><p class="photo-note">${T('Часть изображений создана с помощью ИИ. Внешний вид и подача блюд могут отличаться.','Кейбір суреттер жасанды интеллект арқылы жасалған. Тағамның көрінісі мен ұсынылуы өзгеше болуы мүмкін.')}</p><div id="cats"></div><div id="items" class="grid"></div></section>`
+ content=`<section id="menu"><div class="row menu">${title(menuName())}<div class="flex">${b(ic('team')+T('На компанию','Достарға'),'group()','btn desktop')+icon('heart','category(7)','Избранное')}</div></div><div class="lookup">${ic("search")}<input id="search" aria-label="${T('Найти блюдо','Тағам іздеу')}" type="search" placeholder="${T('Найти блюдо','Тағам іздеу')}" oninput="search=this.value;cards()"></div><div class="row news"><button onclick="specials()">${T('Дуэт · Ножки и сырные палочки','Дуэт · Тауық пен ірімшік')} ↗</button><em id="desk"></em></div><p class="photo-note">${T('Часть изображений создана с помощью ИИ. Внешний вид и подача блюд могут отличаться.','Кейбір суреттер жасанды интеллект арқылы жасалған. Тағамның көрінісі мен ұсынылуы өзгеше болуы мүмкін.')}</p><div id="cats"></div><div id="items" class="grid"></div></section>`
 }else{
- const photo={group:'trio',orders:'duet-set',contacts:'grill',cart:'chef2'}[page]
- content=`<main class="page-grid"><aside style="background-image:url(a/${photo}.webp)"><a href="./">← ${T('Главная','Басты бет')}</a></aside><section class="stack" id="view"></section></main>`
+
+ content=`<main id="view"></main>`
 }
 
-root.innerHTML=`<div class="wrap"><header>${logo()}<div class="links">${b(menuName(),'go()','')+b(T('На компанию','Достарға'),'group()','')+b(T('Мои заказы','Тапсырыстарым'),'historyList()','')+b(T('Контакты','Байланыс'),'contacts()','')}</div>
+root.innerHTML=`<div class="wrap"><header>${logo()}<div class="links">${navLink(T('Главная','Басты'),'start()')}${b(menuName(),'go()','')+b(T('На компанию','Достарға'),'group()','')+b(T('Мои заказы','Тапсырыстарым'),'historyList()','')+b(T('Контакты','Байланыс'),'contacts()','')}</div>
 ${b(ic('pin')+T('Рудный','Рудный')+', '+T('Корчагина, 150','Корчагин, 150'),'contacts()','address flex')}
 <div class="flex">${b(kz?'RU':'ҚАЗ','toggleLang()','btn')+b(ic('bag')+bagName()+'<span class="badge"></span>','cart()','btn gold')}</div></header>
 ${content}
 
-<footer class="stack"><div class="row">${logo()}${b(T('Как нас найти','Мекенжай'),'contacts()')}<a class="btn" href="admin.html">${T('Панель сотрудников','Қызметкерлерге')} ${ic('right')}</a></div><small>${T('Демо CIDZO • Иллюстрации условные. Часть изображений создана с помощью ИИ. Заказы тестовые, без оплаты и отправки в заведение.','CIDZO демосы • Суреттер үлгі ретінде берілген. Кейбір суреттер жасанды интеллект арқылы жасалған. Тапсырыс жіберілмейді, төлем алынбайды.')}</small></footer></div>
-<nav>${[['menu',menuName(),'go()'],['team',T('Компания','Достар'),'group()'],['clock',T('Заказы','Тапсырыс'),'historyList()'],['pin',T('Адрес','Мекенжай'),'contacts()'],['bag','<span>'+bagName()+'<span class="badge"></span></span>','cart()']].map(([i,t,f])=>b(ic(i)+t,f,'')).join('')}</nav>${page==='cart'?'':navLink('','cart()','btn gold float').replace('<a ','<a id="float" ')}`
+<footer class="stack"><div class="footlinks">${navLink(ic('home')+T('Главная','Басты'),'start()')}${navLink(menuName(),'go()')}${navLink(T('На компанию','Достарға'),'group()')}${navLink(T('Мои заказы','Тапсырыстарым'),'historyList()')}</div><div class="row">${logo()}${b(T('Как нас найти','Мекенжай'),'contacts()')}<a class="btn" href="admin.html">${T('Панель сотрудников','Қызметкерлерге')} ${ic('right')}</a></div><small>${T('Демо CIDZO • Иллюстрации условные. Часть изображений создана с помощью ИИ. Заказы тестовые, без оплаты и отправки в заведение.','CIDZO демосы • Суреттер үлгі ретінде берілген. Кейбір суреттер жасанды интеллект арқылы жасалған. Тапсырыс жіберілмейді, төлем алынбайды.')}</small></footer></div>
+<nav aria-label="${T('Навигация','Навигация')}">${[['home',T('Главная','Басты'),'start()'],['menu',menuName(),'go()'],['team',T('Вместе','Достар'),'group()'],['clock',T('Заказы','Тапсырыс'),'historyList()'],['bag',bagName()+'<span class="badge"></span>','cart()']].map(([i,t,f])=>b(ic(i)+t,f,'')).join('')}</nav>${page==='cart'?'':navLink('','cart()','btn gold float').replace('<a ','<a id="float" ')}`
 if(page==='index'){banner(slide);cards()}
 else if(page==='menu')category(cat)
 else ({contacts,group,orders:historyList,cart})[page]()
@@ -78,7 +79,7 @@ function imageOf(i,c=''){return pic(i)?`<img class="${c}" src="${pic(i)}" alt="$
 function go(){location.href='menu.html'}
 function renderPage(t,s){
  const v=$('#view')
- v.innerHTML=`<div class="eyebrow">Рудный · Демо</div>${title(t)}${s}`
+ v.innerHTML=`<div class="pageTitle"><h2>${t}</h2>${page==='cart'&&count()?navLink(ic('plus')+menuName(),'go()','more'):''}</div>${s}`
 }
 const fav=i=>!!db.likes?.includes(i)
 function category(i){cat=i;search='';$('#search').value='';$('#cats').innerHTML=chips([T('Всё меню','Барлығы'),T('Донеры','Донерлер'),T('Сеты','Сеттер'),T('Рыба','Балық'),T('Курица и закуски','Тауық пен тіскебасар'),T('Соусы и добавки','Тұздықтар мен қоспалар'),T('Напитки','Сусындар'),T('Избранное','Таңдаулылар')],cat,'category',false);let t=$('#cats .tabs');t.scrollLeft=Math.max(0,t.children[cat].offsetLeft-innerWidth*.45);cards()}
@@ -87,7 +88,13 @@ function cards(){if(!$('#items'))return;let order=page==='index'?ids().filter(av
 $('#items').innerHTML=[...new Set(order)].filter(i=>(!cat||(cat===7?fav(i):item(i).cat===cat))&&found(i,search)).map(i=>{
 let a=item(i),tag=!available(i)?T('Стоп','Жоқ'):price(i)<a.p?T('Акция','Акция'):i===0?T('Хит','Хит'):i===11?T('Новинка','Жаңа'):i===28?T('Дуэт','Дуэт'):''
 return `<article class="card ${available(i)?'':'sold'}" onclick="build(${i})"><button aria-label="${name(i)}">${imageOf(i)}</button>${tag?`<span class="tag ${i===0?'hit':''}">${tag}</span>`:''}<div class="pad"><h3>${name(i)}</h3>${price(i)<a.p?'<small><s>'+money(a.p)+'</s> '+T('до ','дейін ')+new Date(a.until).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+'</small>':''}<div class="row"><span class="price">${money(price(i))}${a.test?'<small>*</small>':''}</span>${!available(i)?'<small>'+T('Нет','Жоқ')+'</small>':icon('plus','event.stopPropagation();build('+i+')','Выбрать '+name(i),'gold')}</div></div></article>`}).join('')||`<p>${T('Не нашли','Табылмады')}</p>${b(menuName(),'category(0)')}`}
-function contacts(){renderPage(T('Контакты','Байланыс'),`<p>${T('Рудный, ул. Павла Корчагина, 150 · у магазина «Заман»','Рудный, Павел Корчагин көшесі, 150 · «Заман» дүкенінің жанында')}</p><p>${T('11:00–21:00 · Часы работы уточняются','Instagram бойынша 11:00–21:00. Жұмыс уақытын нақтылаңыз.')}</p><a href="tel:+77753969875">+7 775 396 98 75</a><a class="btn gold" target="_blank" rel="noopener" href="https://yandex.kz/maps/org/ekinshide_doner/117704825924/">${ic('pin')} ${T('Открыть карту','Карта')}</a><a class="btn" href="https://www.instagram.com/doner_na_vtorom_rdn/" target="_blank" rel="noopener">Instagram</a>`)}
+function contacts(){renderPage(T('Контакты','Байланыс'),`<div class="contactLayout">
+<div class="scene addressPic"><span>${ic('pin')} Рудный</span><h2>${T('Корчагина, 150','Корчагин, 150')}</h2></div>
+<div class="stack"><div class="panel info">
+<div>${ic('pin')}<div><small>${T('Как нас найти','Мекенжай')}</small><strong>${T('ул. Павла Корчагина, 150','Павел Корчагин көшесі, 150')}</strong><small>${T('У магазина «Заман»','«Заман» дүкенінің жанында')}</small></div></div>
+<div>${ic('clock')}<div><small>${T('Часы работы','Жұмыс уақыты')}</small><strong>11:00 – 21:00</strong><small>${T('Уточните перед поездкой','Келер алдында нақтылаңыз')}</small></div></div>
+<a href="tel:+77753969875">${ic('phone')}<div><small>${T('Позвонить','Қоңырау шалу')}</small><strong>+7 775 396 98 75</strong></div>${ic('right')}</a></div>
+<a class="btn gold" target="_blank" rel="noopener" href="https://yandex.kz/maps/org/ekinshide_doner/117704825924/">${ic('pin')} ${T('Открыть карту','Картаны ашу')}</a><a class="btn" href="https://www.instagram.com/doner_na_vtorom_rdn/" target="_blank" rel="noopener">Instagram ↗</a></div></div>`)}
 
 let draft
 const mainIds=[0,1,4,11],base=i=>i===2?0:i,opts=()=>T(['По рецепту','Без соуса'],['Рецепт бойынша','Тұздықсыз']),veg=()=>T(['Лук','Огурцы','Помидоры','Морковь','Капуста','Фри'],['Пияз','Қияр','Қызанақ','Сәбіз','Қырыққабат','Фри'])
@@ -122,7 +129,11 @@ pop(`<div class="visual"> ${imageOf(i,'wide')}${custom?composition(u,r):''}</div
 <label>${T("Для кого","Кімге")}<input maxlength="26" placeholder="${T('Для кого? Необязательно','Кімге? Міндетті емес')}" value="${esc(r.who)}" oninput="draft.who=this.value"></label><div class="row dock">${counter(r.q,'change(')}${available(i)?b(ic('bag')+money(unit(r)*r.q),'applyDish()','btn gold grow'):'<p>'+T('Закончилось','Таусылды')+'</p>'}</div></div>`,keep)}
 function add(rows){if(!rows.length||rows.some(r=>![r.i,...r.extra||[]].every(available)))return toast(T('Проверьте наличие','Қолжетімділігін тексеріңіз'));db.cart.push(...structuredClone(rows));if(!save())return;closeM();badges();if(page==="cart")cart();if(page==="group"||page==="orders"){location.href="cart.html";return}toast(T('В корзине · ','Себетте · ')+money(total()))}
 let pack=[],people=4,limit=12000
-function group(){renderPage(T('На компанию','Достарға'),`<div class="row"><label>${T('Гостей','Адам саны')}<input id="people" type="number" min="1" max="30" value="${people}" oninput="suggest()"></label><label>${T('Бюджет, ₸','Бюджет, ₸')}<input id="limit" type="number" min="1" value="${limit}" oninput="suggest()"></label></div><div id="pack" class="stack"></div>`);suggest()}
+function group(){renderPage(T('На компанию','Достарға'),`<div class="planner">
+<div class="scene together"><h3>${T('Сколько вас за столом?','Дастарқанда неше адам бар?')}</h3><p>${T('Укажите общий бюджет — подберём варианты на всех.','Жалпы соманы көрсетіңіз, бәріңізге ас мәзірін ұсынамыз.')}</p></div>
+<div class="planFields"><div><label for="people">${T('Гостей','Адам саны')}</label><div class="stepper">${b('−','adjustPeople(-1)','')}<input id="people" type="number" inputmode="numeric" min="1" max="30" value="${people}" oninput="suggest()">${b('+','adjustPeople(1)','')}</div></div><label>${T('Общий бюджет, ₸','Жалпы бюджет, ₸')}<input id="limit" inputmode="numeric" type="number" min="1" value="${limit}" oninput="suggest()"></label></div></div>
+<div id="pack"></div>`);suggest()}
+function adjustPeople(d){$('#people').value=Math.min(30,Math.max(1,people+d));suggest()}
 function suggest(){people=+$('#people').value;limit=+$('#limit').value
 let seen=new Set();$('#pack').innerHTML='';pack=[]
 if(people>0&&Number.isInteger(people)&&people<=30&&limit>0)for(let pool of [null,[0,1,11,4],[11,1,5,0],[4,2,0,1],[0,0]]){
@@ -133,23 +144,25 @@ if(!pool){rows.push({i:28,q:1});left-=price(28)}else for(let j=0;j<people;j++){l
 if(pool&&sum(rows,r=>r.q)!==people)continue
 if(available(37)&&left>=people*price(37)){rows.push({i:37,q:people});left-=price(37)}else if(pool)for(let i of [19,29,26])if(available(i)&&left>=price(i)){rows.push({i,q:1});left-=price(i);break}
 let k=rows.map(r=>r.i+'-'+r.q).sort().join();if(seen.has(k))continue;seen.add(k)
-$('#pack').innerHTML+=`<div class="panel stack"><h3>${money(total(rows))} · ${money(Math.ceil(total(rows)/people))} ${T('на гостя','адамға')}</h3><p>${rows.map(r=>r.q+' × '+name(r.i)).join(', ')}</p>${b(T('Добавить набор','Сетті қосу'),'add(pack['+pack.length+'])','btn gold')}</div>`;pack.push(rows)}
+$('#pack').innerHTML+=`<article class="panel stack"><div class="row"><h3>${money(total(rows))}</h3><small>${money(Math.ceil(total(rows)/people))} ${T('на гостя','адамға')}</small></div>
+<div>${rows.map(r=>`<div class="packRow">${imageOf(r.i,'thumb')}<span>${name(r.i)}</span><strong>×${r.q}</strong></div>`).join('')}</div>
+${b(ic('bag')+T('Добавить набор','Сетті қосу'),'add(pack['+pack.length+'])','btn gold')}</article>`;pack.push(rows)}
 if(!pack.length)$('#pack').textContent=T('Укажите от 1 до 30 гостей и увеличьте бюджет.','1–30 адамды таңдап, бюджетті көбейтіңіз.')}
 function qty(i,d){if(!(db.cart[i].q+=d))db.cart.splice(i,1);save();badges();cart(true)}
 const types=()=>T(['Самовывоз','Доставка','За столом'],['Алып кету','Жеткізу','Залда'])
 function fulfil(j){mode=j;deskLabel();cart(true)}
 function cart(keep=false){if(m.open)closeM();let a=db.cart
-if(!a.length)return renderPage(bagName(),T("<p>Корзина пока пуста</p>","<p>Себет бос</p>")+b(T('Выбрать блюда','Тағам таңдау'),'go()','btn gold'))
-renderPage(bagName(),`<div>${a.map((r,j)=>`<div class="line flex">${imageOf(r.i,'thumb')}<div class="grow"><button class="editline" onclick="editRow(${j})">${name(r.i)} ✎</button><br><small>${details(r)}</small><div class="warn">${money(unit(r)*r.q)}</div></div>${counter(r.q,'qty('+j+',')}</div>`).join('')}</div>
-${chips(types(),mode,'fulfil')}
+if(!a.length)return renderPage(bagName(),emptyState('bag',T('Корзина пока пуста','Себет бос'),T('Выберите донер, закуски или напитки.','Донер, тіскебасар немесе сусын таңдаңыз.')))
+renderPage(bagName(),`<div class="checkout"><div class="panel basketList">${a.map((r,j)=>`<div class="line flex">${imageOf(r.i,'thumb')}<div class="grow"><button class="editline" onclick="editRow(${j})">${name(r.i)} ${ic("edit")}</button><br><small>${details(r)}</small><div class="warn">${money(unit(r)*r.q)}</div></div>${counter(r.q,'qty('+j+',')}</div>`).join('')}</div>
+<section class="panel stack checkoutForm"><h3>${T('Как получить заказ?','Тапсырысты қалай аласыз?')}</h3>${chips(types(),mode,'fulfil')}
 <form class="stack" onsubmit="place(event)">
-${mode?`<label>${mode===1?T('Адрес','Мекенжай'):T('Стол','Үстел')}<input required ${mode===2?'pattern="[1-9][0-9]{0,2}" inputmode="numeric"':''} maxlength="90" placeholder="${mode===1?T('Условный адрес','Үлгі мекенжай'):T('Стол №','Үстел №')}" value="${esc(checkoutData[mode])}" oninput="checkoutData[mode]=this.value"></label>`:'<p>Рудный · Корчагина, 150</p>'}
+${mode?`<label>${mode===1?T('Адрес','Мекенжай'):T('Стол','Үстел')}<input required ${mode===2?'pattern="[1-9][0-9]{0,2}" inputmode="numeric"':''} maxlength="90" placeholder="${mode===1?T('Условный адрес','Үлгі мекенжай'):T('Стол №','Үстел №')}" value="${esc(checkoutData[mode])}" oninput="checkoutData[mode]=this.value"></label>`:'<div class="pickup">'+ic('pin')+T('Рудный · Корчагина, 150','Рудный · Корчагин, 150')+'</div>'}
 <label>${T('Время','Уақыт')}<select onchange="checkoutData.when=this.value">${[T('Как можно скорее','Мүмкіндігінше тез'),'30 мин','60 мин','90 мин'].map(v=>`<option ${v===checkoutData.when?'selected':''}>${v}</option>`).join('')}</select></label>
 <label>${T("Комментарий","Ескерту")}<input maxlength="120" placeholder="${T('Комментарий кухне','Асханаға ескерту')}" value="${esc(checkoutData.note)}" oninput="checkoutData.note=this.value"></label>
-<div class="row"><b>${estimate(a)}</b><strong class="big">${money(total())}</strong></div>
-<small>${T('Демо без оплаты. Не вводите личные данные. Стоимость доставки уточняется отдельно.','Төлемсіз демо. Жеке деректерді енгізбеңіз. Жеткізу бөлек есептеледі.')}</small>
+<div class="row sumbar"><b>${estimate(a)}</b><strong class="big">${money(total())}</strong></div>
+<small>${T('Демо без оплаты. Не вводите личные данные.','Төлемсіз демо. Жеке деректерді енгізбеңіз.')} ${mode===1?T('Доставка оплачивается отдельно.','Жеткізу бөлек төленеді.'):''}</small>
 <button type="button" class="btn gold" onclick="if(this.form.reportValidity())preview()">${T('Отправить в WhatsApp','WhatsApp арқылы жіберу')}</button><small>${T('Демо · Выберите свой чат. Заведение не получит заказ автоматически.','Демо · Өз чатыңызды таңдаңыз. Тапсырыс автоматты түрде жіберілмейді.')}</small>
-<button class="btn simulate" ${db.paused?'disabled':''}>${db.paused?T('Приём приостановлен','Қабылдау тоқтатылды'):T('Оформить тестовый заказ','Сынақ тапсырыс беру')}</button>${b(T('Ссылка на корзину','Себет сілтемесі'),'share()')}</form>`)}
+<button class="btn simulate" ${db.paused?'disabled':''}>${db.paused?T('Приём приостановлен','Қабылдау тоқтатылды'):T('Оформить тестовый заказ','Сынақ тапсырыс беру')}</button>${b(T('Ссылка на корзину','Себет сілтемесі'),'share()')}</form></section></div>`)}
 function copy(t){navigator.clipboard?.writeText(t).then(()=>toast(T('Скопировано','Көшірілді'))).catch(()=>prompt('Копировать',t))||prompt('Копировать',t)}
 function orderTime(){let n=parseInt(checkoutData.when);return n?T('к ','')+new Date(Date.now()+60000*n).toLocaleTimeString('ru',{timeZone:'Asia/Almaty',hour:'2-digit',minute:'2-digit'}):T('Как можно скорее','Мүмкіндігінше тез')}
 function locationText(o){return [o.mode===2?T('Стол №','Үстел №')+esc(o.info):esc(o.info),esc(o.when)].filter(Boolean).join(' · ')}
@@ -178,7 +191,8 @@ function track(id){let o=db.orders.find(r=>r.id===id);if(!o)return closeM()
 sheet(T('Заказ №','Тапсырыс №')+id,`<small>${T('Демо • заказ сохранён только в этом браузере','Демо • тек осы браузерде сақталған')}</small><div class="flex">${stages(o).map((s,i)=>'<div class="step '+(i<=o.step?'done':'')+'"></div>').join('')}</div><h3><em>${stages(o)[o.step]}</em> · ${types()[o.mode]}</h3><p>${locationText(o)} ${esc(o.note)}</p><div>${lines(o)}</div><strong class="price">${money(o.amount)}</strong>${b(T('Повторить по текущим ценам','Қайта тапсырыс беру'),'repeat('+id+')')}${b('WhatsApp','preview('+id+')')+b(T('Вернуться в меню','Мәзірге оралу'),'go()','btn gold')}`);m.dataset.track=id}
 m.onclose=()=>{if(!m.open)delete m.dataset.track}
 function repeat(id){add(db.orders.find(o=>o.id===id).rows.map(({cost,label,...v})=>v))}
-function historyList(){renderPage(T('Мои заказы','Тапсырыстарым'),db.orders.map(o=>b('№'+o.id+' · '+stages(o)[o.step]+' · '+money(o.amount),'track('+o.id+')')).join('')||T('<p>Здесь появятся ваши тестовые заказы. Вы сможете следить за статусом и повторить заказ.</p>','<p>Мұнда сынақ тапсырыстарыңыз бен олардың күйі көрсетіледі.</p>')+b(menuName(),'go()','btn gold'))}
+function emptyState(k,t,h){return `<div class="blank panel"><div class="scene"></div><div class="stack"><div class="roundicon">${ic(k)}</div><h3>${t}</h3><p>${h}</p>${navLink(T('Перейти в меню','Мәзірге өту')+ic('right'),'go()','btn gold')}</div></div>`}
+function historyList(){renderPage(T('Мои заказы','Тапсырыстарым'),db.orders.length?`<div class="receipts">${db.orders.map(o=>`<button class="panel stack receipt" onclick="track(${o.id})"><span class="row"><strong>№${o.id}</strong><em>${stages(o)[o.step]}</em></span><small>${new Date(o.at).toLocaleString(kz?'kk-KZ':'ru-RU',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})} · ${types()[o.mode]}</small><span class="flex">${o.rows.slice(0,4).map(r=>imageOf(r.i,'thumb')).join('')}${o.rows.length>4?'+'+(o.rows.length-4):''}</span><span class="row"><strong>${money(o.amount)}</strong>${ic('right')}</span></button>`).join('')}</div>`:emptyState('clock',T('Заказов пока нет','Тапсырыс жоқ'),T('Здесь можно следить за статусом и повторить заказ.','Мұнда тапсырыс күйін көріп, қайта тапсырыс бере аласыз.')))}
 
 const inventory=['Лаваш, шт.','Курица, порции','Говядина, порции','Креветки, порции','Овощи, порции','Сыр, порции']
 function recipe(i){return item(i).cat===1?[0,4,i===1?2:i===11?3:1,...(i===4?[5]:[])]:[]}
@@ -196,9 +210,9 @@ return `<div class="row flexible"><h2>${courier?'Доставка':'Заказы
 <small>${new Date(o.at).toLocaleTimeString('ru',{hour:'2-digit',minute:'2-digit'})} · <span data-time="${o.at}"></span> мин · ${types()[o.mode]}</small><b>${locationText(o)}</b><em>${esc(o.note)}</em><div>${lines(o)}</div><strong class="big">${money(o.amount)}</strong>${b('→ '+stages(o)[o.step+1],'advance('+o.id+')','btn gold')}</div>`).join('')||'<p>Нет заказов на этом этапе.</p>'}</div><a class="btn" href="./">Сделать тестовый заказ</a><h3>Выданные заказы</h3>${db.orders.filter(o=>o.step===stages(o).length-1&&(!courier||o.mode===1)).map(o=>`<div class="line">№${o.id} · ${money(o.amount)} · ${types()[o.mode]}</div>`).join('')||'<small>Пока пусто</small>'}`}
 function switchTab(i){tab=i;staff()}
 function staff(){kz=false;document.documentElement.lang='ru'
-root.innerHTML=`<div class="wrap" id="admin"><header>${logo()}<div class="eyebrow">Демо</div><a href="./" class="btn gold">Витрина →</a></header>
+root.innerHTML=`<div class="wrap" id="admin"><header>${logo()}<div class="eyebrow">Демо</div><a href="./" class="btn gold">Главная</a></header>
 ${chips(['Кухня','Меню','Курьер','Склад','Отчёты','QR и экран'],tab,'switchTab',false)}
-<section class="stack">${[()=>kitchen(),editor,()=>kitchen(true),stockView,stats,qrView][tab]()}</section><footer><p>Панель для демонстрации. Нет связи с кассой, сервером или реальной кухней. Изменения хранятся в вашем браузере.</p></footer></div>`
+<section class="stack">${[()=>kitchen(),editor,()=>kitchen(true),stockView,stats,qrView][tab]()}</section><footer><a class="btn" href="./">${ic("home")} Главная</a><p>Панель для демонстрации. Нет связи с кассой, сервером или реальной кухней. Изменения хранятся в вашем браузере.</p></footer></div>`
 if(tab===5)qr();tick()}
 function tick(){document.querySelectorAll('[data-time]').forEach(x=>x.textContent=Math.floor((Date.now()-Number(x.dataset.time))/60000))}
 setInterval(tick,15000)
