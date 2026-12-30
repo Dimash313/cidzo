@@ -33,3 +33,32 @@ dialog img.wide[src="a/duet-set.webp"]{height:auto;aspect-ratio:1.38;object-posi
 .hero .cover[data-slide="1"],.hero .cover[data-slide="2"]{width:68%;left:auto;mask-image:linear-gradient(90deg,transparent,black 34%)}
 }
 @media(max-width:740px){.hero .cover[data-slide="1"]{height:64%;bottom:65px;object-position:50% 90%;mask-image:linear-gradient(transparent,#000 28%,#000 94%,transparent)}}
+
+.page-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(30px,5vw,84px);align-items:start;padding-top:16px}
+.page-grid aside{position:sticky;top:24px;min-height:min(68vh,640px);background-size:cover;background-position:center;border-radius:24px;padding:20px}
+body[data-page=contacts] aside{background-position:76% center}
+.page-grid aside a{display:inline-flex;align-items:center;border-radius:30px;min-height:44px;padding:0 18px;background:#101010e0}
+#view{padding:20px 0;overflow-wrap:anywhere}
+#view .tabs{flex-wrap:wrap;margin:0;padding:0}
+#view form,#view .row>*{min-width:0}
+#view .btn{white-space:normal;text-align:center;min-height:48px;padding-block:10px}
+#view input,#view select{width:100%;min-width:0}
+#view label{min-width:0}
+#view .eyebrow,.links [aria-current],nav [aria-current]{color:var(--gold)}
+#view .line img{flex:none}
+#view .line .grow{overflow-wrap:anywhere}
+@media(min-width:761px) and (max-width:1050px){.links{display:flex;gap:15px;font-size:13px}.address{display:none}.page-grid{grid-template-columns:1fr 1.5fr}}
+@media(max-width:760px){
+.page-grid{display:block;padding:0}
+.page-grid aside{min-height:130px;position:static;padding:12px;border-radius:18px;background-position:center 65%}
+.page-grid aside a{font-size:13px}
+#view{gap:12px}
+#view .tabs button{padding:0 10px}
+#view form{gap:16px}
+#view .row{gap:8px}
+#view .tabs{gap:6px}
+#view .btn{font-size:14px}
+#view .line{font-size:14px}
+body[data-page=cart] aside{min-height:86px}
+body[data-page=index] .menu .btn{font-size:13px;min-height:42px}
+}
