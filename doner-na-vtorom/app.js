@@ -39,7 +39,7 @@ const title=t=>`<h2>${t}</h2>`,sheet=(t,s,keep=false)=>pop(`<div class="inside s
 const sum=(a,fn)=>a.reduce((s,v)=>s+fn(v),0),unit=r=>price(r.i)+sum(r.extra||[],price),total=(a=db.cart)=>sum(a,r=>unit(r)*r.q),count=()=>sum(db.cart,r=>r.q)
 const logo=()=>`<a class="logo" href="./" onclick="window.scrollTo(0,0)"><img src="mark.svg" alt="">Донер<br>на втором</a>`
 const menuName=()=>T('Меню','Мәзір'),bagName=()=>T('Корзина','Себет')
-function badges(){document.querySelectorAll('.badge').forEach(x=>x.textContent=count()?(x.closest('nav')?'':' · ')+count():'');if($('#float')){$('#float').innerHTML=ic('bag')+' '+bagName()+' · '+money(total());$('#float').hidden=!count();$('#float').classList.toggle('hide',!count())}}
+function badges(){refreshQuick();document.querySelectorAll('.badge').forEach(x=>x.textContent=count()?(x.closest('nav')?'':' · ')+count():'');if($('#float')){$('#float').innerHTML=ic('bag')+' '+bagName()+' · '+money(total());$('#float').hidden=!count();$('#float').classList.toggle('hide',!count())}}
 function home(){document.documentElement.lang=kz?'kk':'ru';
 let content=''
 if(page==='index'){
@@ -87,7 +87,7 @@ function toggleSearch(){if($('#search').classList.toggle('hide'))category(0);els
 function cards(){if(!$('#items'))return;let order=page==='index'?ids().filter(available).slice(0,4):ids()
 $('#items').innerHTML=[...new Set(order)].filter(i=>(!cat||(cat===7?fav(i):item(i).cat===cat))&&found(i,search)).map(i=>{
 let a=item(i),tag=!available(i)?T('Стоп','Жоқ'):price(i)<a.p?T('Акция','Акция'):i===0?T('Хит','Хит'):i===11?T('Новинка','Жаңа'):i===28?T('Дуэт','Дуэт'):''
-return `<article class="card ${available(i)?'':'sold'}" onclick="build(${i})"><button aria-label="${name(i)}">${imageOf(i)}</button>${tag?`<span class="tag ${i===0?'hit':''}">${tag}</span>`:''}<div class="pad"><h3>${name(i)}</h3>${price(i)<a.p?'<small><s>'+money(a.p)+'</s> '+T('до ','дейін ')+new Date(a.until).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+'</small>':''}<div class="row"><span class="price">${money(price(i))}${a.test?'<small>*</small>':''}</span>${!available(i)?'<small>'+T('Нет','Жоқ')+'</small>':icon('plus','event.stopPropagation();build('+i+')','Выбрать '+name(i),'gold')}</div></div></article>`}).join('')||`<p>${T('Не нашли','Табылмады')}</p>${b(menuName(),'category(0)')}`}
+return `<article class="card ${available(i)?'':'sold'}" onclick="build(${i})"><button aria-label="${name(i)}">${imageOf(i)}</button>${tag?`<span class="tag ${i===0?'hit':''}">${tag}</span>`:''}<div class="pad"><h3>${name(i)}</h3>${price(i)<a.p?'<small><s>'+money(a.p)+'</s> '+T('до ','дейін ')+new Date(a.until).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+'</small>':''}<div class="row priceRow"><span class="price">${money(price(i))}${a.test?'<small>*</small>':''}</span>${!available(i)?'<small>'+T('Нет','Жоқ')+'</small>':quickControl(i)}</div></div></article>`}).join('')||`<p>${T('Не нашли','Табылмады')}</p>${b(menuName(),'category(0)')}`}
 function contacts(){renderPage(T('Контакты','Байланыс'),`<div class="contactLayout">
 <div class="scene addressPic"><span>${ic('pin')} Рудный</span><h2>${T('Корчагина, 150','Корчагин, 150')}</h2></div>
 <div class="stack"><div class="panel info">
@@ -103,7 +103,40 @@ const counter=(n,f)=>`<div class="counter">${b('−',f+'-1)','')}<span>${n}</spa
 let editing=null
 function editRow(j){editing=j;draft={extra:[],no:[],...structuredClone(db.cart[j])};showDish()}
 function applyDish(){if(editing===null)return add([draft]);if(![draft.i,...draft.extra].every(available))return toast(T('Проверьте наличие','Қолжетімділігін тексеріңіз'));db.cart[editing]=draft;editing=null;save();badges();cart()}
-function build(i=0){editing=null;draft={i,q:1,extra:[],no:[],s:mainIds.includes(base(i))?0:null};showDish()}
+
+function standardDish(i){return {i,q:1,extra:[],no:[],s:mainIds.includes(base(i))?0:null}}
+function build(i=0){editing=null;draft=standardDish(i);showDish()}
+function isPlain(r,i){
+ return r.i===i&&!r.who&&!r.extra?.length&&!r.no?.length&&(r.s==null||r.s===0)
+}
+function plainCount(i){return sum(db.cart,r=>isPlain(r,i)?r.q:0)}
+function quickControl(i){
+ const n=plainCount(i)
+ return `<div class="quick" data-quick="${i}" onclick="event.stopPropagation()">
+ <button type="button" class="less" aria-label="${T('Убрать одну порцию','Бір порцияны алу')} · ${name(i)}" onclick="quickChange(${i},-1)" ${n?'':'hidden'}>−</button>
+ <span role="status">${n||''}</span>
+ <button type="button" class="gold quickPlus" aria-label="${T('В корзину','Себетке')} · ${name(i)}" onclick="quickChange(${i},1)"><span ${n?'hidden':''}>${T('В корзину','Себетке')}</span>${ic('plus')}</button></div>`
+}
+function refreshQuick(){
+ document.querySelectorAll('[data-quick]').forEach(box=>{
+  const n=plainCount(+box.dataset.quick)
+  box.querySelector('.less').hidden=!n
+  box.querySelector('[role=status]').textContent=n||''
+  box.querySelector('.quickPlus span').hidden=!!n
+ })
+}
+function quickChange(i,delta){
+ clearTimeout(timer);$('#toast').textContent=''
+ const j=db.cart.findIndex(r=>isPlain(r,i))
+ if(delta>0){
+  if(!available(i)||db.paused)return toast(T('Заказ недоступен','Тапсырыс қолжетімсіз'))
+  if(plainCount(i)>=99)return toast(T('Максимум 99 порций','Ең көбі 99 порция'))
+  if(j<0)db.cart.push(standardDish(i))
+  else db.cart[j].q++
+ }else if(j>=0&&--db.cart[j].q===0)db.cart.splice(j,1)
+ save();badges()
+}
+
 function taste(j){draft.i=mainIds[j];draft.no=[];showDish(true)}
 function size(j){draft.i=base(draft.i)+j*2;showDish(true)}
 function sauce(j){draft.s=j;showDish(true)}

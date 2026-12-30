@@ -177,3 +177,14 @@ nav a{font-size:10px}
 @media(min-width:1221px){header .links{gap:clamp(14px,1.45vw,24px)}header .address{white-space:nowrap}}
 @media(max-width:920px){html{scroll-padding-bottom:calc(83px + env(safe-area-inset-bottom))}#toast{bottom:calc(85px + env(safe-area-inset-bottom))}}
 @media(min-width:921px){#view .receipt:hover{border-color:var(--gold)}}
+.pad .priceRow{flex-direction:column;align-items:stretch;gap:10px}
+.quick{display:flex;align-items:center;justify-content:space-between;height:44px;background:#30302d;border-radius:12px;cursor:default}
+.quick button{display:flex;align-items:center;justify-content:center;height:44px;min-width:44px;border-radius:12px;font-weight:800}
+.quick .less{font-size:24px}
+.quick .less[hidden]{display:none}
+.quick .less[hidden]~.quickPlus{width:100%;gap:10px}
+.quickPlus svg{width:19px;height:19px}
+.quick [role=status]{font-weight:800;font-size:16px}
+@media(max-width:760px){.quickPlus{font-size:13px}.pad .priceRow{gap:8px}}
+.card>button:first-child{overflow:hidden}
+.pad{grid-template-columns:minmax(0,1fr)}
