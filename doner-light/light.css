@@ -196,3 +196,27 @@ h2{font-size:26px;letter-spacing:-.8px}
 .sort{padding-inline:5px;max-width:113px}
 }
 @media(max-width:360px){.promo .caption{gap:6px}.promo .caption .btn{min-height:39px}.sort{font-size:11px;max-width:101px}}
+.homeTitle{margin:26px 0 15px}
+.homeTitle a,.planLink{display:flex;align-items:center;gap:5px;font-weight:750;font-size:14px}
+.homeTitle svg,.planLink svg{width:18px}
+.mealRail{display:flex;overflow:auto;gap:16px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.meal{flex:1 0 calc((100% - 32px)/3);min-width:280px;scroll-snap-align:start;border-radius:23px;border:1px solid var(--line);background:white;padding:18px;display:flex;flex-direction:column;gap:8px}
+.mealArt{height:135px;display:flex;justify-content:center;align-items:center}
+.mealArt img{height:100%;width:43%;object-fit:contain;mix-blend-mode:multiply}
+.mealArt img+img{margin-left:-6%}
+.mealArt img:first-child{width:55%}
+.mealArt:has(img:nth-child(3)) img{width:37%}
+.meal h3{font-size:23px;letter-spacing:-.04em}
+.meal p{font-size:14px;color:var(--soft);line-height:1.35;margin:0 0 auto}
+.meal .row{margin-top:7px}
+.meal strong{font-size:21px;letter-spacing:-.04em}
+.meal .btn{min-height:42px;font-size:14px;padding:0 15px}
+.planLink{margin:14px 0;background:#fff2bf;border-radius:14px;padding:15px;gap:9px}
+.planLink svg:last-child{margin-left:auto}
+.allLink{display:flex;margin:22px auto;width:fit-content}
+body[data-page=index] #items{margin-top:15px}
+.news .sort{margin-right:auto}
+@media(max-width:740px){
+.homeTitle{margin:20px 0 11px}.homeTitle h2{font-size:clamp(19px,5.6vw,26px)}.homeTitle a{font-size:13px}
+.mealRail{gap:10px}.meal{min-width:0;flex:0 0 min(85%,320px);padding:13px}.mealArt{height:96px}.meal h3{font-size:19px}.meal p{font-size:13px}.meal strong{font-size:18px}.meal .btn{padding:0 10px;font-size:13px}.planLink{font-size:13px;padding:12px}
+}
