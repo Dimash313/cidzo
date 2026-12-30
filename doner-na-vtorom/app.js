@@ -1,8 +1,13 @@
 
-const $=s=>document.querySelector(s),root=$('#root'),m=$('#modal'),key='rdn-demo5',money=n=>n.toLocaleString('ru-RU')+' ₸',esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+
+const $=s=>document.querySelector(s),root=$('#root'),m=$('#modal'),key='rdn-direct-1',money=n=>n.toLocaleString('ru-RU')+' ₸',esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
 const read=()=>JSON.parse(localStorage.getItem(key)||'null')||{cart:[],orders:[],ed:{},stock:[40,25,14,10,40,20],wait:20}
 let db=read(),cat=0,slide=0,mode=0,kz=localStorage.lang==='kk',search='',last,checkoutData={},tab=0,filter='',timer
 const T=(r,k)=>kz?k:r, item=i=>({...dishes[i],...db.ed[i]}),name=i=>esc(kz?item(i).k:item(i).n),pic=i=>item(i).img, price=i=>{let a=item(i);return a.sale&&Date.parse(a.until)>Date.now()?a.sale:a.p}, available=i=>!item(i).off
+const ids=()=>[...catalog.map(d=>d.id),...Object.keys(db.ed).map(Number).filter(i=>!dishes[i]&&db.ed[i].n)]
+const extras=()=>ids().filter(j=>item(j).cat===5&&available(j))
+const estimate=rows=>rows.some(r=>r.i===24)?T('Предварительно · по весу','Шамамен · салмақ бойынша'):T('Итого','Барлығы')
+
 function save(){try{localStorage.setItem(key,JSON.stringify(db));return true}catch{db=read();toast('Нет места для сохранения. Выберите меньшее фото.');return false}}
 function toast(t){let a=$('#toast');(m.open?m:document.body).append(a);a.textContent=t;clearTimeout(timer);timer=setTimeout(()=>a.textContent='',2500)}
 const icons={pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13 M15 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0',bag:'M4 7h16l1 14H3L4 7 M8 10V6a4 4 0 0 1 8 0v4',plus:'M12 5v14M5 12h14',x:'M5 5l14 14M5 19L19 5',right:'M4 12h16M13 5l7 7-7 7',left:'M20 12H4M11 5l-7 7 7 7',search:'M17 17l5 5M19 11a8 8 0 1 0-16 0 8 8 0 0 0 16 0',team:'M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M2 21v-2a8 5 0 0 1 16 0v2M18 4q6 4 0 7M20 15q3 1 2 6',tune:'M3 7h7m4 0h7M3 17h11m4 0h3M14 7a2 2 0 1 1-4 0 2 2 0 0 1 4 0M18 17a2 2 0 1 1-4 0 2 2 0 0 1 4 0',menu:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',fire:'M13 2C14 9 3 10 5 17c1 6 13 7 14-1 1-4-1-7-2-8l-2 4c1-5-1-8-2-10Z',heart:'M12 21 3 12C-2 5 7 0 12 7c5-7 14-2 9 5z'}
@@ -24,32 +29,32 @@ root.innerHTML=`<div class="wrap"><header>${logo()}<div class="links">${b(menuNa
 ${b(ic('pin')+T('Рудный','Рудный')+', '+T('Корчагина, 150','Корчагин, 150'),'contacts()','address flex')}
 <div class="flex">${b(kz?'RU':'ҚАЗ','toggleLang()','btn')+b(ic('bag')+bagName()+'<span class="badge"></span>','cart()','btn gold')}</div></header>
 <section class="hero"></section>
-<section id="menu"><div class="row menu">${title(menuName())}<div class="flex">${b(ic('team')+T('На компанию','Достарға'),'group()','btn desktop')+icon('heart','category(7)','Избранное')+icon('search','toggleSearch()','Поиск')}</div></div><input id="search" class="hide" type="search" placeholder="${T('Найти блюдо','Тағам іздеу')}" oninput="search=this.value;cards()"><div class="row news"><button onclick="specials()">${T('Новинки · Кимчи и моцарелла','Жаңа · Кимчи мен моцарелла')} ↗</button><em id="desk"></em></div><div id="cats"></div><div id="items" class="grid"></div></section>
-<footer class="stack"><div class="row">${logo()}${b(T('Как нас найти','Мекенжай'),'contacts()')}<a class="btn" href="#staff">${T('Панель сотрудников','Қызметкерлерге')} ${ic('right')}</a></div><small>${T('Демо CIDZO • Иллюстрации условные. Цены со звёздочкой — ориентиры Wolt. Заказы тестовые, без оплаты и отправки в заведение.','CIDZO демосы • Суреттер үлгі ретінде берілген. Жұлдызшалы бағалар Wolt-тан алынған. Тапсырыс жіберілмейді, төлем алынбайды.')}</small></footer></div>
+<section id="menu"><div class="row menu">${title(menuName())}<div class="flex">${b(ic('team')+T('На компанию','Достарға'),'group()','btn desktop')+icon('heart','category(7)','Избранное')+icon('search','toggleSearch()','Поиск')}</div></div><input id="search" class="hide" type="search" placeholder="${T('Найти блюдо','Тағам іздеу')}" oninput="search=this.value;cards()"><div class="row news"><button onclick="specials()">${T('Дуэт · Ножки и сырные палочки','Дуэт · Тауық пен ірімшік')} ↗</button><em id="desk"></em></div><div id="cats"></div><div id="items" class="grid"></div></section>
+<footer class="stack"><div class="row">${logo()}${b(T('Как нас найти','Мекенжай'),'contacts()')}<a class="btn" href="#staff">${T('Панель сотрудников','Қызметкерлерге')} ${ic('right')}</a></div><small>${T('Демо CIDZO • Иллюстрации условные. Часть изображений создана с помощью ИИ. Заказы тестовые, без оплаты и отправки в заведение.','CIDZO демосы • Суреттер үлгі ретінде берілген. Кейбір суреттер жасанды интеллект арқылы жасалған. Тапсырыс жіберілмейді, төлем алынбайды.')}</small></footer></div>
 <nav>${[['menu',menuName(),'go()'],['team',T('Компания','Достар'),'group()'],['clock',T('Заказы','Тапсырыс'),'historyList()'],['pin',T('Адрес','Мекенжай'),'contacts()'],['bag','<span>'+bagName()+'<span class="badge"></span></span>','cart()']].map(([i,t,f])=>b(ic(i)+t,f,'')).join('')}</nav>${b('','cart()','btn gold float').replace('<button','<button id="float"')}`
 banner(slide);category(cat);badges();deskLabel()
 }
 function toggleLang(){kz=!kz;localStorage.lang=kz?'kk':'ru';home()}
 function banner(n){slide=(n+3)%3
-let arr=[[T('Голоден?','Қарның ашты ма?'),T('Мы на Втором.','Біз Екіншіде.'),'grill',T('Собрать донер','Донер жинау'),'build()'],[T('Собери всех','Достармен'),T('за столом.','бірге.'),'grill',T('Подобрать сет','Сет таңдау'),'group()'],[T('Говядина','Сиыр еті'),T('и кимчи.','мен кимчи.'),'grill',T('Новинки','Жаңа мәзір'),'specials()']][slide]
+let arr=[[T('Голоден?','Қарның ашты ма?'),T('Мы на Втором.','Біз Екіншіде.'),'grill',T('Собрать донер','Донер жинау'),'build()'],[T('Собери всех','Достармен'),T('за столом.','бірге.'),'grill',T('Подобрать сет','Сет таңдау'),'group()'],[T('Сет','Сет'),T('«Дуэт»','«Дуэт»'),'grill',T('Выбрать','Таңдау'),'specials()']][slide]
 $('.hero').innerHTML=`<span class="demo">Демо</span><picture><source media="(max-width:740px)" srcset="a/mobile.webp"><img class="cover" src="a/${arr[2]}.webp" alt="" fetchpriority="high" style="${slide?'width:68%;left:auto;mask-image:linear-gradient(90deg,transparent,black 34%)':''}"></picture><div><div class="eyebrow">${ic('fire')} ${T('Рудный • Корчагина, 150','Рудный • Корчагин, 150')}</div><h1>${arr[0]}<br><em>${arr[1]}</em></h1><div class="flex flexible">${b(T('Смотреть меню','Мәзір')+ic('right'),'go()','btn gold')+b(ic('tune')+arr[3],arr[4],'btn clear')}</div></div><div class="row"><div class="dots">${[0,1,2].map(i=>`<button aria-label="Слайд ${i+1}" onclick="banner(${i})" class="${slide===i?'active':''}"></button>`).join('')}</div><div class="flex">${icon('left','banner(slide-1)','Назад','clear')+icon('right','banner(slide+1)','Вперёд','clear')}</div></div>`}
-function specials(){sheet(T('Новинки','Жаңа тағамдар'),'<h3>'+T('Жареный донер с говядиной и кимчи','Сиыр еті мен кимчи қосылған қуырылған донер')+'</h3><h3>'+T('Жареный донер с моцареллой','Моцарелла қосылған қуырылған донер')+'</h3><p>'+T('Цена и наличие уточняются','Бағасы мен бар-жоғы нақтылануда')+'</p>'+b(menuName(),'go()','btn gold'))}
+function specials(){build(28)}
 const norm=v=>v.toLowerCase().replace(/[\s–-]/g,'').replace(/шаурма|шаверма|денер/g,'донер').replace(/кола/g,'cola').replace(/ё/g,'е')
 function found(i,q){let x=item(i);return norm([x.n,x.k,...x.desc||[]].join(' ')).includes(norm(q))}
 function imageOf(i,c=''){return pic(i)?`<img class="${c}" src="${pic(i)}" alt="${name(i)}" loading="${c||i<5?'eager':'lazy'}">`:`<span class="placeholder ${c}">${c==='thumb'?'Д':name(i)}</span>`}
 
 function go(){closeM();category(0);$('#menu').scrollIntoView()}
 const fav=i=>!!db.likes?.includes(i)
-function category(i){cat=i;search='';$('#search').value='';$('#cats').innerHTML=chips([T('Всё меню','Барлығы'),T('Донеры','Донерлер'),T('Сеты и крылья','Сет пен қанат'),T('Рыба','Балық'),T('Закуски','Тіскебасар'),T('Соусы','Тұздықтар'),T('Напитки','Сусындар'),T('Избранное','Таңдаулылар')],cat,'category',false);let t=$('#cats .tabs');t.scrollLeft=Math.max(0,t.children[cat].offsetLeft-innerWidth*.45);cards()}
+function category(i){cat=i;search='';$('#search').value='';$('#cats').innerHTML=chips([T('Всё меню','Барлығы'),T('Донеры','Донерлер'),T('Сеты','Сеттер'),T('Рыба','Балық'),T('Курица и закуски','Тауық пен тіскебасар'),T('Соусы и добавки','Тұздықтар мен қоспалар'),T('Напитки','Сусындар'),T('Избранное','Таңдаулылар')],cat,'category',false);let t=$('#cats .tabs');t.scrollLeft=Math.max(0,t.children[cat].offsetLeft-innerWidth*.45);cards()}
 function toggleSearch(){if($('#search').classList.toggle('hide'))category(0);else{category(0);$('#search').focus()}}
-function cards(){if(!$('#items'))return;let order=[0,11,1,28,4,2,3,29,...dishes.map((_,i)=>i)]
+function cards(){if(!$('#items'))return;let order=ids()
 $('#items').innerHTML=[...new Set(order)].filter(i=>(!cat||(cat===7?fav(i):item(i).cat===cat))&&found(i,search)).map(i=>{
-let a=item(i),tag=!available(i)?T('Стоп','Жоқ'):price(i)<a.p?T('Акция','Акция'):i===0?T('Хит','Хит'):i===11?T('Новинка','Жаңа'):i===28?T('На компанию','Достарға'):''
+let a=item(i),tag=!available(i)?T('Стоп','Жоқ'):price(i)<a.p?T('Акция','Акция'):i===0?T('Хит','Хит'):i===11?T('Новинка','Жаңа'):i===28?T('Дуэт','Дуэт'):''
 return `<article class="card ${available(i)?'':'sold'}" onclick="build(${i})"><button aria-label="${name(i)}">${imageOf(i)}</button>${tag?`<span class="tag ${i===0?'hit':''}">${tag}</span>`:''}<div class="pad"><h3>${name(i)}</h3>${price(i)<a.p?'<small><s>'+money(a.p)+'</s> '+T('до ','дейін ')+new Date(a.until).toLocaleString('ru',{day:'numeric',month:'numeric',hour:'2-digit',minute:'2-digit'})+'</small>':''}<div class="row"><span class="price">${money(price(i))}${a.test?'<small>*</small>':''}</span>${!available(i)?'<small>'+T('Нет','Жоқ')+'</small>':icon('plus','event.stopPropagation();build('+i+')','Выбрать '+name(i),'gold')}</div></div></article>`}).join('')||`<p>${T('Не нашли','Табылмады')}</p>${b(menuName(),'category(0)')}`}
 function contacts(){sheet('Донер на Втором',`<p>${T('Рудный, ул. Павла Корчагина, 150 · у магазина «Заман»','Рудный, Павел Корчагин көшесі, 150 · «Заман» дүкенінің жанында')}</p><p>${T('11:00–21:00 · Часы работы уточняются','Instagram бойынша 11:00–21:00. Жұмыс уақытын нақтылаңыз.')}</p><a href="tel:+77753969875">+7 775 396 98 75</a><a class="btn gold" target="_blank" rel="noopener" href="https://yandex.kz/maps/org/ekinshide_doner/117704825924/">${ic('pin')} ${T('Открыть карту','Карта')}</a><a class="btn" href="https://www.instagram.com/doner_na_vtorom_rdn/" target="_blank" rel="noopener">Instagram</a>`)}
 
 let draft
-const mainIds=[0,1,4,11],base=i=>i===2?0:i===3?1:i,opts=()=>T(['Фирменный','Чесночный','Острый','Без соуса'],['Фирмалық','Сарымсақ','Ащы','Тұздықсыз']),veg=()=>T(['Лук','Огурцы','Помидоры','Морковь','Капуста','Фри'],['Пияз','Қияр','Қызанақ','Сәбіз','Қырыққабат','Фри'])
+const mainIds=[0,1,4,11],base=i=>i===2?0:i,opts=()=>T(['По рецепту','Без соуса'],['Рецепт бойынша','Тұздықсыз']),veg=()=>T(['Лук','Огурцы','Помидоры','Морковь','Капуста','Фри'],['Пияз','Қияр','Қызанақ','Сәбіз','Қырыққабат','Фри'])
 const details=r=>[r.s!=null?opts()[r.s]:'',r.no?.length?T('Убрать ','Алып тастау ')+r.no.map(j=>veg()[j]).join(', '):'',...(r.extra||[]).map(i=>'+ '+name(i))].filter(Boolean).join(' · ')+(r.who?'<br>'+T('Для: ','Кімге: ')+esc(r.who):'')
 const counter=(n,f)=>`<div class="counter">${b('−',f+'-1)','')}<span>${n}</span>${b('+',f+'1)','')}</div>`
 let editing=null
@@ -64,32 +69,33 @@ function flip(a,v){a.includes(v)?a.splice(a.indexOf(v),1):a.push(v)}
 function like(){flip(db.likes??=[],draft.i);save();cards();showDish(true)}
 function composition(u,r){
  const v=(u===11?[1,2,4]:u===1?[1,2]:[1,2,3,5]).filter(i=>!r.no.includes(i))
- const pieces=[['#c38948',T('Лаваш','Лаваш')],['#ae5220',u===11?T('Креветки','Асшаян'):u===1?T('Говядина','Сиыр еті'):T('Курица','Тауық')],...v.map(j=>[['','#6b972c','#dd4022','#ef7612','#8b447c','#efa924'][j],veg()[j]]),...(u===4?[['#e89a04',T('Сыр','Ірімшік')]]:[]),...(r.s!==3?[['#ded0a8',opts()[r.s]]]:[]),...r.extra.map(i=>[i===36?'#709634':'#edac10',name(i)])]
+ const pieces=[['#c38948',T('Лаваш','Лаваш')],['#ae5220',u===11?T('Креветки','Асшаян'):u===1?T('Говядина','Сиыр еті'):T('Курица','Тауық')],...v.map(j=>[['','#6b972c','#dd4022','#ef7612','#8b447c','#efa924'][j],veg()[j]]),...(u===4?[['#e89a04',T('Сыр','Ірімшік')]]:[]),...(r.s!==1?[['#ded0a8',opts()[r.s]]]:[]),...r.extra.map(i=>[i===36?'#709634':'#edac10',name(i)])]
  return '<div class="layers">'+pieces.map(([color,t],j)=>'<div style="--c:'+color+';--j:'+j+'">'+t+'</div>').join('')+'</div>'
 }
 function showDish(keep=false){
 let r=draft,i=r.i,u=base(i),custom=mainIds.includes(u),a=item(i)
 let choices=custom?`<small>${T('Начинка','Салмасы')}</small>${chips(T(['Курица','Говядина','С сыром','Креветки'],['Тауық','Сиыр еті','Ірімшік','Асшаян']),mainIds.indexOf(u),'taste')}
-${u<2?chips([T('Классика','Классика')+' · '+money(price(u)),'2XL · '+money(price(u+2))],i===u?0:1,'size'):''}
+${u===0?chips([T('Классика','Классика')+' · '+money(price(u)),'2X · '+money(price(u+2))],i===u?0:1,'size'):''}
 <small>${T('Соус','Тұздық')}</small>${chips(opts(),r.s,'sauce')}
 <div class="flex flexible">${(u===11?[1,2,4]:u===1?[1,2]:[1,2,3,5]).map(j=>`<label class="flex"><input type="checkbox" ${r.no.includes(j)?'checked':''} onchange="flip(draft.no,${j});showDish(true)">${T('Убрать ','Алып тастау ')}${veg()[j].toLowerCase()}</label>`).join('')}</div>
-${[36,35].filter(available).map(j=>`<label class="row">${name(j)} +${money(price(j))}<input type="checkbox" ${r.extra.includes(j)?'checked':''} onchange="flip(draft.extra,${j});showDish(true)"></label>`).join('')}`:''
-let description=a.desc?T(...a.desc):T('Состав уточняется','Құрамы нақтылануда')
+`:''
+if(a.cat<=4&&extras().length)choices+=`<small>${T('Соусы и добавки','Тұздықтар мен қоспалар')}</small>${extras().map(j=>`<label class="row">${name(j)} +${money(price(j))}<input type="checkbox" ${r.extra.includes(j)?'checked':''} onchange="flip(draft.extra,${j});showDish(true)"></label>`).join('')}`
+let description=a.desc?esc(T(...a.desc)):T('Состав уточняется','Құрамы нақтылануда')
 if(a.cat===3)description+=T(' · Вес до или после жарки уточним',' · Салмақтың қай кезде өлшенетінін нақтылаймыз')
-pop(`<div class="visual">${imageOf(i,'wide')}${custom?composition(u,r):''}</div><div class="inside stack"><div class="row">${title(name(i))}${icon('heart','like()',T('В избранное','Таңдау'),fav(i)?'gold':'')}</div>${description?'<p>'+T('Базовый вариант · ','Негізгі нұсқа · ')+description+'</p>':''}${choices}<small>${a.test?T('Ориентир Wolt · ','Wolt бағасы · '):''}${T('Демо. Состав и цены уточняются.','Демо. Құрамы мен бағасын нақтылаңыз.')}</small>
+pop(`<div class="visual">${imageOf(i,'wide')}${custom?composition(u,r):''}</div><div class="inside stack"><div class="row">${title(name(i))}${icon('heart','like()',T('В избранное','Таңдау'),fav(i)?'gold':'')}</div>${description?'<p>'+description+'</p>':''}${choices}<small>${false?T('',''):''}${T('Демо. Состав и цены уточняются.','Демо. Құрамы мен бағасын нақтылаңыз.')}</small>
 <label>${T("Для кого","Кімге")}<input maxlength="26" placeholder="${T('Для кого? Необязательно','Кімге? Міндетті емес')}" value="${esc(r.who)}" oninput="draft.who=this.value"></label><div class="row dock">${counter(r.q,'change(')}${available(i)?b(ic('bag')+money(unit(r)*r.q),'applyDish()','btn gold grow'):'<p>'+T('Закончилось','Таусылды')+'</p>'}</div></div>`,keep)}
 function add(rows){if(!rows.length||rows.some(r=>![r.i,...r.extra||[]].every(available)))return toast(T('Проверьте наличие','Қолжетімділігін тексеріңіз'));db.cart.push(...structuredClone(rows));save();closeM();badges();toast(T('В корзине · ','Себетте · ')+money(total()))}
 let pack=[],people=4,limit=12000
 function group(){sheet(T('На компанию','Достарға'),`<div class="row"><label>${T('Гостей','Адам саны')}<input id="people" type="number" min="1" max="30" value="${people}" oninput="suggest()"></label><label>${T('Бюджет, ₸','Бюджет, ₸')}<input id="limit" type="number" min="1" value="${limit}" oninput="suggest()"></label></div><div id="pack" class="stack"></div>`);suggest()}
 function suggest(){people=+$('#people').value;limit=+$('#limit').value
 let seen=new Set();$('#pack').innerHTML='';pack=[]
-if(people>0&&Number.isInteger(people)&&people<=30&&limit>0)for(let pool of [null,[0,1,11,4],[11,1,3,0],[4,2,0,1],[0,0]]){
-if(!pool&&(!(people>=3&&people<=5)||!available(28)||price(28)>limit))continue
+if(people>0&&Number.isInteger(people)&&people<=30&&limit>0)for(let pool of [null,[0,1,11,4],[11,1,5,0],[4,2,0,1],[0,0]]){
+if(!pool&&(!(people===2)||!available(28)||price(28)>limit))continue
 let ids=mainIds.filter(available).sort((a,b)=>price(a)-price(b));if(pool&&!ids.length)continue
 let left=limit,rows=[]
 if(!pool){rows.push({i:28,q:1});left-=price(28)}else for(let j=0;j<people;j++){let i=[pool[j%pool.length],...ids].find(i=>available(i)&&price(i)+(people-j-1)*price(ids[0])<=left);if(i==null)break;left-=price(i);let r=rows.find(r=>r.i===i);r?r.q++:rows.push({i,q:1})}
 if(pool&&sum(rows,r=>r.q)!==people)continue
-if(available(37)&&left>=people*price(37)){rows.push({i:37,q:people});left-=price(37)}else if(pool)for(let i of [29,20,21])if(available(i)&&left>=price(i)){rows.push({i,q:1});left-=price(i);break}
+if(available(37)&&left>=people*price(37)){rows.push({i:37,q:people});left-=price(37)}else if(pool)for(let i of [19,29,26])if(available(i)&&left>=price(i)){rows.push({i,q:1});left-=price(i);break}
 let k=rows.map(r=>r.i+'-'+r.q).sort().join();if(seen.has(k))continue;seen.add(k)
 $('#pack').innerHTML+=`<div class="panel stack"><h3>${money(total(rows))} · ${money(Math.ceil(total(rows)/people))} ${T('на гостя','адамға')}</h3><p>${rows.map(r=>r.q+' × '+name(r.i)).join(', ')}</p>${b(T('Добавить набор','Сетті қосу'),'add(pack['+pack.length+'])','btn gold')}</div>`;pack.push(rows)}
 if(!pack.length)$('#pack').textContent=T('Укажите от 1 до 30 гостей и увеличьте бюджет.','1–30 адамды таңдап, бюджетті көбейтіңіз.')}
@@ -104,7 +110,7 @@ ${chips(types(),mode,'fulfil')}
 ${mode?`<label>${mode===1?T('Адрес','Мекенжай'):T('Стол','Үстел')}<input required ${mode===2?'pattern="[1-9][0-9]{0,2}" inputmode="numeric"':''} maxlength="90" placeholder="${mode===1?T('Условный адрес','Үлгі мекенжай'):T('Стол №','Үстел №')}" value="${esc(checkoutData[mode])}" oninput="checkoutData[mode]=this.value"></label>`:'<p>Рудный · Корчагина, 150</p>'}
 <label>${T('Время','Уақыт')}<select onchange="checkoutData.when=this.value">${[T('Как можно скорее','Мүмкіндігінше тез'),'30 мин','60 мин','90 мин'].map(v=>`<option ${v===checkoutData.when?'selected':''}>${v}</option>`).join('')}</select></label>
 <label>${T("Комментарий","Ескерту")}<input maxlength="120" placeholder="${T('Комментарий кухне','Асханаға ескерту')}" value="${esc(checkoutData.note)}" oninput="checkoutData.note=this.value"></label>
-<div class="row"><b>${T('За блюда','Тағамдар')}</b><strong class="big">${money(total())}</strong></div>
+<div class="row"><b>${estimate(a)}</b><strong class="big">${money(total())}</strong></div>
 <small>${T('Демо без оплаты. Не вводите личные данные. Стоимость доставки уточняется отдельно.','Төлемсіз демо. Жеке деректерді енгізбеңіз. Жеткізу бөлек есептеледі.')}</small>
 <button type="button" class="btn gold" onclick="if(this.form.reportValidity())preview()">${T('Отправить в WhatsApp','WhatsApp арқылы жіберу')}</button><small>${T('Демо · Выберите свой чат. Заведение не получит заказ автоматически.','Демо · Өз чатыңызды таңдаңыз. Тапсырыс автоматты түрде жіберілмейді.')}</small>
 <button class="btn simulate" ${db.paused?'disabled':''}>${db.paused?T('Приём приостановлен','Қабылдау тоқтатылды'):T('Оформить тестовый заказ','Сынақ тапсырыс беру')}</button>${b(T('Ссылка на корзину','Себет сілтемесі'),'share()')}</form>`,keep)}
@@ -115,14 +121,14 @@ function preview(id){
 if(!id&&(db.paused||db.cart.some(r=>![r.i,...r.extra||[]].every(available))))return toast(T('Заказ недоступен','Тапсырыс қолжетімсіз'))
 if(!id&&mode&&!checkoutData[mode]?.trim())return toast(T('Уточните данные','Нақтылаңыз'))
 let o=id?db.orders.find(x=>x.id===id):newOrder()
-let text=['ДЕМО №'+o.id+' • '+types()[o.mode],locationText(o),...o.rows.flatMap(r=>[r.q+' × '+name(r.i)+' — '+money(r.q*r.cost),details(r).replaceAll('<br>','\n')]),esc(o.note),T('Итого: ','Барлығы: ')+money(o.amount),o.mode===1?T('Без стоимости доставки','Жеткізу ақысы бөлек'):''].filter(Boolean).join('\n')
+let text=['ДЕМО №'+o.id+' • '+types()[o.mode],locationText(o),...o.rows.flatMap(r=>[r.q+' × '+name(r.i)+' — '+money(r.q*r.cost),details(r).replaceAll('<br>','\n')]),esc(o.note),estimate(o.rows)+': '+money(o.amount),o.mode===1?T('Без стоимости доставки','Жеткізу ақысы бөлек'):''].filter(Boolean).join('\n')
 let t=document.createElement('textarea');t.innerHTML=text
 
 sheet('WhatsApp',`<small>${T('Демо · Выберите собственный чат','Демо · Өз чатыңызды таңдаңыз')}</small><textarea readonly rows="10" id="text">${text}</textarea><a target="_blank" rel="noopener" class="btn gold" href="https://wa.me/?text=${encodeURIComponent(t.value)}">${T('Открыть WhatsApp','WhatsApp ашу')}</a>${b(T('Скопировать','Көшіру'),"copy($('#text').value)")+b(id?T('К заказу','Тапсырысқа'):bagName(),id?'track('+id+')':'cart()')}`)}
-function share(){let code=db.cart.map(r=>[r.i,r.q,r.s??'',(r.no||[]).join('.'),(r.extra||[]).join('.')].join('-')).join('_')
+function share(){if(db.cart.some(r=>[r.i,...r.extra||[]].some(i=>db.ed[i])))return toast(T('Локальные изменения доступны только в этом браузере','Өзгерістер тек осы браузерде қолжетімді'));let code=db.cart.map(r=>[r.i,r.q,r.s??'',(r.no||[]).join('.'),(r.extra||[]).join('.')].join('-')).join('_')
 copy(location.href.split('#')[0]+'#list='+code);toast(T('Снимок корзины без имён. Изменения не синхронизируются.','Есімсіз себет көшірмесі. Өзгерістер синхрондалмайды.'))}
 function imported(){
-let rows=location.hash.slice(6).split('_').slice(0,60).filter(s=>/^\d{1,2}-\d{1,2}-[0-3]?-[0-5.]*-[0-9.]*$/.test(s)).map(t=>{let [i,q,s,n,e]=t.split('-');return {i:+i,q:+q,s:s===''?null:+s,no:n.split('.').filter(Boolean).map(Number).filter(x=>x<6),extra:[35,36].filter(x=>e.split('.').includes(String(x)))}}).filter(r=>dishes[r.i]&&r.q>0)
+let rows=location.hash.slice(6).split('_').slice(0,60).filter(s=>/^\d{1,2}-\d{1,2}-[0-1]?-[0-5.]*-[0-9.]*$/.test(s)).map(t=>{let [i,q,s,n,e]=t.split('-');return {i:+i,q:+q,s:s===''?null:+s,no:n.split('.').filter(Boolean).map(Number).filter(x=>x<6),extra:extras().filter(x=>e.split('.').includes(String(x)))}}).filter(r=>dishes[r.i]&&r.q>0)
 history.replaceState({},'','#home');if(rows.length)sheet(bagName(),`<p>${rows.map(r=>r.q+' × '+name(r.i)).join(', ')}</p>${b('+ '+money(total(rows)),'add(pack[0])','btn gold')}`);pack=[rows]}
 const stages=o=>T(['Принят','Готовим','Готов',...(o.mode===1?['У курьера']:[]),'Выдан'],['Қабылданды','Дайындалуда','Дайын',...(o.mode===1?['Жолда']:[]),'Берілді'])
 function newOrder(){return {id:101+db.orders.length,at:Date.now(),step:0,mode,info:mode?checkoutData[mode]:'',note:checkoutData.note,when:orderTime(),amount:total(),rows:db.cart.map(r=>({...r,cost:unit(r),label:item(r.i).n}))}}
@@ -139,11 +145,11 @@ function repeat(id){add(db.orders.find(o=>o.id===id).rows.map(({cost,label,...v}
 function historyList(){sheet(T('Мои заказы','Тапсырыстарым'),db.orders.map(o=>b('№'+o.id+' · '+stages(o)[o.step]+' · '+money(o.amount),'track('+o.id+')')).join('')||b(menuName(),'go()','btn gold'))}
 
 const inventory=['Лаваш, шт.','Курица, порции','Говядина, порции','Креветки, порции','Овощи, порции','Сыр, порции']
-function recipe(i){return item(i).cat===1?[0,4,[1,3,10,12].includes(i)?2:i===11?3:1,...(i===4?[5]:[])]:[]}
+function recipe(i){return item(i).cat===1?[0,4,i===1?2:i===11?3:1,...(i===4?[5]:[])]:[]}
 function advance(id){
 let o=db.orders.find(r=>r.id===id);if(!o||o.step>=stages(o).length-1)return
 if(o.step===0){let stock=db.stock.slice()
-for(let r of o.rows)for(let j of recipe(r.i))stock[j]-=r.q*([2,3].includes(r.i)?2:1)
+for(let r of o.rows)for(let j of recipe(r.i))stock[j]-=r.q*(r.i===2?2:1)
 if(stock.some(n=>n<0))return toast('Не хватает продуктов. Проверьте склад.')
 db.stock=stock}
 o.step++;save();staff()
@@ -160,16 +166,23 @@ ${chips(['Кухня','Меню','Курьер','Склад','Отчёты','QR 
 if(tab===5)qr();tick()}
 function tick(){document.querySelectorAll('[data-time]').forEach(x=>x.textContent=Math.floor((Date.now()-Number(x.dataset.time))/60000))}
 setInterval(tick,15000)
-function editor(){return `<h2>Меню · 41 позиция</h2><small>Цены со звёздочкой — ориентиры Wolt. Изменения сразу видны на витрине в этом браузере.</small><input type="search" placeholder="Поиск блюда" value="${esc(filter)}" oninput="filter=this.value;renderMenuRows()"><div id="manage">${renderMenuRows(true)}</div>`}
-function renderMenuRows(render=false){let s=dishes.map((v,i)=>name(i).toLowerCase().includes(filter.toLowerCase())?`<div class="flex line">${imageOf(i,'thumb')}<div class="grow">${name(i)}<br><em>${money(price(i))}${item(i).test?'*':''}</em></div>${b(available(i)?'В меню':'Стоп','stopItem('+i+')','btn mini '+(available(i)?'':'gold'))}${icon('tune','edit('+i+')','Изменить '+name(i))}</div>`:'').join('');if(render)return s;$('#manage').innerHTML=s}
-function update(i,obj){db.ed[i]={...db.ed[i],...obj};if(save()){closeM();renderMenuRows();toast('Сохранено')}}
+function editor(){return `<div class="row flexible"><h2>Меню · ${ids().length}</h2>${b('+ Добавить позицию','edit()','btn gold')}</div><small>Изменения в демо видны только в этом браузере. Позиции из раздела «Соусы и добавки» также появятся в карточках блюд.</small><input type="search" placeholder="Поиск блюда" value="${esc(filter)}" oninput="filter=this.value;renderMenuRows()"><div id="manage">${renderMenuRows(true)}</div>`}
+function renderMenuRows(render=false){let s=ids().map(i=>found(i,filter)?`<div class="flex line">${imageOf(i,'thumb')}<div class="grow">${name(i)}<br><em>${money(price(i))}${item(i).test?'*':''}</em></div>${b(available(i)?'В меню':'Стоп','stopItem('+i+')','btn mini '+(available(i)?'':'gold'))}${icon('tune','edit('+i+')','Изменить '+name(i))}</div>`:'').join('');if(render)return s;$('#manage').innerHTML=s}
+function update(i,obj){db.ed[i]={...db.ed[i],...obj};if(save()){closeM();staff();toast('Сохранено')}}
 function stopItem(i){update(i,{off:available(i)})}
-function edit(i){let a=item(i);sheet('Изменить блюдо',`<form class="stack" onsubmit="editSave(event,${i})">
-<label>Название<input name="ru" value="${esc(a.n)}" required maxlength="56"></label><label>Қазақша<input name="kk" value="${esc(a.k)}" required maxlength="56"></label>
-<label>Цена, ₸<input type="number" min="1" max="999999" name="price" value="${a.p}" required></label><label>Цена по акции, ₸<input type="number" min="1" name="sale" value="${a.sale||''}"></label><label>Окончание акции<input type="datetime-local" name="until" value="${esc(a.until)}"></label>
-<label>Заменить иллюстрацию<input type="file" name="file" accept="image/jpeg,image/webp,image/png"></label><button class="btn gold">Сохранить</button>${b('Восстановить исходные данные','db.ed['+i+']={};update('+i+',{})')}</form>`)}
+function edit(i){const fresh=i==null;if(fresh)i=Math.max(99,...ids())+1;let a=item(i);sheet(fresh?'Новая позиция':'Изменить позицию',`<form class="stack" onsubmit="editSave(event,${i})">
+<label>Раздел<select name="category" ${dishes[i]?'disabled':''}>${['Донеры','Сеты','Рыба','Курица и закуски','Соусы и добавки','Напитки'].map((v,j)=>`<option value="${j+1}" ${(a.cat||4)===j+1?'selected':''}>${v}</option>`).join('')}</select></label>
+<label>Название<input name="ru" value="${esc(a.n)}" required maxlength="56"></label><label>Қазақша<input name="kk" value="${esc(a.k)}" placeholder="Можно заполнить позже" maxlength="56"></label><label>Описание<input name="desc" maxlength="220" value="${esc(a.desc?.[0])}"></label><label>Сипаттама<input name="kdesc" maxlength="220" value="${esc(a.desc?.[1])}"></label>
+<label>Цена, ₸<input type="number" min="1" max="999999" name="price" value="${a.p||''}" required></label><label>Цена по акции, ₸<input type="number" min="1" name="sale" value="${a.sale||''}"></label><label>Окончание акции<input type="datetime-local" name="until" value="${esc(a.until)}"></label>
+<label>Фото позиции<input type="file" name="file" accept="image/jpeg,image/webp,image/png"></label><button class="btn gold">Сохранить</button>${!dishes[i]?'':b('Восстановить исходные данные','db.ed['+i+']={};update('+i+',{})')}</form>`)}
 async function editSave(e,i){e.preventDefault();let f=new FormData(e.target),obj={n:f.get('ru').trim(),k:f.get('kk').trim(),p:+f.get('price'),test:false,sale:+f.get('sale'),until:f.get('until')}
-if(!obj.n||!obj.k)return toast('Заполните оба названия')
+obj.cat=dishes[i]?.cat||Number(f.get('category'))
+obj.k ||=obj.n
+const ru=f.get('desc').trim(),kk=f.get('kdesc').trim()
+obj.desc=ru||kk?[ru||kk,kk||ru]:null
+if(!dishes[i])filter=''
+
+if(!obj.n)return toast('Введите название')
 if(obj.sale&&(!(Date.parse(obj.until)>Date.now())||obj.sale>=obj.p))return toast('Проверьте цену акции и дату окончания')
 if(f.get('file').size){try{let bitmap=await createImageBitmap(f.get('file')),c=document.createElement('canvas');c.width=c.height=480;let a=Math.min(bitmap.width,bitmap.height);c.getContext('2d').drawImage(bitmap,(bitmap.width-a)/2,(bitmap.height-a)/2,a,a,0,0,480,480);obj.img=c.toDataURL('image/webp',.78)}catch{return toast('Не удалось прочесть фото')}}
 update(i,obj)}
@@ -186,9 +199,9 @@ function qrView(){return `<h2>Меню по QR</h2><div class="duo"><div class="
 function qr(){let bad=!$('#table').value||!$('#table').checkValidity();$('#down').hidden=bad;$('#qr').hidden=bad;if(bad)return;makeQR($('#qr'),location.href.split('#')[0]+'#table='+$('#table').value,{width:300}).then(()=>$('#down').href=$('#qr').toDataURL())}
 function route(){closeM();last=location.hash;window.scrollTo(0,0);if(last==='#staff')return staff()
 kz=localStorage.lang==='kk';cat=0;search=''
-if(last==='#tv'){root.innerHTML=`<div class="wrap"><header>${logo()}<a href="#staff">← Панель</a></header><div class="grid">${[0,1,11,4,2,3,28,29].filter(available).map(i=>`<div class="card">${imageOf(i)}<div class="pad"><h3>${name(i)}</h3><em class="big">${money(price(i))}</em></div></div>`).join('')}</div><footer>Демо • примерные цены</footer></div>`;return}
+if(last==='#tv'){root.innerHTML=`<div class="wrap"><header>${logo()}<a href="#staff">← Панель</a></header><div class="grid">${[0,1,11,4,2,5,28,29].filter(available).map(i=>`<div class="card">${imageOf(i)}<div class="pad"><h3>${name(i)}</h3><em class="big">${money(price(i))}</em></div></div>`).join('')}</div><footer>Демо • тестовое меню</footer></div>`;return}
 mode=0;if(/^#table=[1-9][0-9]{0,2}$/.test(last)){mode=2;checkoutData[2]=last.split('=')[1]}
-home();if(last.startsWith('#list='))imported();if(last==='#kimchi')specials()}
+home();if(last.startsWith('#list='))imported();if(last==='#duet')specials()}
 function deskLabel(){if($('#desk'))$('#desk').textContent=mode===2&&checkoutData[2]?T('Стол №','Үстел №')+checkoutData[2]:''}
 onhashchange=route
 onstorage=e=>{if(e.key!==key)return;db=read();if(m.open&&m.dataset.track)return track(+m.dataset.track);if($('#admin')&&!m.open)staff();else if(last==='#tv')route();else if($('#items')){cards();badges();if(m.open){closeM();toast(T('Меню обновлено','Мәзір жаңартылды'))}}}

@@ -18,3 +18,8 @@ dialog .close{position:sticky;float:right;top:10px;margin:0 10px -46px 0;z-index
 .card .placeholder{aspect-ratio:1.32;width:100%}.placeholder.thumb{font-size:22px;padding:0;flex:none}.sold{opacity:.59}
 .editline{text-align:left;white-space:normal;min-height:44px}.card .icon,.menu .icon{min-height:44px;width:44px}.tag{font-size:12px}.card img{background:#121211}
 @media(max-width:740px){.card .placeholder{aspect-ratio:1.1}.card .price{font-size:clamp(14px,4vw,18px)}.pad .row{gap:2px}.hero .eyebrow{font-size:10px}}
+.hero .eyebrow:after{content:none}
+@media(max-width:360px){.hero .eyebrow{font-size:9px;letter-spacing:.3px}}
+#manage .grow{overflow-wrap:anywhere}
+#manage .line{gap:8px}
+#admin select,dialog input[type=file]{max-width:100%;min-width:0}
