@@ -27,3 +27,8 @@ dialog .close{position:sticky;float:right;top:10px;margin:0 10px -46px 0;z-index
 .photo-note{font:600 13px/1.45 Body,sans-serif;color:#d3cfc6;border-left:2px solid var(--gold);padding-left:10px;margin:5px 0 9px}
 dialog .photo-note{margin:0}
 dialog img.wide[src="a/duet-set.webp"]{height:auto;aspect-ratio:1.38;object-position:50% 54%}
+
+.hero .cover[data-slide="1"],.hero .cover[data-slide="2"]{object-position:50% 50%}
+@media(min-width:741px){
+.hero .cover[data-slide="1"],.hero .cover[data-slide="2"]{width:68%;left:auto;mask-image:linear-gradient(90deg,transparent,black 34%)}
+}
