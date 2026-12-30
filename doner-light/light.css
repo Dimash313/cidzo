@@ -173,3 +173,21 @@ h2{font-size:26px;letter-spacing:-.8px}
 #manage .mini{padding:0 8px;font-size:12px}
 }
 @media(max-width:370px){.logo{font-size:12px}.logo img{width:26px;height:36px}header .btn{padding:0 8px}.sort{max-width:100px}.menu h2{font-size:23px}.card .pad{padding:6px 9px 9px}.quickPlus{padding-inline:8px}.metrics button{font-size:10px}}
+.scene:before{display:none}
+.scene,.scene h2,.scene h3,.scene span,.scene p{color:#161510}
+.addressPic,.together{justify-content:center;background:#ffca09;position:relative}
+.addressPic:after,.together:after{content:'';position:absolute;inset:0 0 0 40%;background:url(a/hero.webp) center/cover;mask-image:linear-gradient(90deg,transparent,#000 40%);z-index:-1}
+.addressPic h2{max-width:56%;line-height:1.06}
+.together{background:linear-gradient(100deg,#ffce17 15%,#fff8dd 58%,#fff 74%)}
+.together:after{background:url(a/light1.webp) center/contain no-repeat;mix-blend-mode:multiply;left:54%;mask-image:none}
+.together h3,.together p{max-width:57%}
+.blank .scene,body[data-page=orders] .blank .scene{background:#ffca09 url(a/mini.webp) center 62%/cover}
+.promo:has(img[src*="light"]){background:linear-gradient(105deg,#ffca09 15%,#fff3c3 50%,#fff 67%);border:1px solid #f1e6bf}
+.promo .foodHero[src*="light"]{object-fit:contain;mix-blend-mode:multiply;mask-image:none;width:54%;padding:1%}
+.promo:has(img[src*="light"]) .dots button:not(.active):before{background:#b89430}
+@media(max-width:740px){
+.promo:has(img[src*="light"]){background:linear-gradient(158deg,#ffca09 12%,#fff5ca 45%,#fff 72%)}
+.promo .foodHero[src*="light"]{width:100%;height:54%;bottom:3%}
+.promo:has(img[src*="light"]) p{width:66%}
+.addressPic h2{font-size:clamp(22px,6vw,28px)}
+}

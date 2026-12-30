@@ -72,8 +72,8 @@ function heart(e,i){e.stopPropagation();flip(db.likes??=[],i);save();cards()}
 function banner(n){slide=(n+3)%3
 const [tag,t,desc,img,action,fn,i]=[
  [T('Классика','Классика'),T('Донер с курицей','Тауық донері'),T('Курица, овощи и соус в подрумяненном лаваше','Қызарған лаваштағы тауық еті, көкөністер мен тұздық'),'hero',T('Собрать донер','Донер жинау'),'build()',0],
- [T('Вместе','Бірге'),T('На компанию','Достарға'),T('Соберите набор по числу гостей и бюджету','Адам саны мен бюджетке сай таңдаңыз'),'trio',T('Подобрать сет','Сет таңдау'),'group()',null],
- [T('Сет','Сет'),'«Дуэт»',T('Куриные ножки и сырные палочки','Тауық сирақтары мен ірімшік таяқшалары'),'duet-set',T('Выбрать сет','Сет таңдау'),'specials()',28]][slide]
+ [T('Вместе','Бірге'),T('На компанию','Достарға'),T('Соберите набор по числу гостей и бюджету','Адам саны мен бюджетке сай таңдаңыз'),'light2',T('Подобрать сет','Сет таңдау'),'group()',null],
+ [T('Сет','Сет'),'«Дуэт»',T('Куриные ножки и сырные палочки','Тауық сирақтары мен ірімшік таяқшалары'),'light3',T('Выбрать сет','Сет таңдау'),'specials()',28]][slide]
 $('.promo').innerHTML=`<picture><source media="(max-width:740px)" srcset="a/${slide?img:'mini'}.webp"><img class="foodHero" src="a/${img}.webp" fetchpriority="high" alt=""></picture>
 <div class="caption"><span class="sticker">★ ${tag}</span><h1>${t}</h1><p>${desc}</p>${b(action+ic('right'),fn,'btn ink')}</div>
 ${i===null?'':`<strong class="burst">${available(i)?money(price(i)):T('Стоп','Жоқ')}</strong>`}
