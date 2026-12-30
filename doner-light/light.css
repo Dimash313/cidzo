@@ -182,12 +182,17 @@ h2{font-size:26px;letter-spacing:-.8px}
 .together:after{background:url(a/light1.webp) center/contain no-repeat;mix-blend-mode:multiply;left:54%;mask-image:none}
 .together h3,.together p{max-width:57%}
 .blank .scene,body[data-page=orders] .blank .scene{background:#ffca09 url(a/mini.webp) center 62%/cover}
-.promo:has(img[src*="light"]){background:linear-gradient(105deg,#ffca09 15%,#fff3c3 50%,#fff 67%);border:1px solid #f1e6bf}
-.promo .foodHero[src*="light"]{object-fit:contain;mix-blend-mode:multiply;mask-image:none;width:54%;padding:1%}
-.promo:has(img[src*="light"]) .dots button:not(.active):before{background:#b89430}
 @media(max-width:740px){
-.promo:has(img[src*="light"]){background:linear-gradient(158deg,#ffca09 12%,#fff5ca 45%,#fff 72%)}
-.promo .foodHero[src*="light"]{width:100%;height:54%;bottom:3%}
-.promo:has(img[src*="light"]) p{width:66%}
 .addressPic h2{font-size:clamp(22px,6vw,28px)}
 }
+@media(max-width:740px){
+.promo{height:clamp(385px,113vw,525px)}
+.promo .caption{top:5%;gap:8px}
+.promo .caption h1{font-size:clamp(29px,9.3vw,53px);letter-spacing:-.02em}
+.promo .caption p{width:69%;font-size:clamp(12px,3.5vw,16px)}
+.promo .burst{top:26%;width:25%}
+.promo .foodHero{height:52%;object-fit:contain;object-position:center bottom;mask-image:linear-gradient(transparent,#000 5%)}
+.promo .dots{bottom:4px}
+.sort{padding-inline:5px;max-width:113px}
+}
+@media(max-width:360px){.promo .caption{gap:6px}.promo .caption .btn{min-height:39px}.sort{font-size:11px;max-width:101px}}
